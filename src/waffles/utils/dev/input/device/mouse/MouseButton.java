@@ -1,7 +1,7 @@
-package waffles.utils.sys.input.mouse;
+package waffles.utils.dev.input.device.mouse;
 
 /**
- * The {@code MouseButton} enum defines all buttons available on mouse input.
+ * A {@code MouseButton} defines buttons on a {@code MouseDevice}.
  *
  * @author Waffles
  * @since Jun 25, 2015

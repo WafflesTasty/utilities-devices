@@ -1,0 +1,30 @@
+package waffles.utils.dev.input.handler;
+
+import waffles.utils.dev.input.InputDevice;
+import waffles.utils.dev.input.InputEvent;
+
+/**
+ * An {@code InputHandler} defines generic methods to handle user input.
+ *
+ * @author Waffles
+ * @since Apr 12, 2026
+ * @version 1.1
+ *
+ *
+ * @param <E>  an event type
+ * @see InputDevice
+ * @see InputEvent
+ */
+public interface InputHandler<E extends InputEvent> extends InputDevice<E>
+{	
+	/**
+	 * An event raised when an {@code InputHandler} is held.
+	 * 
+	 * @param evt  an input event
+	 * @return  {@code true} if held
+	 */
+	public default boolean onHold(E evt)
+	{
+		return false;
+	}
+}
