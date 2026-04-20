@@ -16,10 +16,16 @@ import waffles.utils.geom.spatial.bounds.Bounds2D;
 import waffles.utils.geom.spatial.maps.GlobalMap;
 
 /**
- * A {@code ViewArea} defines a section of a {@code Window} used for rendering.
- * Implementations of this class are designed to encapsulate all behavior related
- * to transforming objects to and from <b>unit device coordinates</b>, which are
- * chosen by default to be defined inside the unit square of length 2.
+ * A {@code Viewport} defines a visible section of a {@code Window}.
+ * Each {@code Viewport} provides a mapping between three coordinate systems.
+ * <ul>
+ * <li> The <b>frame space</b> is measured in unit coordinates, which are defined inside
+ * the unit square of length 2. This space stretches across the entire {@link #Frame()}. </li>
+ * <li> The <b>region space</b> is also measured in unit coordinates. This space stretches
+ * the {@link #Region()} instead, which is a subsection of the frame space. </li>
+ * <li> The <b>world space</b> defines its own coordinate system, and is
+ * meant to represent the structure of the application.</li>
+ * </ul>
  *
  * @author Waffles
  * @since Apr 15, 2026
@@ -30,11 +36,11 @@ import waffles.utils.geom.spatial.maps.GlobalMap;
  * @see Frameable2D
  * @see LinearMap
  */
-public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
+public class Viewport implements Croppable2D, Frameable2D, GlobalMap
 {
 	/**
 	 * A {@code FrameToRegion} defines a {@code LazyMatrix} for a
-	 * a {@code ViewArea} which transforms objects from
+	 * a {@code Viewport} which transforms objects from
 	 * unit frame space to unit region space.
 	 *
 	 * @author Waffles
@@ -70,7 +76,7 @@ public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
 	
 	/**
 	 * A {@code RegionToFrame} defines a {@code LazyMatrix} for a
-	 * a {@code ViewArea} which transforms objects from
+	 * a {@code Viewport} which transforms objects from
 	 * unit region space to unit frame space.
 	 *
 	 * @author Waffles
@@ -112,14 +118,14 @@ public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
 	private RegionToFrame wtu;
 	
 	/**
-	 * Creates a new {@code ViewArea}.
+	 * Creates a new {@code Viewport}.
 	 * 
 	 * @param f  a frame region
 	 * 
 	 * 
 	 * @see Rectangle
 	 */
-	public ViewArea(Rectangle f)
+	public Viewport(Rectangle f)
 	{
 		utw = new FrameToRegion();
 		wtu = new RegionToFrame();
@@ -127,7 +133,20 @@ public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
 	}
 			
 	/**
-	 * Computes a map to the {@code ViewArea} region.
+	 * Returns the frame of the {@code Viewport}.
+	 * 
+	 * @return  a view frame
+	 * 
+	 * 
+	 * @see Rectangle
+	 */
+	public Rectangle Frame()
+	{
+		return frame;
+	}
+	
+	/**
+	 * Computes a map to the {@code Viewport} region.
 	 * 
 	 * @param a  an affine object
 	 * @return   a mapped object
@@ -147,7 +166,7 @@ public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
 	}
 	
 	/**
-	 * Computes a map to the {@code ViewArea} region.
+	 * Computes a map to the {@code Viewport} region.
 	 * 
 	 * @param a  an affine object
 	 * @return   a mapped object
@@ -161,7 +180,7 @@ public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
 	}
 	
 	/**
-	 * Computes a map to the {@code ViewArea} frame.
+	 * Computes a map to the {@code Viewport} frame.
 	 * 
 	 * @param a  an affine object
 	 * @return   a mapped object
@@ -181,7 +200,7 @@ public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
 	}
 	
 	/**
-	 * Computes a map to the {@code ViewArea} frame.
+	 * Computes a map to the {@code Viewport} frame.
 	 * 
 	 * @param a  an affine object
 	 * @return   a mapped object
@@ -229,7 +248,7 @@ public class ViewArea implements Croppable2D, Frameable2D, GlobalMap
 	@Override
 	public Bounds2D Bounds()
 	{
-		return frame.Bounds();
+		return Frame().Bounds();
 	}
 	
 	@Override

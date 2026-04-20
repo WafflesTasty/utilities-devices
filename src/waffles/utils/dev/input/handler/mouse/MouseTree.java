@@ -3,7 +3,7 @@ package waffles.utils.dev.input.handler.mouse;
 import waffles.utils.alg.utilities.affine.Affine;
 import waffles.utils.dev.input.device.mouse.MouseEvent;
 import waffles.utils.dev.input.handler.mouse.nodal.MouseNodal;
-import waffles.utils.dev.utilities.views.ViewArea;
+import waffles.utils.dev.utilities.views.Viewport;
 import waffles.utils.dev.utilities.views.ViewBoreal;
 
 /**
@@ -45,9 +45,9 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			MouseHandler h = root.Handler(Tool.MOUSE);
 			if(h != null)
 			{
-				ViewArea port = tree.Viewport();
-				
+				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
+				
 				if(a instanceof MouseEvent)
 				{
 					return h.onMove((MouseEvent) a);
@@ -67,9 +67,9 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			MouseHandler h = root.Handler(Tool.MOUSE);
 			if(h != null)
 			{
-				ViewArea port = tree.Viewport();
-				
+				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
+				
 				if(a instanceof MouseEvent)
 				{
 					return h.onScroll((MouseEvent) a);
@@ -89,9 +89,9 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			MouseHandler h = root.Handler(Tool.MOUSE);
 			if(h != null)
 			{
-				ViewArea port = tree.Viewport();
-				
+				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
+				
 				if(a instanceof MouseEvent)
 				{
 					return h.onDisarm((MouseEvent) a);
@@ -111,9 +111,9 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			MouseHandler h = root.Handler(Tool.MOUSE);
 			if(h != null)
 			{
-				ViewArea port = tree.Viewport();
-				
+				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
+				
 				if(a instanceof MouseEvent)
 				{
 					return h.onHold((MouseEvent) a);
@@ -133,9 +133,9 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			MouseHandler h = root.Handler(Tool.MOUSE);
 			if(h != null)
 			{
-				ViewArea port = tree.Viewport();
-
+				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
+				
 				if(a instanceof MouseEvent)
 				{
 					return h.onArm((MouseEvent) a);
