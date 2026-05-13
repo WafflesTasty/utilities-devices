@@ -2,9 +2,9 @@ package waffles.utils.dev.input.handler.entity;
 
 import waffles.utils.dev.input.InputEvent;
 import waffles.utils.dev.input.handler.InputHandler;
-import waffles.utils.geom.spaces.trees.SpatialNodal;
-import waffles.utils.sets.utilities.rooted.Nodal;
-import waffles.utils.sets.utilities.rooted.Node;
+import waffles.utils.geom.spaces.arboreal.nodal.SpatialNodal;
+import waffles.utils.sets.utilities.arboreal.Nodal;
+import waffles.utils.sets.utilities.arboreal.Node;
 import waffles.utils.tools.patterns.properties.checks.Visibility;
 
 /**

@@ -4,8 +4,8 @@ import waffles.utils.dev.input.device.keyboard.KeyEvent;
 import waffles.utils.dev.input.handler.InputHandler;
 import waffles.utils.dev.input.handler.entity.InputNodal;
 import waffles.utils.dev.input.handler.keyboard.KeyHandler;
-import waffles.utils.sets.utilities.rooted.Nodal;
-import waffles.utils.sets.utilities.rooted.Node;
+import waffles.utils.sets.utilities.arboreal.Nodal;
+import waffles.utils.sets.utilities.arboreal.Node;
 
 /**
  * A {@code KeyNodal} defines an {@code InputNodal} with a {@code KeyHandler}.

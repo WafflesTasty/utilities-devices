@@ -4,8 +4,8 @@ import waffles.utils.dev.input.device.mouse.MouseEvent;
 import waffles.utils.dev.input.handler.InputHandler;
 import waffles.utils.dev.input.handler.entity.InputNodal;
 import waffles.utils.dev.input.handler.mouse.MouseHandler;
-import waffles.utils.sets.utilities.rooted.Nodal;
-import waffles.utils.sets.utilities.rooted.Node;
+import waffles.utils.sets.utilities.arboreal.Nodal;
+import waffles.utils.sets.utilities.arboreal.Node;
 
 /**
  * A {@code MouseNodal} defines an {@code InputNodal} with a {@code MouseHandler}.

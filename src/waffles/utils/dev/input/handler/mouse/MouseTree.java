@@ -4,7 +4,7 @@ import waffles.utils.alg.utilities.affine.Affine;
 import waffles.utils.dev.input.device.mouse.MouseEvent;
 import waffles.utils.dev.input.handler.mouse.nodal.MouseNodal;
 import waffles.utils.dev.utilities.views.Viewport;
-import waffles.utils.dev.utilities.views.ViewBoreal;
+import waffles.utils.dev.utilities.views.ViewSpace;
 
 /**
  * A {@code MouseTree} handles mouse input for a {@code MouseNodal} tree.
@@ -20,7 +20,7 @@ import waffles.utils.dev.utilities.views.ViewBoreal;
  */
 public class MouseTree<N extends MouseNodal> implements MouseHandler
 {
-	private ViewBoreal<N> tree;
+	private ViewSpace<N> tree;
 	
 	/**
 	 * Creates a new {@code MouseTree}.
@@ -28,9 +28,9 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 	 * @param t  a nodal tree
 	 * 
 	 * 
-	 * @see ViewBoreal
+	 * @see ViewSpace
 	 */
-	public MouseTree(ViewBoreal<N> t)
+	public MouseTree(ViewSpace<N> t)
 	{
 		tree = t;
 	}

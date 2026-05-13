@@ -1,7 +1,7 @@
 package waffles.utils.dev.utilities;
 
 import waffles.utils.phys.utilities.events.SynchroEvent;
-import waffles.utils.phys.utilities.events.pulse.Pulsed;
+import waffles.utils.phys.utilities.events.pulse.Pulsing;
 import waffles.utils.tools.primitives.Longs;
 
 /**
@@ -24,9 +24,9 @@ public interface DelayEvent extends SynchroEvent
 	 * @return  a pulse
 	 * 
 	 * 
-	 * @see Pulsed
+	 * @see Pulsing
 	 */
-	public abstract Pulsed.Mutable Pulse();
+	public abstract Pulsing.Mutable Pulse();
 	
 	/**
 	 * Pulses the {@code DelayEvent}.
@@ -39,7 +39,7 @@ public interface DelayEvent extends SynchroEvent
 	@Override
 	public default void onUpdate(long time)
 	{
-		Pulsed.Mutable p = Pulse();
+		Pulsing.Mutable p = Pulse();
 		
 		
 		p.addTime(time);

@@ -50,7 +50,7 @@ public class MouseLocker extends InputLocker<MouseEvent> implements MouseNodal.H
 		Point o = e.Origin();
 		if(Entity().contains(o))
 		{
-			held.add(e.Button());			
+			held.add(e.Button());
 		}
 
 		return false;

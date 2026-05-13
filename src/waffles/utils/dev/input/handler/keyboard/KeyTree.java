@@ -2,7 +2,7 @@ package waffles.utils.dev.input.handler.keyboard;
 
 import waffles.utils.dev.input.device.keyboard.KeyEvent;
 import waffles.utils.dev.input.handler.keyboard.nodal.KeyNodal;
-import waffles.utils.geom.spaces.trees.SpatialBoreal;
+import waffles.utils.geom.spaces.arboreal.NodalSpace;
 
 /**
  * A {@code KeyTree} handles keyboard input for a {@code KeyNodal} tree.
@@ -18,7 +18,7 @@ import waffles.utils.geom.spaces.trees.SpatialBoreal;
  */
 public class KeyTree<N extends KeyNodal> implements KeyHandler
 {
-	private SpatialBoreal<N> tree;
+	private NodalSpace<N> tree;
 	
 	/**
 	 * Creates a new {@code KeyTree}.
@@ -26,9 +26,9 @@ public class KeyTree<N extends KeyNodal> implements KeyHandler
 	 * @param t  a nodal tree
 	 * 
 	 * 
-	 * @see SpatialBoreal
+	 * @see NodalSpace
 	 */
-	public KeyTree(SpatialBoreal<N> t)
+	public KeyTree(NodalSpace<N> t)
 	{
 		tree = t;
 	}
