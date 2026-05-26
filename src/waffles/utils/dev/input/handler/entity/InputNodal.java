@@ -135,11 +135,7 @@ public interface InputNodal extends InputEntity, SpatialNodal, Visibility
 	}
 
 
-	/**
-	 * Returns the parent of the {@code InputNodal}.
-	 * 
-	 * @return  a nodal parent
-	 */
+	@Override
 	public default InputNodal Parent()
 	{
 		return (InputNodal) Arch().Parent();

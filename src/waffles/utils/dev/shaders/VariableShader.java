@@ -1,0 +1,107 @@
+package waffles.utils.dev.shaders;
+
+import waffles.utils.sys.memory.shaders.GFXShader.Type;
+import waffles.utils.tools.patterns.properties.values.Sourced;
+
+/**
+ * A {@code VariableShader} defines a generic GLSL shader.
+ * Its {@link #Source()} is defined as a sequence of abstract
+ * methods which can be overridden to adapt the shader.
+ *
+ * @author Waffles
+ * @since Jan 6, 2024
+ * @version 1.1
+ * 
+ * 
+ * @see Sourced
+ */
+public interface VariableShader extends Sourced<String>
+{		
+	/**
+	 * Returns a {@code VariableShader} type.
+	 * 
+	 * @return  a shader type
+	 * 
+	 * 
+	 * @see Type
+	 */
+	public abstract Type Type();
+		
+	
+	/**
+	 * Constructs the header of the {@code VariableShader}.
+	 * 
+	 * @return  a header string
+	 */
+	public default String Header()
+	{
+		return "#version 450 core" + "\r\n";
+	}
+	
+	/**
+	 * Constructs the variables of the {@code VariableShader}.
+	 * 
+	 * @return  a variable string
+	 */
+	public abstract String Globals();
+	
+	/**
+	 * Constructs the constants of the {@code VariableShader}.
+	 * 
+	 * @return  a constant string
+	 */
+	public abstract String Constants();
+	
+	/**
+	 * Constructs the functions of the {@code VariableShader}.
+	 * 
+	 * @return  a function string
+	 */
+	public abstract String Functions();
+		
+	/**
+	 * Constructs the output of the {@code VariableShader}.
+	 * 
+	 * @return  an output string
+	 */
+	public abstract String Output();
+	
+	/**
+	 * Constructs the input of the {@code VariableShader}.
+	 * 
+	 * @return  an input string
+	 */
+	public abstract String Input();
+	
+	/**
+	 * Constructs the body of the {@code VariableShader}.
+	 * 
+	 * @return  a body string
+	 */
+	public abstract String Body();
+
+
+	@Override
+	public default String Source()
+	{
+		String src = Header();
+
+		
+		src += "\r\n";
+		src += Input();
+		src += Output();
+		src += Globals();
+		src += Constants();
+		src += Functions();
+		
+		src += "\r\n";
+		src += "void main()" + "\r\n";
+		src += "{" + "\r\n";
+
+		src += Body();
+		
+		src += "}" + "\r\n";
+
+		return src;
+	}
+}
