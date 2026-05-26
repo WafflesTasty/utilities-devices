@@ -27,9 +27,12 @@ public interface FragmentShader extends VariableShader
 	 * @author Waffles
 	 * @since 10 Jun 2025
 	 * @version 1.1
+	 * 
+	 * 
+	 * @see VariableShader
 	 */
 	@FunctionalInterface
-	public static interface Format
+	public static interface Format extends VariableShader.Format
 	{
 		/**
 		 * Returns a color output for the {@code Format}.
@@ -44,18 +47,10 @@ public interface FragmentShader extends VariableShader
 		public abstract Outlet OPTColor(Type type);
 	}
 	
-	
-	/**
-	 * Returns the {@code FragmentShader} format.
-	 * 
-	 * @return  a shader format
-	 * 
-	 * 
-	 * @see Format
-	 */
+
+	@Override
 	public abstract Format Format();
 	
-
 	@Override
 	public default String Output()
 	{

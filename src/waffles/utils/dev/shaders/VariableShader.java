@@ -16,7 +16,31 @@ import waffles.utils.tools.patterns.properties.values.Sourced;
  * @see Sourced
  */
 public interface VariableShader extends Sourced<String>
-{		
+{	
+	/**
+	 * A {@code Format} defines settings for a {@code VariableShader}.
+	 *
+	 * @author Waffles
+	 * @since May 26, 2026
+	 * @version 1.1
+	 * 
+	 * 
+	 * @see VariableShader
+	 */
+	public static interface Format
+	{
+		/**
+		 * Constructs the header of the {@code VariableShader}.
+		 * 
+		 * @return  a header string
+		 */
+		public default String Header()
+		{
+			return "#version 450 core" + "\r\n";
+		}
+	}
+	
+	
 	/**
 	 * Returns a {@code VariableShader} type.
 	 * 
@@ -29,14 +53,49 @@ public interface VariableShader extends Sourced<String>
 		
 	
 	/**
+	 * Returns the format of the {@code VariableShader}.
+	 * 
+	 * @return  a shader format
+	 * 
+	 * 
+	 * @see Format
+	 */
+	public default Format Format()
+	{
+		return new Format(){};
+	}
+	
+	/**
 	 * Constructs the header of the {@code VariableShader}.
 	 * 
 	 * @return  a header string
 	 */
 	public default String Header()
 	{
-		return "#version 450 core" + "\r\n";
+		return Format().Header();
 	}
+	
+	
+	/**
+	 * Constructs the constants of the {@code VariableShader}.
+	 * 
+	 * @return  a constant string
+	 */
+	public default String Constants()
+	{
+		return "";
+	}
+	
+	/**
+	 * Constructs the functions of the {@code VariableShader}.
+	 * 
+	 * @return  a function string
+	 */
+	public default String Functions()
+	{
+		return "";
+	}
+
 	
 	/**
 	 * Constructs the variables of the {@code VariableShader}.
@@ -44,21 +103,7 @@ public interface VariableShader extends Sourced<String>
 	 * @return  a variable string
 	 */
 	public abstract String Globals();
-	
-	/**
-	 * Constructs the constants of the {@code VariableShader}.
-	 * 
-	 * @return  a constant string
-	 */
-	public abstract String Constants();
-	
-	/**
-	 * Constructs the functions of the {@code VariableShader}.
-	 * 
-	 * @return  a function string
-	 */
-	public abstract String Functions();
-		
+			
 	/**
 	 * Constructs the output of the {@code VariableShader}.
 	 * 
