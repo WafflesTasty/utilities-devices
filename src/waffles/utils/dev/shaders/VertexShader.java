@@ -1,4 +1,4 @@
-package waffles.utils.dev.shaders.vertex;
+package waffles.utils.dev.shaders;
 
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
@@ -9,7 +9,7 @@ import waffles.utils.sys.utilities.scripts.vars.params.Inlet;
 import waffles.utils.sys.utilities.scripts.vars.params.Uniform;
 
 /**
- * A {@code VShMatrix} defines a bare-bones interface for a vertex shader.
+ * A {@code VertexShader} defines a bare-bones interface for a vertex shader.
  * A vector input can be multiplied with a local and global matrix, while
  * additional data can be passed to the next stage as a {@code Couple}.
  *
@@ -21,15 +21,15 @@ import waffles.utils.sys.utilities.scripts.vars.params.Uniform;
  * @see GBLCoupleShader
  * @see GBLMatrixShader
  */
-public interface VShMatrix extends GBLCoupleShader, GBLMatrixShader
+public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 {	
 	/**
-	 * Defines a matrix parameter label.
+	 * Defines a matrix {@code GFXField} label.
 	 */
 	public static final String P_MATRIX = "Matrix";
 	
 	/**
-	 * A {@code Format} defines settings for a {@code VShMatrix}.
+	 * A {@code Format} defines settings for a {@code VertexShader}.
 	 *
 	 * @author Waffles
 	 * @since 19 Feb 2020
@@ -42,21 +42,20 @@ public interface VShMatrix extends GBLCoupleShader, GBLMatrixShader
 	public static interface Format extends GBLCoupleShader.Format, GBLMatrixShader.Format
 	{
 		/**
-		 * Returns a variable for the {@code Format}.
+		 * Returns a matrix shader {@code GFXField}.
 		 * 
-		 * @return  a vertex variable
+		 * @return  a matrix field
 		 * 
 		 * 
-		 * @see Variable
+		 * @see GFXField
 		 */
-		public abstract Variable VARVertex();
+		public abstract GFXField<Float> FLDMatrix();
 		
-
 		/**
-		 * Indicates whether to use the {@code FLDMatrix}.
+		 * Indicates use of the matrix {@code GFXField}.
 		 * 
 		 * @param type  a shader type
-		 * @return  {@code true} to use a matrix field
+		 * @return  {@code true} for a matrix field
 		 */
 		public default boolean useFLDMatrix(Type type)
 		{
@@ -64,10 +63,10 @@ public interface VShMatrix extends GBLCoupleShader, GBLMatrixShader
 		}
 	
 		/**
-		 * Returns a matrix input for the {@code Format}.
+		 * Returns a matrix shader {@code Inlet}.
 		 * 
 		 * @param type  a shader type
-		 * @return  a matrix input
+		 * @return  a matrix inlet
 		 * 
 		 * 
 		 * @see Inlet
@@ -76,24 +75,22 @@ public interface VShMatrix extends GBLCoupleShader, GBLMatrixShader
 		{
 			return new Inlet(FLDMatrix(), P_MATRIX);
 		}
-
-		/**
-		 * Returns a matrix field for the {@code Format}.
-		 * 
-		 * @return  a matrix field
-		 * 
-		 * 
-		 * @see GFXField
-		 */
-		public default GFXField<Float> FLDMatrix()
-		{
-			return null;
-		}
 	}
 
+	
+	/**
+	 * Returns a vertex {@code Variable}.
+	 * 
+	 * @return  a vertex variable
+	 * 
+	 * 
+	 * @see Variable
+	 */
+	public abstract Variable Vertex();
 
 	@Override
 	public abstract Format Format();
+	
 	
 	@Override
 	public default String Globals()
@@ -126,8 +123,7 @@ public interface VShMatrix extends GBLCoupleShader, GBLMatrixShader
 			src += iMatrix.Label() + " * ";
 		}
 		
-		Variable vVertex = Format().VARVertex();
-		src += vVertex.Cast().to(4) + ";" + "\r\n";
+		src += Vertex().Cast().to(4) + ";" + "\r\n";
 		src += GBLCoupleShader.super.Body();
 		
 		return src;

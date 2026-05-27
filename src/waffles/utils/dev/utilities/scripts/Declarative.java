@@ -1,7 +1,7 @@
-package waffles.utils.sys.utilities.scripts;
+package waffles.utils.dev.utilities.scripts;
 
 /**
- * A {@code Declarative} object can declare itself in a string.
+ * A {@code Declarative} can declare itself in a string.
  *
  * @author Waffles
  * @since 09 Jun 2025
@@ -11,7 +11,7 @@ package waffles.utils.sys.utilities.scripts;
 public interface Declarative
 {
 	/**
-	 * Returns a string for the {@code Declarative}.
+	 * Returns a string of the {@code Declarative}.
 	 * 
 	 * @return  a declarative string
 	 */

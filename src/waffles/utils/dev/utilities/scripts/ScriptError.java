@@ -1,7 +1,7 @@
-package waffles.utils.sys.utilities.errors;
+package waffles.utils.dev.utilities.scripts;
 
 /**
- * A {@code ScriptingError} is thrown during shader scripting errors.
+ * A {@code ScriptError} is thrown during shader scripting errors.
  *
  * @author Waffles
  * @since 09 Jun 2025
@@ -10,17 +10,17 @@ package waffles.utils.sys.utilities.errors;
  * 
  * @see RuntimeException
  */
-public class ScriptingError extends RuntimeException
+public class ScriptError extends RuntimeException
 {
 	private static final long serialVersionUID = 1867096748477719454L;
 	
 	
 	/**
-	 * Creates a new {@code ScriptingError}.
+	 * Creates a new {@code ScriptError}.
 	 * 
 	 * @param desc  a description text
 	 */
-	public ScriptingError(String desc)
+	public ScriptError(String desc)
 	{
 		super(desc);
 	}
