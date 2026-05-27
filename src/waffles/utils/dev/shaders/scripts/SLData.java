@@ -65,16 +65,16 @@ public interface SLData extends Countable, Declarative, Discernible, Dimensional
 	public abstract Type Type();
 	
 	/**
-	 * Returns the {@code SLData} source.
+	 * Returns the {@code SLData} field.
 	 * 
-	 * @return  a data source
+	 * @return  a data field
 	 * 
 	 * 
 	 * @see GFXData
 	 */
-	public abstract GFXData Data();
+	public abstract GFXData Field();
 	
-	
+		
 	@Override
 	public default String declare()
 	{
@@ -83,75 +83,60 @@ public interface SLData extends Countable, Declarative, Discernible, Dimensional
 		if(Dimension() > 4)
 			throw new ScriptError("A graphics data type has dimension > 4.");
 		
-		String dcl = "";
 		if(Dimension() == 1)
 		{
 			switch(Type())
 			{
 			case FLOAT:
 			case MATRIX:
-				dcl = "float"; break;
+				return "float";
 			case DOUBLE:
-				dcl = "double"; break;
+				return "double";
 			case INTEGER:
-				dcl = "int"; break;
+				return "int";
 			default:
 				break;
 			}
-			
-			if(Count() > 1)
-			{
-				dcl += "[" + Count() + "]";
-			}
-			
-			return dcl;
 		}
 		
 		switch(Type())
 		{
 		case FLOAT:
-			dcl = "vec"  + Dimension(); break;
+			return "vec"  + Dimension();
 		case MATRIX:
-			dcl = "mat"  + Dimension(); break;
+			return "mat"  + Dimension();
 		case DOUBLE:
-			dcl = "dvec" + Dimension();	break;
+			return "dvec" + Dimension();	
 		case INTEGER:
-			dcl = "ivec" + Dimension(); break;
+			return "ivec" + Dimension();
 		case SAMPLER:
 		{
 			switch(Dimension())
 			{
 			case 1:
-				dcl = "sampler1D"; break;
+				return "sampler1D";
 			case 2:
-				dcl = "sampler2D"; break;
+				return "sampler2D";
 			case 3:
-				dcl = "samplerCube"; break;
+				return "samplerCube";
 			default:
 				break;
 			}
 		}
 		default:
-			break;
+			return "";
 		}
-		
-		if(Count() > 1)
-		{
-			dcl += "[" + Count() + "]";
-		}
-		
-		return dcl;
 	}
 	
 	@Override
 	public default int Dimension()
 	{
-		return Data().Dimension();
+		return Field().Dimension();
 	}
 	
 	@Override
 	public default int Count()
 	{
-		return Data().Count();
+		return Field().Count();
 	}
 }

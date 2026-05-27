@@ -3,7 +3,7 @@ package waffles.utils.dev.shaders.global;
 import waffles.utils.alg.lin.measure.matrix.Matrix;
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.sys.memory.groups.GFXGlobal;
-import waffles.utils.sys.memory.shaders.GFXShader.Type;
+import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.sys.utilities.scripts.vars.params.Uniform;
 
 /**
@@ -42,7 +42,7 @@ public interface GBLMatrixShader extends VariableShader
 		 * 
 		 * @return  {@code true} to use the global
 		 */
-		public default boolean useGBLMatrix(Type type)
+		public default boolean useGBLMatrix(Stage type)
 		{
 			return false;
 		}
@@ -82,10 +82,10 @@ public interface GBLMatrixShader extends VariableShader
 	@Override
 	public default String Globals()
 	{
-		if(Format().useGBLMatrix(Type()))
+		if(Format().useGBLMatrix(Stage()))
 		{
 			Uniform uMatrix = Format().UNFMatrix();
-			return uMatrix.define(Type());
+			return uMatrix.define(Stage());
 		}
 		
 		return "";

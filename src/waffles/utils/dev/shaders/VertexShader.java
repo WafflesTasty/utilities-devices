@@ -2,9 +2,9 @@ package waffles.utils.dev.shaders;
 
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
+import waffles.utils.sys._depr.Variable;
 import waffles.utils.sys.memory.groups.GFXField;
-import waffles.utils.sys.memory.shaders.GFXShader.Type;
-import waffles.utils.sys.utilities.scripts.vars.Variable;
+import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.sys.utilities.scripts.vars.params.Inlet;
 import waffles.utils.sys.utilities.scripts.vars.params.Uniform;
 
@@ -57,7 +57,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		 * @param type  a shader type
 		 * @return  {@code true} for a matrix field
 		 */
-		public default boolean useFLDMatrix(Type type)
+		public default boolean useFLDMatrix(Stage type)
 		{
 			return false;
 		}
@@ -71,7 +71,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		 * 
 		 * @see Inlet
 		 */
-		public default Inlet IPTMatrix(Type type)
+		public default Inlet IPTMatrix(Stage type)
 		{
 			return new Inlet(FLDMatrix(), P_MATRIX);
 		}
@@ -96,10 +96,10 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	public default String Globals()
 	{
 		String src = GBLMatrixShader.super.Globals();
-		if(Format().useFLDMatrix(Type()))
+		if(Format().useFLDMatrix(Stage()))
 		{
-			Inlet iMatrix = Format().IPTMatrix(Type());
-			src += iMatrix.define(Type());		
+			Inlet iMatrix = Format().IPTMatrix(Stage());
+			src += iMatrix.define(Stage());		
 		}
 		
 		return src;
@@ -111,15 +111,15 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		String src = "    ";
 		src += "gl_Position = ";
 		
-		if(Format().useGBLMatrix(Type()))
+		if(Format().useGBLMatrix(Stage()))
 		{
 			Uniform uMatrix = Format().UNFMatrix();
 			src += uMatrix.Label() + " * ";
 		}
 		
-		if(Format().useFLDMatrix(Type()))
+		if(Format().useFLDMatrix(Stage()))
 		{
-			Inlet iMatrix = Format().IPTMatrix(Type());
+			Inlet iMatrix = Format().IPTMatrix(Stage());
 			src += iMatrix.Label() + " * ";
 		}
 		
@@ -130,8 +130,8 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	}
 
 	@Override
-	public default Type Type()
+	public default Stage Stage()
 	{
-		return Type.VERTEX;
+		return Stage.VERTEX;
 	}
 }

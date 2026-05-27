@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders;
 
-import waffles.utils.sys.memory.shaders.GFXShader.Type;
+import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.sys.utilities.scripts.vars.params.Outlet;
 
 /**
@@ -42,9 +42,9 @@ public interface FragmentShader extends VariableShader
 		 * 
 		 * 
 		 * @see Outlet
-		 * @see Type
+		 * @see Stage
 		 */
-		public abstract Outlet OPTColor(Type type);
+		public abstract Outlet OPTColor(Stage type);
 	}
 	
 
@@ -54,13 +54,13 @@ public interface FragmentShader extends VariableShader
 	@Override
 	public default String Output()
 	{
-		Outlet opt = Format().OPTColor(Type());
-		return opt.define(Type());
+		Outlet opt = Format().OPTColor(Stage());
+		return opt.define(Stage());
 	}
 	
 	@Override
-	public default Type Type()
+	public default Stage Stage()
 	{
-		return Type.FRAGMENT;
+		return Stage.FRAGMENT;
 	}
 }

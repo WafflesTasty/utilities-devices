@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders;
 
-import waffles.utils.sys.memory.shaders.GFXShader.Type;
+import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.tools.patterns.properties.values.Sourced;
 
 /**
@@ -42,14 +42,14 @@ public interface VariableShader extends Sourced<String>
 	
 	
 	/**
-	 * Returns a {@code VariableShader} type.
+	 * Returns a {@code VariableShader} stage.
 	 * 
 	 * @return  a shader type
 	 * 
 	 * 
-	 * @see Type
+	 * @see Stage
 	 */
-	public abstract Type Type();
+	public abstract Stage Stage();
 		
 	
 	/**
