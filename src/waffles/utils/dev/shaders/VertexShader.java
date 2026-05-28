@@ -2,7 +2,7 @@ package waffles.utils.dev.shaders;
 
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
-import waffles.utils.sys._depr.Variable;
+import waffles.utils.dev.shaders.scripts.data.SLVector;
 import waffles.utils.sys.memory.groups.GFXField;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.sys.utilities.scripts.vars.params.Inlet;
@@ -79,14 +79,14 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 
 	
 	/**
-	 * Returns a vertex {@code Variable}.
+	 * Returns a vertex {@code SLVector}.
 	 * 
 	 * @return  a vertex variable
 	 * 
 	 * 
-	 * @see Variable
+	 * @see SLVector
 	 */
-	public abstract Variable Vertex();
+	public abstract SLVector Vertex();
 
 	@Override
 	public abstract Format Format();
@@ -123,7 +123,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 			src += iMatrix.Label() + " * ";
 		}
 		
-		src += Vertex().Cast().to(4) + ";" + "\r\n";
+		src += Vertex().complete(1.0f) + ";" + "\r\n";
 		src += GBLCoupleShader.super.Body();
 		
 		return src;

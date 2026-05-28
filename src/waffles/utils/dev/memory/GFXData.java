@@ -21,7 +21,79 @@ import waffles.utils.tools.patterns.properties.counters.data.Data;
 public interface GFXData extends Countable, Data, Discernible, Dimensional
 {
 	/**
-	 * A {@code GFXData.Type} defines a primitive graphics data type.
+	 * A {@code GFXData.Base} implements a basic {@code GFXData}.
+	 *
+	 * @author Waffles
+	 * @since May 28, 2026
+	 * @version 1.1
+	 *
+	 * 
+	 * @see GFXData
+	 */
+	public static class Base implements GFXData
+	{
+		private Type type;
+		private int cnt, dim;
+
+		/**
+		 * Creates a new {@code Base}.
+		 * 
+		 * @param t  a data type
+		 * @param d  a data dimension
+		 * 
+		 * 
+		 * @see Type
+		 */
+		public Base(Type t, int d)
+		{
+			this(t, 1, d);
+		}
+		
+		/**
+		 * Creates a new {@code Base}.
+		 * 
+		 * @param t  a data type
+		 * @param c  a data count
+		 * @param d  a data dimension
+		 * 
+		 * 
+		 * @see Type
+		 */
+		public Base(Type t, int c, int d)
+		{
+			type = t;
+			cnt = c;
+			dim = d;
+		}
+		
+		
+		@Override
+		public Type Type()
+		{
+			return type;
+		}
+		
+		@Override
+		public int Dimension()
+		{
+			return dim;
+		}
+
+		@Override
+		public int Count()
+		{
+			return cnt;
+		}
+
+		@Override
+		public int ID()
+		{
+			return 0;
+		}
+	}
+	
+	/**
+	 * A {@code GFXData.Type} defines a graphics data type.
 	 *
 	 * @author Waffles
 	 * @since 13 May 2020

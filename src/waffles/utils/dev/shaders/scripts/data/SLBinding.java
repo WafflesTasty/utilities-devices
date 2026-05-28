@@ -1,7 +1,6 @@
-package waffles.utils.dev.shaders.scripts;
+package waffles.utils.dev.shaders.scripts.data;
 
 import waffles.utils.dev.utilities.scripts.Definitive;
-import waffles.utils.lang.utilities.patterns.Labelled;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.tools.patterns.properties.counters.Indexable;
 
@@ -14,12 +13,11 @@ import waffles.utils.tools.patterns.properties.counters.Indexable;
  * @version 1.1
  *
  * 
+ * @see SLVariable
  * @see Definitive
  * @see Indexable
- * @see Labelled
- * @see SLData
  */
-public interface SLBinding extends SLData, Definitive, Labelled, Indexable
+public interface SLBinding extends SLVariable, Definitive, Indexable
 {
 	/**
 	 * Constructs a header for the {@code SLBinding}.
@@ -36,24 +34,12 @@ public interface SLBinding extends SLData, Definitive, Labelled, Indexable
 		return "layout(location = " + Index() + ")";
 	}
 	
-	
+
 	@Override
 	public default String define(Stage s)
 	{
 		String def = Header() + "\r\n";
 		def += declare() + ";\r\n";
 		return def;
-	}
-	
-	@Override
-	public default String declare()
-	{
-		String dcl = SLData.super.declare();
-		if(Count() > 1)
-		{
-			dcl += "[" + Count() + "]";
-		}
-		
-		return dcl + " " + Label();
 	}
 }

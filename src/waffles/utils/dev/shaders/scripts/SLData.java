@@ -4,6 +4,7 @@ import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.utilities.scripts.Declarative;
 import waffles.utils.dev.utilities.scripts.ScriptError;
 import waffles.utils.geom.utilities.Dimensional;
+import waffles.utils.lang.utilities.patterns.Labelled;
 import waffles.utils.tools.patterns.properties.counters.Countable;
 import waffles.utils.tools.patterns.properties.counters.Discernible;
 
@@ -19,9 +20,97 @@ import waffles.utils.tools.patterns.properties.counters.Discernible;
  * @see Discernible
  * @see Dimensional
  * @see Countable
+ * @see Labelled
  */
 public interface SLData extends Countable, Declarative, Discernible, Dimensional
 {
+	/**
+	 * Constructs a declaration string for an {@code SLData}.
+	 * 
+	 * @param type  a data type
+	 * @param dim   a data dimension
+	 * @return  a declaration string
+	 */
+	public static String declare(Type type, int dim)
+	{
+		if(dim < 1)
+			throw new ScriptError("A graphics data type has dimension < 1.");
+		if(dim > 4)
+			throw new ScriptError("A graphics data type has dimension > 4.");
+		
+		if(dim == 1)
+		{
+			switch(type)
+			{
+			case FLOAT:
+			case MATRIX:
+				return "float";
+			case DOUBLE:
+				return "double";
+			case INTEGER:
+				return "int";
+			default:
+				break;
+			}
+		}
+		
+		switch(type)
+		{
+		case FLOAT:
+			return "vec"  + dim;
+		case MATRIX:
+			return "mat"  + dim;
+		case DOUBLE:
+			return "dvec" + dim;	
+		case INTEGER:
+			return "ivec" + dim;
+		case SAMPLER:
+		{
+			switch(dim)
+			{
+			case 1:
+				return "sampler1D";
+			case 2:
+				return "sampler2D";
+			case 3:
+				return "samplerCube";
+			default:
+				break;
+			}
+		}
+		default:
+			return "";
+		}
+	}
+	
+	/**
+	 * Converts a {@code SLData} type to a {@code GFXData} type.
+	 * 
+	 * @param t  a scripting data type
+	 * @return   a graphics data type
+	 * 
+	 * 
+	 * @see GFXData
+	 */
+	public static GFXData.Type convert(Type t)
+	{
+		switch(t)
+		{
+		case DOUBLE:
+			return GFXData.Type.DOUBLE;
+		case FLOAT:
+			return GFXData.Type.FLOAT;
+		case INTEGER:
+			return GFXData.Type.INTEGER;
+		case MATRIX:
+			return GFXData.Type.FLOAT;
+		case SAMPLER:
+			return GFXData.Type.ASSET;
+		default:
+			return null;
+		}
+	}
+	
 	/**
 	 * An {@code SLData.Type} defines a scripting data type.
 	 *
@@ -78,54 +167,7 @@ public interface SLData extends Countable, Declarative, Discernible, Dimensional
 	@Override
 	public default String declare()
 	{
-		if(Dimension() < 1)
-			throw new ScriptError("A graphics data type has dimension < 1.");
-		if(Dimension() > 4)
-			throw new ScriptError("A graphics data type has dimension > 4.");
-		
-		if(Dimension() == 1)
-		{
-			switch(Type())
-			{
-			case FLOAT:
-			case MATRIX:
-				return "float";
-			case DOUBLE:
-				return "double";
-			case INTEGER:
-				return "int";
-			default:
-				break;
-			}
-		}
-		
-		switch(Type())
-		{
-		case FLOAT:
-			return "vec"  + Dimension();
-		case MATRIX:
-			return "mat"  + Dimension();
-		case DOUBLE:
-			return "dvec" + Dimension();	
-		case INTEGER:
-			return "ivec" + Dimension();
-		case SAMPLER:
-		{
-			switch(Dimension())
-			{
-			case 1:
-				return "sampler1D";
-			case 2:
-				return "sampler2D";
-			case 3:
-				return "samplerCube";
-			default:
-				break;
-			}
-		}
-		default:
-			return "";
-		}
+		return declare(Type(), Dimension());
 	}
 	
 	@Override
@@ -138,5 +180,11 @@ public interface SLData extends Countable, Declarative, Discernible, Dimensional
 	public default int Count()
 	{
 		return Field().Count();
+	}
+	
+	@Override
+	public default int ID()
+	{
+		return Field().ID();
 	}
 }
