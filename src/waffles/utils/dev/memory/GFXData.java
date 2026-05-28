@@ -139,7 +139,7 @@ public interface GFXData extends Countable, Data, Discernible, Dimensional
 	
 	
 	/**
-	 * Returns the {@code GFXData} type.
+	 * Returns the {@code GFXData} field type.
 	 * 
 	 * @return  a data type
 	 * 

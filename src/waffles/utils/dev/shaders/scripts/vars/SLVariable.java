@@ -1,4 +1,4 @@
-package waffles.utils.dev.shaders.scripts.data;
+package waffles.utils.dev.shaders.scripts.vars;
 
 import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.shaders.scripts.SLData;
@@ -42,12 +42,40 @@ public interface SLVariable extends SLData, Labelled
 		 */
 		public Base(Type t, int d, String l)
 		{
-			GFXData.Type u = SLData.convert(t);
-			data = new GFXData.Base(u, d);
-			label = l; type = t;
+			this(t, 1, d, l);
+		}
+		
+		/**
+		 * Creates a new {@code Base}.
+		 * 
+		 * @param t  a data type
+		 * @param c  a data count
+		 * @param d  a data dimension
+		 * @param l  a data label
+		 */
+		public Base(Type t, int c, int d, String l)
+		{
+			this(t, l, new GFXData.Base(SLData.convert(t), c, d));
+		}
+		
+		/**
+		 * Creates a new {@code Base}.
+		 * 
+		 * @param t  a data type
+		 * @param l  a data label
+		 * @param d  a data source
+		 * 
+		 * 
+		 * @see GFXData
+		 */
+		public Base(Type t, String l, GFXData d)
+		{
+			data = d;
+			label = l;
+			type = t;
 		}
 
-
+		
 		@Override
 		public GFXData Field()
 		{
@@ -107,11 +135,12 @@ public interface SLVariable extends SLData, Labelled
 	public default String declare()
 	{
 		String dcl = SLData.super.declare();
+		dcl += " " + Label();
 		if(Count() > 1)
 		{
 			dcl += "[" + Count() + "]";
 		}
 		
-		return dcl + " " + Label();
+		return dcl;
 	}
 }

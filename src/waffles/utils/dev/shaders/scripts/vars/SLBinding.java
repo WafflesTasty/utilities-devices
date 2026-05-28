@@ -1,4 +1,4 @@
-package waffles.utils.dev.shaders.scripts.data;
+package waffles.utils.dev.shaders.scripts.vars;
 
 import waffles.utils.dev.utilities.scripts.Definitive;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
@@ -26,19 +26,21 @@ public interface SLBinding extends SLVariable, Definitive, Indexable
 	 */
 	public default String Header()
 	{
+		String head = "location";
 		if(Type() == Type.SAMPLER)
 		{
-			return "layout(binding = " + ID() + ")";
+			head = "binding";
 		}
 		
-		return "layout(location = " + Index() + ")";
+		return "layout(" + head + " = " + Index() + ")";
 	}
 	
 
 	@Override
 	public default String define(Stage s)
 	{
-		String def = Header() + "\r\n";
+		String def = "\r\n";
+		def +=  Header() +  "\r\n";
 		def += declare() + ";\r\n";
 		return def;
 	}

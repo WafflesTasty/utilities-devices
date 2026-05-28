@@ -1,5 +1,6 @@
-package waffles.utils.dev.shaders.scripts.data;
+package waffles.utils.dev.shaders.scripts.vars;
 
+import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.shaders.scripts.SLData;
 import waffles.utils.dev.utilities.scripts.ScriptError;
 
@@ -32,7 +33,7 @@ public interface SLVector extends SLVariable
 	 * @see SLVector
 	 */
 	public static class Base extends SLVariable.Base implements SLVector
-	{
+	{		
 		/**
 		 * Creates a new {@code Base}.
 		 * 
@@ -42,6 +43,20 @@ public interface SLVector extends SLVariable
 		public Base(int d, String l)
 		{
 			super(Type.FLOAT, d, l);
+		}
+		
+		/**
+		 * Creates a new {@code Base}.
+		 * 
+		 * @param l  a data label
+		 * @param d  a data source
+		 * 
+		 * 
+		 * @see GFXData
+		 */
+		public Base(String l, GFXData d)
+		{
+			super(Type.FLOAT, l, d);
 		}
 	}
 	

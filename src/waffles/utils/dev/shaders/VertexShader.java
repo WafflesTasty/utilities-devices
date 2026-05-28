@@ -1,12 +1,13 @@
 package waffles.utils.dev.shaders;
 
+import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
-import waffles.utils.dev.shaders.scripts.data.SLVector;
-import waffles.utils.sys.memory.groups.GFXField;
+import waffles.utils.dev.shaders.scripts.SLData.Type;
+import waffles.utils.dev.shaders.scripts.vars.SLVector;
+import waffles.utils.dev.shaders.scripts.vars.group.Inlet;
+import waffles.utils.dev.shaders.scripts.vars.group.Uniform;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
-import waffles.utils.sys.utilities.scripts.vars.params.Inlet;
-import waffles.utils.sys.utilities.scripts.vars.params.Uniform;
 
 /**
  * A {@code VertexShader} defines a bare-bones interface for a vertex shader.
@@ -54,10 +55,10 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		/**
 		 * Indicates use of the matrix {@code GFXField}.
 		 * 
-		 * @param type  a shader type
+		 * @param s  a shader stage
 		 * @return  {@code true} for a matrix field
 		 */
-		public default boolean useFLDMatrix(Stage type)
+		public default boolean useFLDMatrix(Stage s)
 		{
 			return false;
 		}
@@ -65,15 +66,16 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		/**
 		 * Returns a matrix shader {@code Inlet}.
 		 * 
-		 * @param type  a shader type
+		 * @param s  a shader stage
 		 * @return  a matrix inlet
 		 * 
 		 * 
 		 * @see Inlet
+		 * @see Stage
 		 */
-		public default Inlet IPTMatrix(Stage type)
+		public default Inlet IPTMatrix(Stage s)
 		{
-			return new Inlet(FLDMatrix(), P_MATRIX);
+			return new Inlet(Type.MATRIX, P_MATRIX, FLDMatrix());
 		}
 	}
 

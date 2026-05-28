@@ -1,10 +1,10 @@
 package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.VariableShader;
+import waffles.utils.dev.shaders.scripts.vars.group.Inlet;
+import waffles.utils.dev.shaders.scripts.vars.group.Outlet;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.sys.utilities.scripts.vars.Couple;
-import waffles.utils.sys.utilities.scripts.vars.params.Inlet;
-import waffles.utils.sys.utilities.scripts.vars.params.Outlet;
 
 /**
  * A {@code GBLCoupleShader} defines a {@code VariableShader} with {@code Couple} data.

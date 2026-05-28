@@ -1,7 +1,7 @@
 package waffles.utils.dev.shaders;
 
+import waffles.utils.dev.shaders.scripts.vars.group.Outlet;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
-import waffles.utils.sys.utilities.scripts.vars.params.Outlet;
 
 /**
  * A {@code FragmentShader} defines a {@code VariableShader} with an output color.

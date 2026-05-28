@@ -96,12 +96,11 @@ public interface SLData extends Countable, Declarative, Discernible, Dimensional
 	{
 		switch(t)
 		{
-		case DOUBLE:
-			return GFXData.Type.DOUBLE;
-		case FLOAT:
-			return GFXData.Type.FLOAT;
 		case INTEGER:
 			return GFXData.Type.INTEGER;
+		case DOUBLE:
+			return GFXData.Type.DOUBLE;			
+		case FLOAT:
 		case MATRIX:
 			return GFXData.Type.FLOAT;
 		case SAMPLER:
@@ -163,11 +162,21 @@ public interface SLData extends Countable, Declarative, Discernible, Dimensional
 	 */
 	public abstract GFXData Field();
 	
+	/**
+	 * Constructs a data type string.
+	 * 
+	 * @return  a type string
+	 */
+	public default String DataType()
+	{
+		return declare(Type(), Dimension());
+	}
+	
 		
 	@Override
 	public default String declare()
 	{
-		return declare(Type(), Dimension());
+		return DataType();
 	}
 	
 	@Override
