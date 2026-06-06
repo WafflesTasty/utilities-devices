@@ -2,7 +2,6 @@ package waffles.utils.dev.shaders.global;
 
 import waffles.utils.alg.lin.measure.matrix.Matrix;
 import waffles.utils.dev.shaders.VariableShader;
-import waffles.utils.dev.shaders.scripts.data.group.Uniform;
 import waffles.utils.dev.shaders.scripts.data.group.unf.UNFMatrix;
 import waffles.utils.sys.memory.groups.GFXGlobal;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
@@ -37,13 +36,16 @@ public interface GBLMatrixShader extends VariableShader
 	public static interface Format extends VariableShader.Format
 	{
 		/**
-		 * Indicates matrix global use of the {@code Format}.
+		 * Indicates use of the matrix {@code GFXGlobal}.
 		 * 
-		 * @param type  a shader type
+		 * @param s  a shader stage
 		 * 
 		 * @return  {@code true} to use the global
+		 * 
+		 * 
+		 * @see Stage
 		 */
-		public default boolean useGBLMatrix(Stage type)
+		public default boolean useGBLMatrix(Stage s)
 		{
 			return false;
 		}
@@ -68,9 +70,9 @@ public interface GBLMatrixShader extends VariableShader
 		 * @return  a matrix uniform
 		 * 
 		 * 
-		 * @see Uniform
+		 * @see UNFMatrix
 		 */
-		public default Uniform UNFMatrix()
+		public default UNFMatrix UNFMatrix()
 		{
 			return new UNFMatrix(P_MATRIX, GBLMatrix());
 		}
@@ -85,8 +87,8 @@ public interface GBLMatrixShader extends VariableShader
 	{
 		if(Format().useGBLMatrix(Stage()))
 		{
-			Uniform uMatrix = Format().UNFMatrix();
-			return uMatrix.define(Stage());
+			UNFMatrix unf = Format().UNFMatrix();
+			return unf.define(Stage());
 		}
 		
 		return "";

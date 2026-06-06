@@ -33,13 +33,13 @@ public interface GBLCoupleShader extends VariableShader
 		/**
 		 * Returns the couples of the {@code Format}.
 		 * 
-		 * @param type  a shader type
-		 * @return  a couple array
+		 * @param s  a shader stage
+		 * @return   a couple array
 		 * 
 		 * 
 		 * @see Couple
 		 */
-		public default Couple[] Couples(Stage type)
+		public default Couple[] Couples(Stage s)
 		{
 			return new Couple[0];
 		}

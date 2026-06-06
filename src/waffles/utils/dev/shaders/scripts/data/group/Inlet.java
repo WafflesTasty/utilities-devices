@@ -6,6 +6,7 @@ import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
 import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
+import waffles.utils.sys.utilities.scripts.vars.Couple;
 
 /**
  * An {@code Inlet} defines an {@code SLBinding} as an input field.
@@ -36,6 +37,11 @@ public class Inlet extends SLVariable.Base implements SLBinding
 	public Inlet(SLType t, String l, GFXField d)
 	{
 		this(t, l, d.ID(), d);
+	}
+	
+	public Inlet(Couple c, int i)
+	{
+		super(c.Type(), c.Dimension(), c.Label());
 	}
 
 	/**

@@ -67,13 +67,13 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		 * Returns a matrix shader {@code Inlet}.
 		 * 
 		 * @param s  a shader stage
-		 * @return  a matrix inlet
+		 * @return   a matrix inlet
 		 * 
 		 * 
 		 * @see Inlet
 		 * @see Stage
 		 */
-		public default Inlet IPTMatrix(Stage s)
+		public default IPTMatrix IPTMatrix(Stage s)
 		{
 			return new IPTMatrix(P_MATRIX, FLDMatrix());
 		}
@@ -92,7 +92,13 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 
 	@Override
 	public abstract Format Format();
+
 	
+	@Override
+	public default Stage Stage()
+	{
+		return Stage.VERTEX;
+	}
 	
 	@Override
 	public default String Globals()
@@ -129,11 +135,5 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		src += GBLCoupleShader.super.Body();
 		
 		return src;
-	}
-
-	@Override
-	public default Stage Stage()
-	{
-		return Stage.VERTEX;
 	}
 }
