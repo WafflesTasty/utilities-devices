@@ -1,7 +1,8 @@
 package waffles.utils.dev.memory;
 
-import waffles.utils.sys._depr.ValueType;
+import waffles.utils.sys.memory.GFXGroup;
 import waffles.utils.sys.memory.GFXMemory;
+import waffles.utils.tools.patterns.properties.counters.Discernible;
 
 /**
  * A {@code GFXField} defines a data field for a {@code GFXGroup}.
@@ -14,8 +15,75 @@ import waffles.utils.sys.memory.GFXMemory;
  * @param <O>  a data type
  * @see GFXData
  */
-public interface GFXField<O> extends GFXData, GFXMemory.Data, ValueType
+public interface GFXField<O> extends GFXData, GFXMemory.Data, Discernible
 {	
+	/**
+	 * A {@code GFXField.Base} implements a basic {@code GFXField}.
+	 *
+	 * @author Waffles
+	 * @since May 28, 2026
+	 * @version 1.1
+	 *
+	 * 
+	 * @param <O>  a data type
+	 * @see GFXField
+	 * @see GFXData
+	 */
+	public static abstract class Base<O> extends GFXData.Base implements GFXField<O>
+	{
+		private GFXGroup grp;
+
+		/**
+		 * Creates a new {@code Base}.
+		 * 
+		 * @param g  a data group
+		 * @param t  a data type
+		 * @param d  a data dimension
+		 * 
+		 * 
+		 * @see GFXType
+		 */
+		public Base(GFXGroup g, GFXType t, int d)
+		{
+			this(g, t, d, 1);
+		}
+		
+		/**
+		 * Creates a new {@code Base}.
+		 * 
+		 * @param g  a data group
+		 * @param t  a data type
+		 * @param d  a data dimension
+		 * @param c  a data count
+		 * 
+		 * 
+		 * @see GFXType
+		 */
+		public Base(GFXGroup g, GFXType t, int d, int c)
+		{
+			super(t, c, d);
+			grp = g;
+		}
+		
+		
+		@Override
+		public GFXGroup Group()
+		{
+			return grp;
+		}
+	}
+	
+	
+	/**
+	 * Returns the group of the {@code GFXField}.
+	 * 
+	 * @return  a data group
+	 * 
+	 * 
+	 * @see GFXGroup
+	 */
+	public abstract GFXGroup Group();
+	
 	/**
 	 * Changes the value of the {@code GFXField}.
 	 * 
@@ -23,6 +91,7 @@ public interface GFXField<O> extends GFXData, GFXMemory.Data, ValueType
 	 * @param vals  a value array
 	 */
 	public abstract void set(int idx, O... vals);
+	
 	
 	/**
 	 * Changes the value of the {@code GFXField}.

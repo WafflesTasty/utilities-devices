@@ -1,8 +1,10 @@
-package waffles.utils.dev.shaders.scripts.vars.group;
+package waffles.utils.dev.shaders.scripts.data.group;
 
 import waffles.utils.dev.memory.GFXData;
+import waffles.utils.dev.memory.GFXField;
+import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
-import waffles.utils.sys._depr.Variable;
+import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
@@ -13,9 +15,10 @@ import waffles.utils.sys.memory.shaders.GFXShader.Stage;
  * @version 1.1
  *
  * 
+ * @see SLVariable
  * @see SLBinding
  */
-public class Inlet extends Variable.Base implements SLBinding
+public class Inlet extends SLVariable.Base implements SLBinding
 {
 	private int index;
 	private boolean perPatch;
@@ -30,7 +33,7 @@ public class Inlet extends Variable.Base implements SLBinding
 	 * 
 	 * @see GFXData
 	 */
-	public Inlet(Type t, String l, GFXData d)
+	public Inlet(SLType t, String l, GFXField d)
 	{
 		this(t, l, d.ID(), d);
 	}
@@ -46,7 +49,7 @@ public class Inlet extends Variable.Base implements SLBinding
 	 * 
 	 * @see GFXData
 	 */
-	public Inlet(Type t, String l, int i, GFXData d)
+	public Inlet(SLType t, String l, int i, GFXData d)
 	{
 		super(t, l, d);
 		perPatch = false;

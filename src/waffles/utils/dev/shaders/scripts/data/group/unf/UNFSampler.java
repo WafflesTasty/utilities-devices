@@ -1,6 +1,7 @@
-package waffles.utils.dev.shaders.scripts.vars.group.unf;
+package waffles.utils.dev.shaders.scripts.data.group.unf;
 
-import waffles.utils.dev.shaders.scripts.vars.group.Uniform;
+import waffles.utils.dev.shaders.scripts.SLType;
+import waffles.utils.dev.shaders.scripts.data.group.Uniform;
 import waffles.utils.sys.memory.groups.GFXSampler;
 
 /**
@@ -26,7 +27,7 @@ public class UNFSampler extends Uniform
 	 */
 	public UNFSampler(String l, GFXSampler s)
 	{
-		super(Type.SAMPLER, l, s);
+		super(SLType.SAMPLER, l, s);
 	}
 	
 	

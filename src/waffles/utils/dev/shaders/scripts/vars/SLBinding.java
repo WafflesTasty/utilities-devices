@@ -1,12 +1,13 @@
 package waffles.utils.dev.shaders.scripts.vars;
 
+import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.utilities.scripts.Definitive;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.tools.patterns.properties.counters.Indexable;
 
 /**
- * An {@code SLBinding} defines {@code SLData} that is bound to
- * an input or output variable of a {@code Shader}.
+ * An {@code SLBinding} defines an {@code SLVariable} that is
+ * bound to a labelled variable of a {@code Shader}.
  *
  * @author Waffles
  * @since May 27, 2026
@@ -27,7 +28,7 @@ public interface SLBinding extends SLVariable, Definitive, Indexable
 	public default String Header()
 	{
 		String head = "location";
-		if(Type() == Type.SAMPLER)
+		if(Type() == SLType.SAMPLER)
 		{
 			head = "binding";
 		}

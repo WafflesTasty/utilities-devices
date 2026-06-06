@@ -1,8 +1,8 @@
 package waffles.utils.dev.shaders.scripts.vars;
 
-import waffles.utils.dev.memory.GFXData;
-import waffles.utils.dev.shaders.scripts.SLData;
+import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.utilities.scripts.ScriptError;
+import waffles.utils.tools.primitives.Integers;
 
 /**
  * An {@code SLVector} defines an {@code SLVariable} as a vector.
@@ -12,126 +12,102 @@ import waffles.utils.dev.utilities.scripts.ScriptError;
  * @version 1.1
  *
  * 
+ * @param <N>  a number type
  * @see SLVariable
  */
-public interface SLVector extends SLVariable
+public interface SLVector<N extends Number> extends SLVariable
 {	
 	/**
 	 * Defines a maximum {@code SLVector} dimension.
 	 */
 	public static final int MAX_DIM = 4;
+
 	
 	/**
-	 * A {@code SLVector.Base} implements a basic {@code SLVector}.
-	 *
-	 * @author Waffles
-	 * @since May 28, 2026
-	 * @version 1.1
-	 *
+	 * Create a color index of the {@code SLVector}.
 	 * 
-	 * @see SLVariable
-	 * @see SLVector
+	 * @param idx  an index set
+	 * @return  a color index string
 	 */
-	public static class Base extends SLVariable.Base implements SLVector
-	{		
-		/**
-		 * Creates a new {@code Base}.
-		 * 
-		 * @param d  a data dimension
-		 * @param l  a data label
-		 */
-		public Base(int d, String l)
+	public default String col(int... idx)
+	{
+		String vec = Label() + ".";
+		for(int k = 0; k < idx.length; k++)
 		{
-			super(Type.FLOAT, d, l);
+			if(idx[k] < 0)
+				throw new ScriptError("An index < 0 was passed.");
+			if(idx[k] > 3)
+				throw new ScriptError("An index > 3 was passed.");
+			
+			switch(idx[k])
+			{
+			case 0:
+				vec += "r"; break;
+			case 1:
+				vec += "g"; break;
+			case 2:
+				vec += "b"; break;
+			case 3:
+				vec += "a"; break;
+			default:
+				 break;
+			}
 		}
 		
-		/**
-		 * Creates a new {@code Base}.
-		 * 
-		 * @param l  a data label
-		 * @param d  a data source
-		 * 
-		 * 
-		 * @see GFXData
-		 */
-		public Base(String l, GFXData d)
-		{
-			super(Type.FLOAT, l, d);
-		}
+		return vec;
 	}
 	
-	
 	/**
-	 * Completes the {@code SLVector} to four dimensions.
+	 * Completes the vector to a new {@code SLVector}.
 	 * 
-	 * @param w  a w-coordinate
-	 * @return  a cast declaration string
+	 * @param vals  a default vector
+	 * @return   a completion string
 	 */
-	public default String complete(float w)
-	{		
+	public default String complete(N... vals)
+	{	
 		String vec = Label();
-		for(int k = Dimension(); k < MAX_DIM; k++)
+		
+		int max = Integers.min(vals.length, MAX_DIM);
+		for(int k = Dimension(); k < max; k++)
 		{
-			vec += ", " + (k < MAX_DIM - 1 ? "0.0" : w);
+			vec += ", " + vals[k];
 		}
 		
-		String dcl = SLData.declare(Type.FLOAT, 4);
+		String dcl = SLType.declare(Type(), max);
 		return dcl + "(" + vec + ")";
 	}
-
-	/**
-	 * Indexes the {@code SLVector} with a color attribute.
-	 * 
-	 * @param idx  a vector index
-	 * @return  an indexed string
-	 */
-	public default String col(int idx)
-	{
-		if(idx < 0)
-			throw new ScriptError("An index < 0 was passed.");
-		if(idx > 3)
-			throw new ScriptError("An index > 3 was passed.");
 		
-		switch(idx)
-		{
-		case 0:
-			return Label() + ".r";
-		case 1:
-			return Label() + ".g";
-		case 2:
-			return Label() + ".b";
-		case 3:
-			return Label() + ".a";
-		default:
-			return "";
-		}
-	}
-	
 	/**
-	 * Indexes the {@code SLVector} with a space attribute.
+	 * Create a space index of the {@code SLVector}.
 	 * 
-	 * @param idx  a vector index
-	 * @return  an indexed string
+	 * @param idx  an index set
+	 * @return  a space index string
 	 */
-	public default String get(int idx)
+	public default String get(int... idx)
 	{
-		if(idx < 0)
-			throw new ScriptError("An index < 0 was passed.");
-		if(idx > 3)
-			throw new ScriptError("An index > 3 was passed.");
-		
-		switch(idx)
+		String vec = Label() + ".";
+		for(int k = 0; k < idx.length; k++)
 		{
-		case 0:
-			return Label() + ".x";
-		case 1:
-			return Label() + ".y";
-		case 2:
-			return Label() + ".z";
-		case 3:
-			return Label() + ".w";
-		default:
-			return "";
+			if(idx[k] < 0)
+				throw new ScriptError("An index < 0 was passed.");
+			if(idx[k] > 3)
+				throw new ScriptError("An index > 3 was passed.");
+			
+			switch(idx[k])
+			{
+			case 0:
+				vec += "x"; break;
+			case 1:
+				vec += "y"; break;
+			case 2:
+				vec += "z"; break;
+			case 3:
+				vec += "w"; break;
+			default:
+				 break;
+			}
 		}
+		
+		return vec;
 	}
 }

@@ -2,8 +2,8 @@ package waffles.utils.dev.shaders.global;
 
 import waffles.utils.alg.lin.measure.matrix.Matrix;
 import waffles.utils.dev.shaders.VariableShader;
-import waffles.utils.dev.shaders.scripts.SLData.Type;
-import waffles.utils.dev.shaders.scripts.vars.group.Uniform;
+import waffles.utils.dev.shaders.scripts.data.group.Uniform;
+import waffles.utils.dev.shaders.scripts.data.group.unf.UNFMatrix;
 import waffles.utils.sys.memory.groups.GFXGlobal;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
@@ -72,7 +72,7 @@ public interface GBLMatrixShader extends VariableShader
 		 */
 		public default Uniform UNFMatrix()
 		{
-			return new Uniform(Type.MATRIX, P_MATRIX, GBLMatrix());
+			return new UNFMatrix(P_MATRIX, GBLMatrix());
 		}
 	}
 	

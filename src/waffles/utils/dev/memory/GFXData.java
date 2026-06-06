@@ -2,7 +2,6 @@ package waffles.utils.dev.memory;
 
 import waffles.utils.geom.utilities.Dimensional;
 import waffles.utils.tools.patterns.properties.counters.Countable;
-import waffles.utils.tools.patterns.properties.counters.Discernible;
 import waffles.utils.tools.patterns.properties.counters.data.Data;
 
 /**
@@ -13,12 +12,11 @@ import waffles.utils.tools.patterns.properties.counters.data.Data;
  * @version 1.1
  *
  * 
- * @see Discernible
  * @see Dimensional
  * @see Countable
  * @see Data
  */
-public interface GFXData extends Countable, Data, Discernible, Dimensional
+public interface GFXData extends Countable, Data, Dimensional
 {
 	/**
 	 * A {@code GFXData.Base} implements a basic {@code GFXData}.
@@ -32,7 +30,7 @@ public interface GFXData extends Countable, Data, Discernible, Dimensional
 	 */
 	public static class Base implements GFXData
 	{
-		private Type type;
+		private GFXType type;
 		private int cnt, dim;
 
 		/**
@@ -42,9 +40,9 @@ public interface GFXData extends Countable, Data, Discernible, Dimensional
 		 * @param d  a data dimension
 		 * 
 		 * 
-		 * @see Type
+		 * @see GFXType
 		 */
-		public Base(Type t, int d)
+		public Base(GFXType t, int d)
 		{
 			this(t, 1, d);
 		}
@@ -57,9 +55,9 @@ public interface GFXData extends Countable, Data, Discernible, Dimensional
 		 * @param d  a data dimension
 		 * 
 		 * 
-		 * @see Type
+		 * @see GFXType
 		 */
-		public Base(Type t, int c, int d)
+		public Base(GFXType t, int c, int d)
 		{
 			type = t;
 			cnt = c;
@@ -68,7 +66,7 @@ public interface GFXData extends Countable, Data, Discernible, Dimensional
 		
 		
 		@Override
-		public Type Type()
+		public GFXType Type()
 		{
 			return type;
 		}
@@ -84,57 +82,6 @@ public interface GFXData extends Countable, Data, Discernible, Dimensional
 		{
 			return cnt;
 		}
-
-		@Override
-		public int ID()
-		{
-			return 0;
-		}
-	}
-	
-	/**
-	 * A {@code GFXData.Type} defines a graphics data type.
-	 *
-	 * @author Waffles
-	 * @since 13 May 2020
-	 * @version 1.0
-	 */
-	public static enum Type
-	{
-		/**
-		 * A 4-byte floating-point type.
-		 */
-		FLOAT(4),
-		/**
-		 * An 8-byte floating-point type.
-		 */
-		DOUBLE(8),
-		/**
-		 * A 32-bit integer type.
-		 */
-		INTEGER(4),
-		/**
-		 * An asset type.
-		 */
-		ASSET(4);
-
-		
-		private int bytes;
-		
-		private Type(int bytes)
-		{
-			this.bytes = bytes;
-		}
-		
-		/**
-		 * Returns a {@code Type} byte size.
-		 * 
-		 * @return  a byte size
-		 */
-		public int ByteSize()
-		{
-			return bytes;
-		}
 	}
 	
 	
@@ -144,9 +91,9 @@ public interface GFXData extends Countable, Data, Discernible, Dimensional
 	 * @return  a data type
 	 * 
 	 * 
-	 * @see Type
+	 * @see GFXType
 	 */
-	public abstract Type Type();
+	public abstract GFXType Type();
 	
 	/**
 	 * Returns the {@code GFXData} field size.

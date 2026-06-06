@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders;
 
-import waffles.utils.dev.shaders.scripts.vars.group.Outlet;
+import waffles.utils.dev.shaders.scripts.data.group.Outlet;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**

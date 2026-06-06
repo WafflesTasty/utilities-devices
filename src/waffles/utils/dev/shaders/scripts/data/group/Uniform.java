@@ -1,7 +1,8 @@
-package waffles.utils.dev.shaders.scripts.vars.group;
+package waffles.utils.dev.shaders.scripts.data.group;
 
+import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
-import waffles.utils.sys._depr.Variable;
+import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.sys.memory.groups.GFXGlobal;
 
 /**
@@ -15,7 +16,7 @@ import waffles.utils.sys.memory.groups.GFXGlobal;
  * @see SLVariable
  * @see SLBinding
  */
-public class Uniform extends Variable.Base implements SLBinding
+public class Uniform extends SLVariable.Base implements SLBinding
 {	
 	/**
 	 * Creates a new {@code Uniform}.
@@ -27,11 +28,17 @@ public class Uniform extends Variable.Base implements SLBinding
 	 * 
 	 * @see GFXGlobal
 	 */
-	public Uniform(Type t, String l, GFXGlobal<?> s)
+	public Uniform(SLType t, String l, GFXGlobal<?> s)
 	{
 		super(t, l, s);
 	}
 
+	
+	@Override
+	public GFXGlobal<?> Field()
+	{
+		return (GFXGlobal<?>) super.Field();
+	}
 	
 	@Override
 	public String declare()
@@ -48,6 +55,6 @@ public class Uniform extends Variable.Base implements SLBinding
 	@Override
 	public long Index()
 	{
-		return ID();
+		return Field().ID();
 	}
 }

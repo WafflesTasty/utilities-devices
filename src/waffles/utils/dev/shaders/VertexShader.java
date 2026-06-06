@@ -3,10 +3,10 @@ package waffles.utils.dev.shaders;
 import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
-import waffles.utils.dev.shaders.scripts.SLData.Type;
-import waffles.utils.dev.shaders.scripts.vars.SLVector;
-import waffles.utils.dev.shaders.scripts.vars.group.Inlet;
-import waffles.utils.dev.shaders.scripts.vars.group.Uniform;
+import waffles.utils.dev.shaders.scripts.data.group.Inlet;
+import waffles.utils.dev.shaders.scripts.data.group.Uniform;
+import waffles.utils.dev.shaders.scripts.data.group.ipt.IPTMatrix;
+import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
@@ -75,20 +75,20 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		 */
 		public default Inlet IPTMatrix(Stage s)
 		{
-			return new Inlet(Type.MATRIX, P_MATRIX, FLDMatrix());
+			return new IPTMatrix(P_MATRIX, FLDMatrix());
 		}
 	}
 
 	
 	/**
-	 * Returns a vertex {@code SLVector}.
+	 * Returns a vertex {@code SLFloat}.
 	 * 
 	 * @return  a vertex variable
 	 * 
 	 * 
-	 * @see SLVector
+	 * @see SLFloat
 	 */
-	public abstract SLVector Vertex();
+	public abstract SLFloat Vertex();
 
 	@Override
 	public abstract Format Format();

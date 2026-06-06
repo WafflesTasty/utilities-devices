@@ -1,8 +1,11 @@
-package waffles.utils.dev.shaders.scripts.vars.group;
+package waffles.utils.dev.shaders.scripts.data.group;
 
 import waffles.utils.dev.memory.GFXData;
+import waffles.utils.dev.memory.GFXField;
+import waffles.utils.dev.shaders.scripts.SLField;
+import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
-import waffles.utils.sys._depr.Variable;
+import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
@@ -13,9 +16,11 @@ import waffles.utils.sys.memory.shaders.GFXShader.Stage;
  * @version 1.1
  *
  * 
+ * @see SLVariable
  * @see SLBinding
+ * @see SLField
  */
-public class Outlet extends Variable.Base implements SLBinding
+public class Outlet extends SLVariable.Base implements SLBinding, SLField
 {
 	private int index;
 	private boolean perPatch;
@@ -30,7 +35,7 @@ public class Outlet extends Variable.Base implements SLBinding
 	 * 
 	 * @see GFXData
 	 */
-	public Outlet(Type t, String l, GFXData d)
+	public Outlet(SLType t, String l, GFXData d)
 	{
 		this(t, l, 0, d);
 	}
@@ -46,7 +51,7 @@ public class Outlet extends Variable.Base implements SLBinding
 	 * 
 	 * @see GFXData
 	 */
-	public Outlet(Type t, String l, int i, GFXData d)
+	public Outlet(SLType t, String l, int i, GFXData d)
 	{
 		super(t, l, d);
 		perPatch = false;
@@ -73,6 +78,12 @@ public class Outlet extends Variable.Base implements SLBinding
 		return perPatch;
 	}
 	
+	
+	@Override
+	public GFXField<?> Field()
+	{
+		return (GFXField<?>) super.Field();
+	}
 	
 	@Override
 	public String define(Stage s)

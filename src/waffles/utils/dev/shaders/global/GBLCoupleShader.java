@@ -1,8 +1,8 @@
 package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.VariableShader;
-import waffles.utils.dev.shaders.scripts.vars.group.Inlet;
-import waffles.utils.dev.shaders.scripts.vars.group.Outlet;
+import waffles.utils.dev.shaders.scripts.data.group.Inlet;
+import waffles.utils.dev.shaders.scripts.data.group.Outlet;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.sys.utilities.scripts.vars.Couple;
 

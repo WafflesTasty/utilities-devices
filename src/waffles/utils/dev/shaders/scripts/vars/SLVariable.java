@@ -2,6 +2,7 @@ package waffles.utils.dev.shaders.scripts.vars;
 
 import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.shaders.scripts.SLData;
+import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.lang.utilities.patterns.Labelled;
 
 /**
@@ -29,7 +30,7 @@ public interface SLVariable extends SLData, Labelled
 	 */
 	public static class Base implements SLVariable
 	{
-		private Type type;
+		private SLType type;
 		private String label;
 		private GFXData data;
 		
@@ -40,7 +41,7 @@ public interface SLVariable extends SLData, Labelled
 		 * @param d  a data dimension
 		 * @param l  a data label
 		 */
-		public Base(Type t, int d, String l)
+		public Base(SLType t, int d, String l)
 		{
 			this(t, 1, d, l);
 		}
@@ -53,9 +54,9 @@ public interface SLVariable extends SLData, Labelled
 		 * @param d  a data dimension
 		 * @param l  a data label
 		 */
-		public Base(Type t, int c, int d, String l)
+		public Base(SLType t, int c, int d, String l)
 		{
-			this(t, l, new GFXData.Base(SLData.convert(t), c, d));
+			this(t, l, new GFXData.Base(SLType.convert(t), c, d));
 		}
 		
 		/**
@@ -68,13 +69,13 @@ public interface SLVariable extends SLData, Labelled
 		 * 
 		 * @see GFXData
 		 */
-		public Base(Type t, String l, GFXData d)
+		public Base(SLType t, String l, GFXData d)
 		{
 			data = d;
 			label = l;
 			type = t;
 		}
-
+		
 		
 		@Override
 		public GFXData Field()
@@ -89,15 +90,38 @@ public interface SLVariable extends SLData, Labelled
 		}
 		
 		@Override
-		public Type Type()
+		public SLType Type()
 		{
 			return type;
 		}
 	}
 	
+		
+	/**
+	 * Casts the {@code SLVariable} to a new {@code SLType}.
+	 * 
+	 * @param type  a data type
+	 * @return  a cast declaration string
+	 */
+	public default String cast(SLType type)
+	{
+		return cast(type, Dimension());
+	}
 	
 	/**
-	 * Casts the {@code SLBinding} to a new {@code Type}.
+	 * Casts the {@code SLVariable} to a new {@code SLType}.
+	 * 
+	 * @param type  a data type
+	 * @param dim   a data dimension
+	 * @return  a cast declaration string
+	 */
+	public default String cast(SLType type, int dim)
+	{
+		return SLType.declare(type, dim) + "(" + Label() + ")";
+	}
+	
+	/**
+	 * Casts the {@code SLVariable} to a new {@code SLType}.
 	 * 
 	 * @param dim   a data dimension
 	 * @return  a cast declaration string
@@ -107,27 +131,27 @@ public interface SLVariable extends SLData, Labelled
 		return cast(Type(), dim);
 	}
 	
+	
 	/**
-	 * Casts the {@code SLBinding} to a new {@code Type}.
+	 * Indexes the {@code SLVariable} as an array.
 	 * 
-	 * @param type  a data type
-	 * @param dim   a data dimension
-	 * @return  a cast declaration string
+	 * @param idx  an index variable
+	 * @return  an indexed string
 	 */
-	public default String cast(Type type, int dim)
+	public default String index(SLVariable idx)
 	{
-		return SLData.declare(type, dim) + "(" + Label() + ")";
+		return index(idx.Label());
 	}
 	
 	/**
-	 * Casts the {@code SLBinding} to a new {@code Type}.
+	 * Indexes the {@code SLVariable} as an array.
 	 * 
-	 * @param type  a data type
-	 * @return  a cast declaration string
+	 * @param idx  an index string
+	 * @return   an indexed string
 	 */
-	public default String cast(Type type)
+	public default String index(String idx)
 	{
-		return cast(type, Dimension());
+		return Label() + "[" + idx + "]";
 	}
 	
 	
