@@ -3,9 +3,9 @@ package waffles.utils.dev.shaders;
 import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
-import waffles.utils.dev.shaders.scripts.data.group.Inlet;
-import waffles.utils.dev.shaders.scripts.data.group.Uniform;
-import waffles.utils.dev.shaders.scripts.data.group.ipt.IPTMatrix;
+import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
+import waffles.utils.dev.shaders.scripts.vars.binds.ipt.IPTMatrix;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 

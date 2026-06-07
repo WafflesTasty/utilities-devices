@@ -1,7 +1,7 @@
 package waffles.utils.dev.shaders.scripts.vars;
 
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.utilities.scripts.ScriptError;
+import waffles.utils.dev.utilities.scripts.errors.ScriptError;
 import waffles.utils.tools.primitives.Integers;
 
 /**

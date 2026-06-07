@@ -1,7 +1,7 @@
-package waffles.utils.dev.shaders.scripts.data.group.unf;
+package waffles.utils.dev.shaders.scripts.vars.binds.unf;
 
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.data.group.Uniform;
+import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.data.SLMatrix;
 import waffles.utils.sys.memory.groups.GFXGlobal;
 

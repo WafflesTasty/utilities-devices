@@ -1,4 +1,4 @@
-package waffles.utils.dev.utilities.scripts;
+package waffles.utils.dev.utilities.scripts.errors;
 
 /**
  * A {@code ScriptError} is thrown during shader scripting errors.

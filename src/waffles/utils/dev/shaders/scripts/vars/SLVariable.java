@@ -117,7 +117,17 @@ public interface SLVariable extends SLData, Labelled
 	 */
 	public default String cast(SLType type, int dim)
 	{
-		return SLType.declare(type, dim) + "(" + Label() + ")";
+		String cast = Label();
+		if(type == Type())
+		{
+			if(dim == Dimension())
+			{
+				return cast;
+			}
+		}
+		
+		cast = "(" + cast + ")";
+		return SLType.declare(type, dim) + cast;
 	}
 	
 	/**
@@ -140,7 +150,7 @@ public interface SLVariable extends SLData, Labelled
 	 */
 	public default String index(SLVariable idx)
 	{
-		return index(idx.Label());
+		return index(idx.cast(SLType.INTEGER, 1));
 	}
 	
 	/**

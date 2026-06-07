@@ -1,15 +1,15 @@
-package waffles.utils.dev.shaders.scripts.data.group;
+package waffles.utils.dev.shaders.scripts.vars.binds;
 
 import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.memory.GFXField;
+import waffles.utils.dev.shaders.scripts.SLField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
 import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
-import waffles.utils.sys.utilities.scripts.vars.Couple;
 
 /**
- * An {@code Inlet} defines an {@code SLBinding} as an input field.
+ * An {@code Outlet} defines an {@code SLBinding} as an output field.
  *
  * @author Waffles
  * @since 09 Jun 2025
@@ -18,14 +18,15 @@ import waffles.utils.sys.utilities.scripts.vars.Couple;
  * 
  * @see SLVariable
  * @see SLBinding
+ * @see SLField
  */
-public class Inlet extends SLVariable.Base implements SLBinding
+public class Outlet extends SLVariable.Base implements SLBinding, SLField
 {
 	private int index;
 	private boolean perPatch;
-
+	
 	/**
-	 * Creates a new {@code Inlet}.
+	 * Creates a new {@code Outlet}.
 	 * 
 	 * @param t  a data type
 	 * @param l  a data label
@@ -34,18 +35,13 @@ public class Inlet extends SLVariable.Base implements SLBinding
 	 * 
 	 * @see GFXData
 	 */
-	public Inlet(SLType t, String l, GFXField d)
+	public Outlet(SLType t, String l, GFXData d)
 	{
-		this(t, l, d.ID(), d);
-	}
-	
-	public Inlet(Couple c, int i)
-	{
-		super(c.Type(), c.Dimension(), c.Label());
+		this(t, l, 0, d);
 	}
 
 	/**
-	 * Creates a new {@code Inlet}.
+	 * Creates a new {@code Outlet}.
 	 * 
 	 * @param t  a data type
 	 * @param l  a data label
@@ -55,15 +51,15 @@ public class Inlet extends SLVariable.Base implements SLBinding
 	 * 
 	 * @see GFXData
 	 */
-	public Inlet(SLType t, String l, int i, GFXData d)
+	public Outlet(SLType t, String l, int i, GFXData d)
 	{
 		super(t, l, d);
 		perPatch = false;
 		index = i;
 	}
-	
+
 	/**
-	 * Changes the patch mode of the {@code Inlet}.
+	 * Changes the patch mode of the {@code Outlet}.
 	 * 
 	 * @param patch  a per-patch mode
 	 */
@@ -73,7 +69,7 @@ public class Inlet extends SLVariable.Base implements SLBinding
 	}
 	
 	/**
-	 * Returns the patch mode of the {@code Inlet}.
+	 * Returns the patch mode of the {@code Outlet}.
 	 * 
 	 * @return  a per-patch mode
 	 */
@@ -84,43 +80,38 @@ public class Inlet extends SLVariable.Base implements SLBinding
 	
 	
 	@Override
+	public GFXField<?> Field()
+	{
+		return (GFXField<?>) super.Field();
+	}
+	
+	@Override
 	public String define(Stage s)
 	{
-		String dcl = "in " + declare();
-		switch(s)
-		{
-		case TES_CONTROL:
-		case GEOMETRY:
-		{
-			dcl += "[]";
-			break;
-		}
-		case TES_EVAL:
+		String dcl = "out " + declare();
+		if(s == Stage.TES_CONTROL)
 		{
 			if(isPerPatch())
 				dcl = "patch " + dcl;
 			else
-				dcl += "[]";
-			break;
+				dcl = dcl + "[]";
 		}
-		case VERTEX:
-		case FRAGMENT:
-		case COMPUTE:
-		default:
-			break;
 		
-		}		
-
-		String def = "\r\n";
-		def = "\r\n" + Header() + "\r\n";
-		def += dcl + ";" + "\r\n";
-		return def;
+		if(s.hasNext())
+		{
+			String def = "\r\n";
+			def = "\r\n" + Header() + "\r\n";
+			def += dcl + ";" + "\r\n";
+			return def;
+		}
+		
+		return dcl + ";" + "\r\n";
 	}
 	
 	@Override
 	public String Label()
 	{
-		return "i_" + super.Label();
+		return "o_" + super.Label();
 	}
 
 	@Override

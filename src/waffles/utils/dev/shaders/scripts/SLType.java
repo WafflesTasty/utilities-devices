@@ -2,7 +2,7 @@ package waffles.utils.dev.shaders.scripts;
 
 import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.memory.GFXType;
-import waffles.utils.dev.utilities.scripts.ScriptError;
+import waffles.utils.dev.utilities.scripts.errors.ScriptError;
 
 /**
  * An {@code SLType} defines a primitive scripting data type.

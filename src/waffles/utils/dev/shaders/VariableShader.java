@@ -1,5 +1,7 @@
 package waffles.utils.dev.shaders;
 
+import waffles.utils.dev.utilities.scripts.head.Bodied;
+import waffles.utils.dev.utilities.scripts.head.Headed;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.tools.patterns.properties.values.Sourced;
 
@@ -14,8 +16,9 @@ import waffles.utils.tools.patterns.properties.values.Sourced;
  * 
  * 
  * @see Sourced
+ * @see Bodied
  */
-public interface VariableShader extends Sourced<String>
+public interface VariableShader extends Bodied, Sourced<String>
 {	
 	/**
 	 * A {@code Format} defines settings for a {@code VariableShader}.
@@ -25,15 +28,11 @@ public interface VariableShader extends Sourced<String>
 	 * @version 1.1
 	 * 
 	 * 
-	 * @see VariableShader
+	 * @see Headed
 	 */
-	public static interface Format
+	public static interface Format extends Headed
 	{
-		/**
-		 * Constructs the header of the {@code VariableShader}.
-		 * 
-		 * @return  a header string
-		 */
+		@Override
 		public default String Header()
 		{
 			return "#version 450 core" + "\r\n";
@@ -64,18 +63,7 @@ public interface VariableShader extends Sourced<String>
 	{
 		return new Format(){};
 	}
-	
-	/**
-	 * Constructs the header of the {@code VariableShader}.
-	 * 
-	 * @return  a header string
-	 */
-	public default String Header()
-	{
-		return Format().Header();
-	}
-	
-	
+		
 	/**
 	 * Constructs the constants of the {@code VariableShader}.
 	 * 
@@ -123,8 +111,15 @@ public interface VariableShader extends Sourced<String>
 	 * 
 	 * @return  a body string
 	 */
+	@Override
 	public abstract String Body();
 
+	
+	@Override
+	public default String Header()
+	{
+		return Format().Header();
+	}
 
 	@Override
 	public default String Source()

@@ -1,8 +1,8 @@
-package waffles.utils.dev.shaders.scripts.data.group.opt;
+package waffles.utils.dev.shaders.scripts.vars.binds.opt;
 
 import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.data.group.Outlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
 import waffles.utils.dev.shaders.scripts.vars.data.SLMatrix;
 
 /**

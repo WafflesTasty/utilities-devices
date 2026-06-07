@@ -1,13 +1,12 @@
-package waffles.utils.dev.shaders.scripts.data.group.ipt;
+package waffles.utils.dev.shaders.scripts.vars.binds.opt;
 
 import waffles.utils.dev.memory.GFXData;
-import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.data.group.Inlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
 
 /**
- * An {@code IPTFloat} defines a floating-point {@code Inlet}.
+ * An {@code OPTFloat} defines a floating-point {@code Outlet}.
  *
  * @author Waffles
  * @since May 28, 2026
@@ -15,12 +14,12 @@ import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
  *
  * 
  * @see SLFloat
- * @see Inlet
+ * @see Outlet
  */
-public class IPTFloat extends Inlet implements SLFloat
+public class OPTFloat extends Outlet implements SLFloat
 {
 	/**
-	 * Creates a new {@code IPTFloat}.
+	 * Creates a new {@code OPTFloat}.
 	 * 
 	 * @param l  a data label
 	 * @param i  a data index
@@ -29,21 +28,21 @@ public class IPTFloat extends Inlet implements SLFloat
 	 * 
 	 * @see GFXData
 	 */
-	public IPTFloat(String l, int i, GFXData d)
+	public OPTFloat(String l, int i, GFXData d)
 	{
 		super(SLType.FLOAT, l, i, d);
 	}
 	
 	/**
-	 * Creates a new {@code IPTFloat}.
+	 * Creates a new {@code OPTFloat}.
 	 * 
 	 * @param l  a data label
 	 * @param d  a data source
 	 * 
 	 * 
-	 * @see GFXField
+	 * @see GFXData
 	 */
-	public IPTFloat(String l, GFXField<?> d)
+	public OPTFloat(String l, GFXData d)
 	{
 		super(SLType.FLOAT, l, d);
 	}

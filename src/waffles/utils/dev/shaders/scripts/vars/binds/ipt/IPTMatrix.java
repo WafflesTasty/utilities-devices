@@ -1,9 +1,9 @@
-package waffles.utils.dev.shaders.scripts.data.group.ipt;
+package waffles.utils.dev.shaders.scripts.vars.binds.ipt;
 
 import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.data.group.Inlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
 import waffles.utils.dev.shaders.scripts.vars.data.SLMatrix;
 
 /**

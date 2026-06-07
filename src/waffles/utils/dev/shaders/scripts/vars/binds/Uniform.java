@@ -1,4 +1,4 @@
-package waffles.utils.dev.shaders.scripts.data.group;
+package waffles.utils.dev.shaders.scripts.vars.binds;
 
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
