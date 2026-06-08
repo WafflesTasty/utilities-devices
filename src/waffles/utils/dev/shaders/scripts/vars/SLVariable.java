@@ -168,7 +168,7 @@ public interface SLVariable extends SLData, Labelled
 	@Override
 	public default String declare()
 	{
-		String dcl = SLData.super.declare();
+		String dcl = DataType();
 		dcl += " " + Label();
 		if(Count() > 1)
 		{

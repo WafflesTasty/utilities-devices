@@ -1,6 +1,5 @@
 package waffles.utils.dev.shaders;
 
-import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
 import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
@@ -28,6 +27,10 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	 * Defines a matrix {@code GFXField} label.
 	 */
 	public static final String P_MATRIX = "Matrix";
+	/**
+	 * Defines an OpenGL {@code gl_Position} label.
+	 */
+	public static final String GL_POSITION = "gl_Position";
 	
 	/**
 	 * A {@code Format} defines settings for a {@code VertexShader}.
@@ -43,17 +46,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	public static interface Format extends GBLCoupleShader.Format, GBLMatrixShader.Format
 	{
 		/**
-		 * Returns a matrix shader {@code GFXField}.
-		 * 
-		 * @return  a matrix field
-		 * 
-		 * 
-		 * @see GFXField
-		 */
-		public abstract GFXField<Float> FLDMatrix();
-		
-		/**
-		 * Indicates use of the matrix {@code GFXField}.
+		 * Indicates use of the matrix {@code Input}.
 		 * 
 		 * @param s  a shader stage
 		 * @return  {@code true} for a matrix field
@@ -64,19 +57,16 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		}
 	
 		/**
-		 * Returns a matrix shader {@code Inlet}.
+		 * Returns a matrix shader {@code Input}.
 		 * 
 		 * @param s  a shader stage
-		 * @return   a matrix inlet
+		 * @return   a matrix input
 		 * 
 		 * 
-		 * @see Inlet
+		 * @see IPTMatrix
 		 * @see Stage
 		 */
-		public default IPTMatrix IPTMatrix(Stage s)
-		{
-			return new IPTMatrix(P_MATRIX, FLDMatrix());
-		}
+		public abstract IPTMatrix IPTMatrix(Stage s);
 	}
 
 	
@@ -117,7 +107,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	public default String Body()
 	{
 		String src = "    ";
-		src += "gl_Position = ";
+		src += GL_POSITION + " = ";
 		
 		if(Format().useGBLMatrix(Stage()))
 		{
