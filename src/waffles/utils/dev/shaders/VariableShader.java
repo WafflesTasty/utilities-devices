@@ -21,6 +21,11 @@ import waffles.utils.tools.patterns.properties.values.Sourced;
 public interface VariableShader extends Bodied, Sourced<String>
 {	
 	/**
+	 * Defines an OpenGL {@code gl_Position} label.
+	 */
+	public static final String GL_POSITION = "gl_Position";
+	
+	/**
 	 * A {@code Format} defines settings for a {@code VariableShader}.
 	 *
 	 * @author Waffles
@@ -84,14 +89,17 @@ public interface VariableShader extends Bodied, Sourced<String>
 		return "";
 	}
 
-	
 	/**
 	 * Constructs the variables of the {@code VariableShader}.
 	 * 
 	 * @return  a variable string
 	 */
-	public abstract String Globals();
-			
+	public default String Globals()
+	{
+		return "";
+	}
+
+	
 	/**
 	 * Constructs the output of the {@code VariableShader}.
 	 * 

@@ -27,10 +27,6 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	 * Defines a matrix {@code GFXField} label.
 	 */
 	public static final String P_MATRIX = "Matrix";
-	/**
-	 * Defines an OpenGL {@code gl_Position} label.
-	 */
-	public static final String GL_POSITION = "gl_Position";
 	
 	/**
 	 * A {@code Format} defines settings for a {@code VertexShader}.

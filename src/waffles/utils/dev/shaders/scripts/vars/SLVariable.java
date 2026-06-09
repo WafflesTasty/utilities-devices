@@ -164,6 +164,17 @@ public interface SLVariable extends SLData, Labelled
 		return Label() + "[" + idx + "]";
 	}
 	
+	/**
+	 * Indexes the {@code SLVariable} as an array.
+	 * 
+	 * @param idx  an array index
+	 * @return  an indexed string
+	 */
+	public default String index(int idx)
+	{
+		return index("" + idx + "");
+	}
+	
 	
 	@Override
 	public default String declare()

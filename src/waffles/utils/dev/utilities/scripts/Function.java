@@ -88,7 +88,6 @@ public interface Function extends Bodied, Definitive, Labelled
 		src += "{" + "\r\n";
 		src += Body();
 		src += "}" + "\r\n";
-		src += "\r\n";
 		return src;
 	}
 	

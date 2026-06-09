@@ -109,6 +109,6 @@ public class Parameter extends SLVariable.Base
 	@Override
 	public String declare()
 	{
-		return Route() + " " + super.declare();
+		return Route().Label() + " " + super.declare();
 	}
 }

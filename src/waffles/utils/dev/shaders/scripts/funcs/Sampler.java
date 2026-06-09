@@ -20,7 +20,10 @@ import waffles.utils.geom.utilities.Dimensional;
  */
 public class Sampler implements Function, Dimensional
 {
-	private static final String LABEL = "texture";
+	/**
+	 * Defines a {@code Sampler} function label.
+	 */
+	public static final String LABEL = "texture";
 	
 	
 	private UNFSampler smp;

@@ -20,7 +20,10 @@ import waffles.utils.geom.utilities.Dimensional;
  */
 public class Texeler implements Function, Dimensional
 {
-	private static final String LABEL = "texelFetch";
+	/**
+	 * Defines a {@code Texeler} function label.
+	 */
+	public static final String LABEL = "texelFetch";
 	
 	
 	private UNFSampler smp;
