@@ -65,16 +65,20 @@ public interface SLVector<N extends Number> extends SLVariable
 	 */
 	public default String complete(N... vals)
 	{	
-		String vec = Label();
+		String src = Label();
+		if(Dimension() == MAX_DIM)
+		{
+			return src;
+		}
 		
 		int max = Integers.min(vals.length, MAX_DIM);
 		for(int k = Dimension(); k < max; k++)
 		{
-			vec += ", " + vals[k];
+			src += ", " + vals[k];
 		}
 		
 		String dcl = SLType.declare(Type(), max);
-		return dcl + "(" + vec + ")";
+		return dcl + "(" + src + ")";
 	}
 		
 	/**
