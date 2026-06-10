@@ -1,11 +1,11 @@
 package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.scripts.funcs.Mixer;
+import waffles.utils.dev.shaders.scripts.vars.SLCouple;
 import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
 import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
-import waffles.utils.sys.utilities.scripts.vars.Couple;
 
 /**
  * A {@code GBLCoupleMixer} defines a couple shader with mixed data.
@@ -79,7 +79,7 @@ public interface GBLCoupleMixer extends GBLCoupleShader
 	public default String Body()
 	{
 		String src = "";
-		for(Couple c : Format().Couples(Stage()))
+		for(SLCouple c : Format().Couples(Stage()))
 		{
 			src += "    ";
 			if(Stage() != Stage.TES_EVAL

@@ -11,7 +11,7 @@ import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 /**
  * A {@code VertexShader} defines a bare-bones interface for a vertex shader.
  * A vector input can be multiplied with a local and global matrix, while
- * additional data can be passed to the next stage as a {@code Couple}.
+ * additional data can be passed to the next stage as a {@code SLCouple}.
  *
  * @author Waffles
  * @since Jan 6, 2024

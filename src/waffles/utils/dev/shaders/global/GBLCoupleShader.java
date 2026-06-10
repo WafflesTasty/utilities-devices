@@ -1,13 +1,13 @@
 package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.VariableShader;
+import waffles.utils.dev.shaders.scripts.vars.SLCouple;
 import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
 import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
-import waffles.utils.sys.utilities.scripts.vars.Couple;
 
 /**
- * A {@code GBLCoupleShader} defines a {@code VariableShader} with {@code Couple} data.
+ * A {@code GBLCoupleShader} defines a {@code VariableShader} with {@code SLCouple} data.
  *
  * @author Waffles
  * @since Jan 6, 2024
@@ -37,11 +37,11 @@ public interface GBLCoupleShader extends VariableShader
 		 * @return   a couple array
 		 * 
 		 * 
-		 * @see Couple
+		 * @see SLCouple
 		 */
-		public default Couple[] Couples(Stage s)
+		public default SLCouple[] Couples(Stage s)
 		{
-			return new Couple[0];
+			return new SLCouple[0];
 		}
 	}
 
@@ -54,7 +54,7 @@ public interface GBLCoupleShader extends VariableShader
 	{
 		String src = "";
 		Format fmt = Format();
-		for(Couple c : fmt.Couples(Stage()))
+		for(SLCouple c : fmt.Couples(Stage()))
 		{
 			Outlet o = c.output(Stage());
 			src += o.define(Stage());
@@ -68,7 +68,7 @@ public interface GBLCoupleShader extends VariableShader
 	{
 		String src = "";
 		Format fmt = Format();
-		for(Couple c : fmt.Couples(Stage()))
+		for(SLCouple c : fmt.Couples(Stage()))
 		{
 			Inlet i = c.input(Stage());
 			src += i.define(Stage());
@@ -82,7 +82,7 @@ public interface GBLCoupleShader extends VariableShader
 	{
 		String src = "";
 		Format fmt = Format();
-		for(Couple c : fmt.Couples(Stage()))
+		for(SLCouple c : fmt.Couples(Stage()))
 		{
 			src += "    " + c.connect(Stage()) + ";" + "\r\n";
 		}
