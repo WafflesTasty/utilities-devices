@@ -2,6 +2,7 @@ package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.scripts.funcs.Sampler;
+import waffles.utils.dev.shaders.scripts.funcs.Texeler;
 import waffles.utils.dev.shaders.scripts.vars.SLVector;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFSampler;
 import waffles.utils.sys.memory.groups.GFXSampler;
@@ -90,6 +91,7 @@ public interface GBLSamplerShader extends VariableShader
 			return new UNFSampler(P_SAMPLER, GBLSampler());
 		}
 		
+		
 		/**
 		 * Returns the sampler {@code Function}.
 		 * 
@@ -102,8 +104,69 @@ public interface GBLSamplerShader extends VariableShader
 		{
 			return new Sampler(UNFSampler());
 		}
+		
+		/**
+		 * Returns the texeler {@code Function}.
+		 * 
+		 * @return  a texeler function
+		 * 
+		 * 
+		 * @see Texeler
+		 */
+		public default Texeler Texeler()
+		{
+			return new Texeler(UNFSampler());
+		}		
 	}
 		
+		
+	/**
+	 * Returns a variable call of the {@code Texeler}.
+	 * 
+	 * @param i  an index string
+	 * @param v  a coordinate vector
+	 * @param l  a detail vector
+	 * @return   a call string
+	 * 
+	 * 
+	 * @see SLVector
+	 */
+	public default String texel(String i, SLVector<?> v, SLVector<?> l)
+	{
+		return Format().Texeler().call(i, v, l);
+	}
+	
+	/**
+	 * Returns a variable call of the {@code Texeler}.
+	 * 
+	 * @param i  an index vector
+	 * @param v  a coordinate vector
+	 * @param l  a detail vector
+	 * @return   a call string
+	 * 
+	 * 
+	 * @see SLVector
+	 */
+	public default String texel(SLVector<?> i, SLVector<?> v, SLVector<?> l)
+	{
+		return Format().Texeler().call(i, v, l);
+	}
+		
+	/**
+	 * Returns a variable call of the {@code Texeler}.
+	 * 
+	 * @param v  a coordinate vector
+	 * @param l  a detail vector
+	 * @return   a call string
+	 * 
+	 * 
+	 * @see SLVector
+	 */
+	public default String texel(SLVector<?> v, SLVector<?> l)
+	{
+		return Format().Texeler().call(v, l);
+	}
+
 	
 	/**
 	 * Returns a variable call of the {@code Sampler}.
@@ -148,7 +211,7 @@ public interface GBLSamplerShader extends VariableShader
 	{
 		return Format().Sampler().call(v);
 	}
-
+	
 	
 	@Override
 	public abstract Format Format();
