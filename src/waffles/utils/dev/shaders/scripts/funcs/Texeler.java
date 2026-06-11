@@ -60,7 +60,7 @@ public class Texeler implements Function, Dimensional
 		
 		String vars = "";
 		vars += smp.index(i) + ", ";
-		vars += v.cast(SLType.FLOAT, d) + ", ";
+		vars += v.cast(SLType.INTEGER, d) + ", ";
 		vars += l.cast(SLType.INTEGER, 1);
 		return call(vars);
 	}
@@ -83,7 +83,7 @@ public class Texeler implements Function, Dimensional
 		
 		String vars = "";
 		vars += smp.index(i) + ", ";
-		vars += v.cast(SLType.FLOAT, d) + ", ";
+		vars += v.cast(SLType.INTEGER, d) + ", ";
 		vars += l.cast(SLType.INTEGER, 1);
 		return call(vars);
 	}
@@ -104,7 +104,7 @@ public class Texeler implements Function, Dimensional
 		
 		
 		String vars = smp.Label() + ", ";
-		vars += v.cast(SLType.FLOAT, d) + ", ";
+		vars += v.cast(SLType.INTEGER, d) + ", ";
 		vars += l.cast(SLType.INTEGER, 1);
 		return call(vars);
 	}
@@ -123,7 +123,7 @@ public class Texeler implements Function, Dimensional
 		return new Parameter[]
 		{
 			new Parameter(SLType.SAMPLER, 1, "smp"),
-			new Parameter(SLType.FLOAT, d, "pos"),
+			new Parameter(SLType.INTEGER, d, "pos"),
 			new Parameter(SLType.INTEGER, 1, "lod")
 		};
 	}
