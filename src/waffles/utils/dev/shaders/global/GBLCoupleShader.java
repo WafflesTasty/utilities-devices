@@ -2,8 +2,8 @@ package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.scripts.vars.SLCouple;
-import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
-import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Input;
+import waffles.utils.dev.shaders.scripts.vars.binds.Output;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
@@ -56,7 +56,7 @@ public interface GBLCoupleShader extends VariableShader
 		Format fmt = Format();
 		for(SLCouple c : fmt.Couples(Stage()))
 		{
-			Outlet o = c.output(Stage());
+			Output o = c.output(Stage());
 			src += o.define(Stage());
 		}
 
@@ -70,7 +70,7 @@ public interface GBLCoupleShader extends VariableShader
 		Format fmt = Format();
 		for(SLCouple c : fmt.Couples(Stage()))
 		{
-			Inlet i = c.input(Stage());
+			Input i = c.input(Stage());
 			src += i.define(Stage());
 		}
 		

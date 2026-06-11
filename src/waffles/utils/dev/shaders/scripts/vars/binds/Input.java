@@ -1,7 +1,7 @@
 package waffles.utils.dev.shaders.scripts.vars.binds;
 
-import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.memory.GFXField;
+import waffles.utils.dev.shaders.scripts.SLField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
 import waffles.utils.dev.shaders.scripts.vars.SLCouple;
@@ -9,7 +9,7 @@ import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
- * An {@code Inlet} defines an {@code SLBinding} as an input field.
+ * An {@code Input} defines an {@code SLBinding} as an input field.
  *
  * @author Waffles
  * @since 09 Jun 2025
@@ -18,70 +18,56 @@ import waffles.utils.sys.memory.shaders.GFXShader.Stage;
  * 
  * @see SLVariable
  * @see SLBinding
+ * @see SLField
  */
-public class Inlet extends SLVariable.Base implements SLBinding
+public class Input extends SLVariable.Base implements SLBinding, SLField
 {
 	private int index;
-	private boolean perPatch;
+	private SLCouple couple;
 
 	/**
-	 * Creates a new {@code Inlet}.
+	 * Creates a new {@code Input}.
 	 * 
-	 * @param t  a data type
-	 * @param l  a data label
-	 * @param d  a data source
+	 * @param cpl  a data couple
+	 * @param idx  a data index
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see SLCouple
 	 */
-	public Inlet(SLType t, String l, GFXField d)
+	public Input(SLCouple cpl, int idx)
 	{
-		this(t, l, d.ID(), d);
+		super(cpl.Type(), cpl.Dimension(), cpl.Label());
+		index = idx; couple = cpl;
 	}
 	
-	public Inlet(SLCouple c, int i)
-	{
-		super(c.Type(), c.Dimension(), c.Label());
-	}
-
 	/**
-	 * Creates a new {@code Inlet}.
+	 * Creates a new {@code Input}.
 	 * 
 	 * @param t  a data type
 	 * @param l  a data label
-	 * @param i  a data index
 	 * @param d  a data source
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see GFXField
+	 * @see SLType
 	 */
-	public Inlet(SLType t, String l, int i, GFXData d)
+	public Input(SLType t, String l, GFXField<?> d)
 	{
 		super(t, l, d);
-		perPatch = false;
-		index = i;
+		index = d.ID();
 	}
 	
-	/**
-	 * Changes the patch mode of the {@code Inlet}.
-	 * 
-	 * @param patch  a per-patch mode
-	 */
-	public void setPerPatch(boolean patch)
-	{
-		perPatch = patch;
-	}
-	
-	/**
-	 * Returns the patch mode of the {@code Inlet}.
-	 * 
-	 * @return  a per-patch mode
-	 */
+
+	@Override
 	public boolean isPerPatch()
 	{
-		return perPatch;
+		if(couple != null)
+		{
+			return couple.isPerPatch();
+		}
+		
+		return false;
 	}
-	
 	
 	@Override
 	public String define(Stage s)
@@ -122,9 +108,9 @@ public class Inlet extends SLVariable.Base implements SLBinding
 	{
 		return "i_" + super.Label();
 	}
-
+	
 	@Override
-	public long Index()
+	public int ID()
 	{
 		return index;
 	}

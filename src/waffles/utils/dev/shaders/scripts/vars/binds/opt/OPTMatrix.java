@@ -1,12 +1,13 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.opt;
 
-import waffles.utils.dev.memory.GFXData;
+import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
+import waffles.utils.dev.shaders.scripts.vars.SLCouple;
+import waffles.utils.dev.shaders.scripts.vars.binds.Output;
 import waffles.utils.dev.shaders.scripts.vars.data.SLMatrix;
 
 /**
- * An {@code OPTMatrix} defines a matrix {@code Outlet}.
+ * An {@code OPTMatrix} defines a matrix {@code Output}.
  *
  * @author Waffles
  * @since May 28, 2026
@@ -14,23 +15,22 @@ import waffles.utils.dev.shaders.scripts.vars.data.SLMatrix;
  *
  * 
  * @see SLMatrix
- * @see Outlet
+ * @see Output
  */
-public class OPTMatrix extends Outlet implements SLMatrix
+public class OPTMatrix extends Output implements SLMatrix
 {
 	/**
 	 * Creates a new {@code OPTMatrix}.
 	 * 
-	 * @param l  a data label
-	 * @param i  a data index
-	 * @param d  a data source
+	 * @param cpl  a data couple
+	 * @param idx  a data index
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see SLCouple
 	 */
-	public OPTMatrix(String l, int i, GFXData d)
+	public OPTMatrix(SLCouple cpl, int idx)
 	{
-		super(SLType.MATRIX, l, i, d);
+		super(cpl, idx);
 	}
 	
 	/**
@@ -40,9 +40,9 @@ public class OPTMatrix extends Outlet implements SLMatrix
 	 * @param d  a data source
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see GFXField
 	 */
-	public OPTMatrix(String l, GFXData d)
+	public OPTMatrix(String l, GFXField<?> d)
 	{
 		super(SLType.MATRIX, l, d);
 	}

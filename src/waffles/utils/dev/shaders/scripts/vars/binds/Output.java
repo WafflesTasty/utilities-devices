@@ -1,15 +1,15 @@
 package waffles.utils.dev.shaders.scripts.vars.binds;
 
-import waffles.utils.dev.memory.GFXData;
 import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.scripts.SLField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
+import waffles.utils.dev.shaders.scripts.vars.SLCouple;
 import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
- * An {@code Outlet} defines an {@code SLBinding} as an output field.
+ * An {@code Output} defines an {@code SLBinding} as an output field.
  *
  * @author Waffles
  * @since 09 Jun 2025
@@ -20,69 +20,53 @@ import waffles.utils.sys.memory.shaders.GFXShader.Stage;
  * @see SLBinding
  * @see SLField
  */
-public class Outlet extends SLVariable.Base implements SLBinding, SLField
+public class Output extends SLVariable.Base implements SLBinding, SLField
 {
 	private int index;
-	private boolean perPatch;
+	private SLCouple couple;
 	
 	/**
-	 * Creates a new {@code Outlet}.
+	 * Creates a new {@code Output}.
 	 * 
-	 * @param t  a data type
-	 * @param l  a data label
-	 * @param d  a data source
+	 * @param cpl  a data couple
+	 * @param idx  a data index
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see SLCouple
 	 */
-	public Outlet(SLType t, String l, GFXData d)
+	public Output(SLCouple cpl, int idx)
 	{
-		this(t, l, 0, d);
+		super(cpl.Type(), cpl.Dimension(), cpl.Label());
+		index = idx; couple = cpl;
 	}
-
+	
 	/**
-	 * Creates a new {@code Outlet}.
+	 * Creates a new {@code Output}.
 	 * 
 	 * @param t  a data type
 	 * @param l  a data label
-	 * @param i  a data index
 	 * @param d  a data source
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see GFXField
+	 * @see SLType
 	 */
-	public Outlet(SLType t, String l, int i, GFXData d)
+	public Output(SLType t, String l, GFXField<?> d)
 	{
 		super(t, l, d);
-		perPatch = false;
-		index = i;
+		index = d.ID();
 	}
+		
 
-	/**
-	 * Changes the patch mode of the {@code Outlet}.
-	 * 
-	 * @param patch  a per-patch mode
-	 */
-	public void setPerPatch(boolean patch)
-	{
-		perPatch = patch;
-	}
-	
-	/**
-	 * Returns the patch mode of the {@code Outlet}.
-	 * 
-	 * @return  a per-patch mode
-	 */
+	@Override
 	public boolean isPerPatch()
 	{
-		return perPatch;
-	}
-	
-	
-	@Override
-	public GFXField<?> Field()
-	{
-		return (GFXField<?>) super.Field();
+		if(couple != null)
+		{
+			return couple.isPerPatch();
+		}
+		
+		return false;
 	}
 	
 	@Override
@@ -115,7 +99,7 @@ public class Outlet extends SLVariable.Base implements SLBinding, SLField
 	}
 
 	@Override
-	public long Index()
+	public int ID()
 	{
 		return index;
 	}

@@ -1,12 +1,13 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.opt;
 
-import waffles.utils.dev.memory.GFXData;
+import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
+import waffles.utils.dev.shaders.scripts.vars.SLCouple;
+import waffles.utils.dev.shaders.scripts.vars.binds.Output;
 import waffles.utils.dev.shaders.scripts.vars.data.SLInteger;
 
 /**
- * An {@code OPTInteger} defines an integer {@code Outlet}.
+ * An {@code OPTInteger} defines an integer {@code Output}.
  *
  * @author Waffles
  * @since May 28, 2026
@@ -14,23 +15,22 @@ import waffles.utils.dev.shaders.scripts.vars.data.SLInteger;
  *
  * 
  * @see SLInteger
- * @see Outlet
+ * @see Output
  */
-public class OPTInteger extends Outlet implements SLInteger
+public class OPTInteger extends Output implements SLInteger
 {
 	/**
 	 * Creates a new {@code OPTInteger}.
 	 * 
-	 * @param l  a data label
-	 * @param i  a data index
-	 * @param d  a data source
+	 * @param cpl  a data couple
+	 * @param idx  a data index
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see SLCouple
 	 */
-	public OPTInteger(String l, int i, GFXData d)
+	public OPTInteger(SLCouple cpl, int idx)
 	{
-		super(SLType.INTEGER, l, i, d);
+		super(cpl, idx);
 	}
 	
 	/**
@@ -40,9 +40,9 @@ public class OPTInteger extends Outlet implements SLInteger
 	 * @param d  a data source
 	 * 
 	 * 
-	 * @see GFXData
+	 * @see GFXField
 	 */
-	public OPTInteger(String l, GFXData d)
+	public OPTInteger(String l, GFXField<?> d)
 	{
 		super(SLType.INTEGER, l, d);
 	}

@@ -94,6 +94,12 @@ public interface SLField extends Discernible, SLVariable
 		{
 			return (GFXField<?>) super.Field();
 		}
+	
+		@Override
+		public int ID()
+		{
+			return Field().ID();
+		}
 	}
 	
 	
@@ -103,14 +109,4 @@ public interface SLField extends Discernible, SLVariable
 	 * @return  a patch mode
 	 */
 	public abstract boolean isPerPatch();
-	
-	
-	@Override
-	public abstract GFXField<?> Field();
-	
-	@Override
-	public default int ID()
-	{
-		return Field().ID();
-	}
 }

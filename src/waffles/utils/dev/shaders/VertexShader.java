@@ -2,7 +2,7 @@ package waffles.utils.dev.shaders;
 
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
-import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Input;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.binds.ipt.IPTMatrix;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
@@ -92,7 +92,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		String src = GBLMatrixShader.super.Globals();
 		if(Format().useFLDMatrix(Stage()))
 		{
-			Inlet iMatrix = Format().IPTMatrix(Stage());
+			Input iMatrix = Format().IPTMatrix(Stage());
 			src += iMatrix.define(Stage());		
 		}
 		
@@ -113,7 +113,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		
 		if(Format().useFLDMatrix(Stage()))
 		{
-			Inlet iMatrix = Format().IPTMatrix(Stage());
+			Input iMatrix = Format().IPTMatrix(Stage());
 			src += iMatrix.Label() + " * ";
 		}
 		

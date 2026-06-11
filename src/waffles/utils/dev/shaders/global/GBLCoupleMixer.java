@@ -2,8 +2,8 @@ package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.scripts.funcs.Mixer;
 import waffles.utils.dev.shaders.scripts.vars.SLCouple;
-import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
-import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Input;
+import waffles.utils.dev.shaders.scripts.vars.binds.Output;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
@@ -92,9 +92,9 @@ public interface GBLCoupleMixer extends GBLCoupleShader
 
 			
 			int d = c.Dimension();
-			Inlet ipt = c.input(Stage());
+			Input ipt = c.input(Stage());
 			Mixer mix = Format().Mixer(Weight(), d);
-			Outlet opt = c.output(Stage());
+			Output opt = c.output(Stage());
 			
 			src += opt.Label() + " = ";
 			src += mix.calls(ipt);

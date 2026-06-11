@@ -3,8 +3,8 @@ package waffles.utils.dev.shaders.scripts.vars;
 import waffles.utils.dev.memory.GFXField;
 import waffles.utils.dev.shaders.scripts.SLField;
 import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.vars.binds.Inlet;
-import waffles.utils.dev.shaders.scripts.vars.binds.Outlet;
+import waffles.utils.dev.shaders.scripts.vars.binds.Input;
+import waffles.utils.dev.shaders.scripts.vars.binds.Output;
 import waffles.utils.dev.shaders.scripts.vars.binds.ipt.IPTFloat;
 import waffles.utils.dev.shaders.scripts.vars.binds.ipt.IPTInteger;
 import waffles.utils.dev.shaders.scripts.vars.binds.ipt.IPTMatrix;
@@ -85,28 +85,27 @@ public class SLCouple extends SLField.Base
 	 * @return   an input
 	 * 
 	 * 
-	 * @see Inlet
+	 * @see Input
 	 */
-	public <I extends Inlet> I input(Stage s)
+	public <I extends Input> I input(Stage s)
 	{
 		int idx = index(s);
 		
-		Inlet ipt;
+		Input ipt;
 		switch(Type())
 		{
 		case FLOAT:
-			ipt = new IPTFloat(Label(), idx, Field()); break;
+			ipt = new IPTFloat(this, idx); break;
 		case INTEGER:
-			ipt = new IPTInteger(Label(), idx, Field()); break;
+			ipt = new IPTInteger(this, idx); break;
 		case MATRIX:
-			ipt = new IPTMatrix(Label(), idx, Field()); break;
+			ipt = new IPTMatrix(this, idx); break;
 		case SAMPLER:
 		case DOUBLE:
 		default:
-			ipt = new Inlet(Type(), Label(), idx, Field()); break;
+			ipt = new Input(this, idx); break;
 		}
-		
-		ipt.setPerPatch(isPerPatch());
+
 		return (I) ipt;
 	}
 	
@@ -117,9 +116,9 @@ public class SLCouple extends SLField.Base
 	 * @return   an output
 	 * 
 	 * 
-	 * @see Outlet
+	 * @see Output
 	 */
-	public <O extends Outlet> O output(Stage s)
+	public <O extends Output> O output(Stage s)
 	{
 		Stage next = s.next();
 		
@@ -133,22 +132,21 @@ public class SLCouple extends SLField.Base
 		}
 
 		
-		Outlet opt;
+		Output opt;
 		switch(Type())
 		{
 		case FLOAT:
-			opt = new OPTFloat(Label(), idx, Field()); break;
+			opt = new OPTFloat(this, idx); break;
 		case INTEGER:
-			opt = new OPTInteger(Label(), idx, Field()); break;
+			opt = new OPTInteger(this, idx); break;
 		case MATRIX:
-			opt = new OPTMatrix(Label(), idx, Field()); break;
+			opt = new OPTMatrix(this, idx); break;
 		case SAMPLER:
 		case DOUBLE:
 		default:
-			opt = new Outlet(Type(), Label(), idx, Field()); break;
+			opt = new Output(this, idx); break;
 		}
 		
-		opt.setPerPatch(isPerPatch());
 		return (O) opt;
 	}
 
@@ -163,8 +161,8 @@ public class SLCouple extends SLField.Base
 	 */
 	public String connect(Stage s, int o, int i)
 	{
-		Inlet ipt = input(s);
-		Outlet opt = output(s);
+		Input ipt = input(s);
+		Output opt = output(s);
 		String src = "";
 		
 		if(0 <= o)

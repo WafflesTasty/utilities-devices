@@ -1,7 +1,6 @@
 package waffles.utils.dev.memory;
 
 import waffles.utils.sys.memory.GFXGroup;
-import waffles.utils.sys.memory.GFXMemory;
 import waffles.utils.tools.patterns.properties.counters.Discernible;
 
 /**
@@ -13,9 +12,10 @@ import waffles.utils.tools.patterns.properties.counters.Discernible;
  * 
  * 
  * @param <O>  a data type
+ * @see Discernible
  * @see GFXData
  */
-public interface GFXField<O> extends GFXData, GFXMemory.Data, Discernible
+public interface GFXField<O> extends GFXData, Discernible
 {	
 	/**
 	 * A {@code GFXField.Base} implements a basic {@code GFXField}.

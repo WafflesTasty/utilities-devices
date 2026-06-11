@@ -3,7 +3,7 @@ package waffles.utils.dev.shaders.scripts.vars;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.utilities.scripts.Definitive;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
-import waffles.utils.tools.patterns.properties.counters.Indexable;
+import waffles.utils.tools.patterns.properties.counters.Discernible;
 
 /**
  * An {@code SLBinding} defines an {@code SLVariable} that is
@@ -14,11 +14,11 @@ import waffles.utils.tools.patterns.properties.counters.Indexable;
  * @version 1.1
  *
  * 
- * @see SLVariable
+ * @see Discernible
  * @see Definitive
- * @see Indexable
+ * @see SLVariable
  */
-public interface SLBinding extends SLVariable, Definitive, Indexable
+public interface SLBinding extends SLVariable, Definitive, Discernible
 {
 	/**
 	 * Constructs a header for the {@code SLBinding}.
@@ -33,7 +33,7 @@ public interface SLBinding extends SLVariable, Definitive, Indexable
 			head = "binding";
 		}
 		
-		return "layout(" + head + " = " + Index() + ")";
+		return "layout(" + head + " = " + ID() + ")";
 	}
 	
 

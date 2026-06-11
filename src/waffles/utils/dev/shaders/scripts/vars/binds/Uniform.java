@@ -53,7 +53,7 @@ public class Uniform extends SLVariable.Base implements SLBinding
 	}
 	
 	@Override
-	public long Index()
+	public int ID()
 	{
 		return Field().ID();
 	}
