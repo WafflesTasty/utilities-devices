@@ -2,9 +2,9 @@ package waffles.utils.dev.shaders.global;
 
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFFloat;
+import waffles.utils.dev.utilities.color.Color;
 import waffles.utils.sys.memory.groups.GFXGlobal;
 import waffles.utils.sys.memory.shaders.GFXShader.Stage;
-import waffles.utils.sys.utilities.video.Color;
 import waffles.utils.tools.primitives.Array;
 
 /**

@@ -114,4 +114,22 @@ public interface SLVector<N extends Number> extends SLVariable
 		
 		return vec;
 	}
+
+	
+	@Override
+	public default String cast(int dim)
+	{
+		if(dim < Dimension())
+		{
+			int[] idx = new int[dim];
+			for(int k = 0; k < dim; k++)
+			{
+				idx[k] = k;
+			}
+			
+			return get(idx);
+		}
+		
+		return SLVariable.super.cast(dim);
+	}
 }

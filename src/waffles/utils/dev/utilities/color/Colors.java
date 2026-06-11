@@ -1,4 +1,4 @@
-package waffles.utils.sys.utilities.video;
+package waffles.utils.dev.utilities.color;
 
 import waffles.utils.tools.Randomizer;
 import waffles.utils.tools.primitives.Floats;
@@ -13,6 +13,10 @@ import waffles.utils.tools.primitives.Longs;
  */
 public final class Colors
 {
+	/**
+	 * The invisible color.
+	 */
+	public static final Color BLANK			= new Color(  0,   0,   0,   0);
 	/**
 	 * The color white.
 	 */
@@ -206,7 +210,7 @@ public final class Colors
 	}
 	
 	/**
-	 * Creates a color from a 6-digit hex string.
+	 * Creates a color from an 8-digit hex string.
 	 * </br> Hex codes are given as {@code 0xrrggbbaa}.
 	 * 
 	 * @param text  a hexadecimal string
@@ -218,7 +222,7 @@ public final class Colors
 	 */
 	public static Color parse(String text)
 	{
-		return new Color(Longs.parse(text, 16));
+		return new Color(Longs.parse(text));
 	}
 	
 	/**

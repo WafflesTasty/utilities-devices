@@ -1,13 +1,16 @@
-package waffles.utils.sys.utilities.video;
+package waffles.utils.dev.utilities.color;
 
-import waffles.utils.sets.arrays.set.FloatSet;
+import waffles.utils.dev.utilities.color.format.ColorFormat;
+import waffles.utils.lang.tokens.Token;
+import waffles.utils.lang.tokens.format.Format;
+import waffles.utils.sets.indexed.array.set.FloatSet;
 import waffles.utils.tools.primitives.Array;
 import waffles.utils.tools.primitives.Floats;
 import waffles.utils.tools.primitives.Integers;
 import waffles.utils.tools.primitives.Longs;
 
 /**
- * The {@code Color} class defines a 24-bit color component.
+ * A {@code Color} implements a 24-bit color as a {@code FloatSet}.
  * 
  * @author Waffles
  * @since Sep 12, 2016
@@ -15,9 +18,16 @@ import waffles.utils.tools.primitives.Longs;
  * 
  * 
  * @see FloatSet
+ * @see Token
  */
-public class Color implements FloatSet
+public class Color implements FloatSet, Token
 {	
+	/**
+	 * Defines a default hexadecimal format for a {@code Color}.
+	 */
+	public static final String DEF_FORMAT = "0x§r§§g§§b§§a§";
+	
+	
 	private float[] rgba;
 	
 	/**
@@ -99,10 +109,11 @@ public class Color implements FloatSet
 		
 
 	/**
-	 * Returns the rgba values of the {@code Color}.
-	 * Parameters are given in the range of [0.0, 1.0].
+	 * Returns the {@code RGBA} values.
+	 * Parameters are given in the
+	 * range of [0.0, 1.0].
 	 * 
-	 * @return  a set of rgba values
+	 * @return  rgba values
 	 */
 	public float[] RGBA()
 	{
@@ -110,10 +121,11 @@ public class Color implements FloatSet
 	}
 	
 	/**
-	 * Returns the hsba values of the {@code Color}.
-	 * Parameters are given in the range of [0.0, 1.0].
+	 * Returns the {@code HSBA} values.
+	 * Parameters are given in the
+	 * range of [0.0, 1.0].
 	 * 
-	 * @return  a set of hsba values
+	 * @return  hsba values
 	 */
 	public float[] HSBA()
 	{
@@ -123,10 +135,11 @@ public class Color implements FloatSet
 	}
 	
 	/**
-	 * Returns the rgb values of the {@code Color}.
-	 * Parameters are given in the range of [0.0, 1.0].
+	 * Returns the {@code RGB} values.
+	 * Parameters are given in the
+	 * range of [0.0, 1.0].
 	 * 
-	 * @return  a set of rgb values
+	 * @return  rgb values
 	 */
 	public float[] RGB()
 	{
@@ -134,10 +147,11 @@ public class Color implements FloatSet
 	}
 	
 	/**
-	 * Returns the hsb values of the {@code Color}.
-	 * Parameters are given in the range of [0.0, 1.0].
+	 * Returns the {@code HSB} values.
+	 * Parameters are given in the
+	 * range of [0.0, 1.0].
 	 * 
-	 * @return  a set of hsb values
+	 * @return  hsb values
 	 */
 	public float[] HSB()
 	{
@@ -150,12 +164,52 @@ public class Color implements FloatSet
 		);
 	}
 	
+	/**
+	 * Returns the {@code Red} value.
+	 * 
+	 * @return  a red value
+	 */
+	public float R()
+	{
+		return rgba[0];
+	}
 	
 	/**
-	 * Returns the hex code of the {@code Color}.
+	 * Returns the {@code Green} value.
+	 * 
+	 * @return  a green value
+	 */
+	public float G()
+	{
+		return rgba[1];
+	}
+	
+	/**
+	 * Returns the {@code Blue} value.
+	 * 
+	 * @return  a blue value
+	 */
+	public float B()
+	{
+		return rgba[2];
+	}
+	
+	/**
+	 * Returns the {@code Alpha} value.
+	 * 
+	 * @return  an alpha value
+	 */
+	public float A()
+	{
+		return rgba[3];
+	}
+	
+	
+	/**
+	 * Returns a {@code Color} hex code.
 	 * Hex codes are given as {@code 0xrrggbbaa}.
 	 * 
-	 * @return  a color hex code
+	 * @return  a hex code
 	 */
 	public long HexCode()
 	{
@@ -167,15 +221,21 @@ public class Color implements FloatSet
 	}
 	
 	/**
-	 * Returns the brightness of the {@code Color}.
+	 * Returns a {@code Color} brightness.
 	 * 
-	 * @return  a brightness value
+	 * @return  a brightness
 	 */
 	public float Brightness()
 	{
 		return Floats.max(rgba[0], rgba[1], rgba[2]);
 	}
 	
+	
+	@Override
+	public Format<?> Formatter()
+	{
+		return new ColorFormat(DEF_FORMAT);
+	}
 	
 	@Override
 	public float[] Array()
