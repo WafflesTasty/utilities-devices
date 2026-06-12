@@ -1,8 +1,7 @@
-package waffles.utils.sys.memory.shaders;
+package waffles.utils.dev.memory.programs;
 
-import waffles.utils.sys.memory.GFXMemory;
-import waffles.utils.sys.utilities.Sourced;
-import waffles.utils.tools.patterns.semantics.Loadable;
+import waffles.utils.tools.collections.iterators.PrevIterator;
+import waffles.utils.tools.patterns.basic.Loadable;
 
 /**
  * A {@code GFXShader} defines a single shader stage in a {@code GFXProgram}.
@@ -12,23 +11,22 @@ import waffles.utils.tools.patterns.semantics.Loadable;
  * @version 1.0
  * 
  * 
- * @see GFXMemory
+ * @see GFXSource
  * @see Loadable
- * @see Sourced
  */
-public interface GFXShader extends GFXMemory.Data, Loadable, Sourced
+public interface GFXShader extends GFXSource, Loadable
 {
 	/**
-	 * The {@code Type} enum defines the type of a {@code GFXShader}.
+	 * A {@code Stage} defines a single stage in a {@code GFXProgram}.
 	 * 
 	 * @author Waffles
 	 * @since Sep 8, 2016
 	 * @version 1.0
 	 * 
 	 * 
-	 * @see GFXShader
+	 * @see PrevIterator
 	 */
-	public static enum Type
+	public static enum Stage implements PrevIterator<Stage>
 	{
 		/**
 		 * A vertex input shader.
@@ -56,12 +54,8 @@ public interface GFXShader extends GFXMemory.Data, Loadable, Sourced
 		COMPUTE;
 		
 		
-		/**
-		 * Returns the previous {@code Type}.
-		 * 
-		 * @return  a previous type
-		 */
-		public Type prev()
+		@Override
+		public Stage prev()
 		{
 			switch(this)
 			{
@@ -81,12 +75,25 @@ public interface GFXShader extends GFXMemory.Data, Loadable, Sourced
 			}
 		}
 		
-		/**
-		 * Returns the next {@code Type}.
-		 * 
-		 * @return  a next type
-		 */
-		public Type next()
+		@Override
+		public boolean hasNext()
+		{
+			switch(this)
+			{
+			case GEOMETRY:
+			case TES_CONTROL:
+			case TES_EVAL:
+			case VERTEX:
+				return true;
+			case COMPUTE:
+			case FRAGMENT:
+			default:
+				return false;
+			}
+		}
+
+		@Override
+		public Stage next()
 		{
 			switch(this)
 			{
@@ -105,12 +112,15 @@ public interface GFXShader extends GFXMemory.Data, Loadable, Sourced
 			}
 		}
 	}
-
-		
+	
+	
 	/**
-	 * Returns an error from the {@code GFXShader}.
+	 * Returns the {@code Shader} stage.
 	 * 
-	 * @return  the shader's error message
+	 * @return  a shader stage
+	 * 
+	 * 
+	 * @see Stage
 	 */
-	public abstract String ErrorMessage();
+	public abstract Stage Stage();
 }

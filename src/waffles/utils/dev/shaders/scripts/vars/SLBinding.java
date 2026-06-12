@@ -1,8 +1,8 @@
 package waffles.utils.dev.shaders.scripts.vars;
 
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.utilities.scripts.Definitive;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 import waffles.utils.tools.patterns.properties.counters.Discernible;
 
 /**

@@ -1,12 +1,12 @@
 package waffles.utils.dev.shaders;
 
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.shaders.global.GBLMatrixShader;
 import waffles.utils.dev.shaders.scripts.vars.binds.Input;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.binds.ipt.IPTMatrix;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
  * A {@code VertexShader} defines a bare-bones interface for a vertex shader.

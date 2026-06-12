@@ -1,8 +1,8 @@
 package waffles.utils.dev.shaders;
 
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.geom.utilities.Dimensional;
 import waffles.utils.lang.utilities.patterns.Labelled;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
  * An {@code EvaluateShader} defines a {@code VariableShader} that performs tesselation evaluation.

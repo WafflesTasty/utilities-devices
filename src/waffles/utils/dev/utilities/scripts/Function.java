@@ -1,9 +1,9 @@
 package waffles.utils.dev.utilities.scripts;
 
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.utilities.scripts.funcs.Parameter;
 import waffles.utils.dev.utilities.scripts.head.Bodied;
 import waffles.utils.lang.utilities.patterns.Labelled;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
  * A {@code Function} defines a local function in a {@code GFXShader}.

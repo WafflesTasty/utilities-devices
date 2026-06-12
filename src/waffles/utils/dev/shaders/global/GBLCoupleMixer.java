@@ -1,11 +1,11 @@
 package waffles.utils.dev.shaders.global;
 
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.funcs.Mixer;
 import waffles.utils.dev.shaders.scripts.vars.SLCouple;
 import waffles.utils.dev.shaders.scripts.vars.binds.Input;
 import waffles.utils.dev.shaders.scripts.vars.binds.Output;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
  * A {@code GBLCoupleMixer} defines a couple shader with mixed data.

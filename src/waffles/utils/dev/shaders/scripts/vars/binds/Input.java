@@ -1,12 +1,12 @@
 package waffles.utils.dev.shaders.scripts.vars.binds;
 
 import waffles.utils.dev.memory.GFXField;
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.SLField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
 import waffles.utils.dev.shaders.scripts.vars.SLCouple;
 import waffles.utils.dev.shaders.scripts.vars.SLVariable;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
  * An {@code Input} defines an {@code SLBinding} as an input field.

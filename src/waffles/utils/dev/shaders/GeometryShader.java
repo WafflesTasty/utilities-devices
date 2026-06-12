@@ -1,8 +1,8 @@
 package waffles.utils.dev.shaders;
 
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.geom.utilities.Dimensional;
 import waffles.utils.lang.utilities.patterns.Labelled;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
  * A {@code GeometryShader} defines a {@code VariableShader} for geometry manipulation.

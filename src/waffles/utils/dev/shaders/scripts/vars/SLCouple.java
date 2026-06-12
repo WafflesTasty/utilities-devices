@@ -1,6 +1,8 @@
 package waffles.utils.dev.shaders.scripts.vars;
 
 import waffles.utils.dev.memory.GFXField;
+import waffles.utils.dev.memory.programs.GFXShader;
+import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.SLField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.binds.Input;
@@ -11,8 +13,6 @@ import waffles.utils.dev.shaders.scripts.vars.binds.ipt.IPTMatrix;
 import waffles.utils.dev.shaders.scripts.vars.binds.opt.OPTFloat;
 import waffles.utils.dev.shaders.scripts.vars.binds.opt.OPTInteger;
 import waffles.utils.dev.shaders.scripts.vars.binds.opt.OPTMatrix;
-import waffles.utils.sys.memory.shaders.GFXShader;
-import waffles.utils.sys.memory.shaders.GFXShader.Stage;
 
 /**
  * A {@code SLCouple} defines an {@code SLField} coupled across multiple shader stages.
