@@ -1,7 +1,7 @@
 package waffles.utils.dev.shaders.global;
 
-import waffles.utils.dev.memory.groups.GFXSampler;
 import waffles.utils.dev.shaders.VariableShader;
+import waffles.utils.dev.shaders.groups.fields.GFXSampler;
 import waffles.utils.dev.shaders.scripts.funcs.Sampler;
 import waffles.utils.dev.shaders.scripts.funcs.Texeler;
 import waffles.utils.dev.shaders.scripts.vars.SLVector;

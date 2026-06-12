@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.unf;
 
-import waffles.utils.dev.memory.groups.GFXField;
+import waffles.utils.dev.shaders.groups.fields.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;

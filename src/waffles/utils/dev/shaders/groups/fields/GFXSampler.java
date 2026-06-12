@@ -1,4 +1,4 @@
-package waffles.utils.dev.memory.groups;
+package waffles.utils.dev.shaders.groups.fields;
 
 import waffles.utils.sys.video.assets.GFXAsset;
 

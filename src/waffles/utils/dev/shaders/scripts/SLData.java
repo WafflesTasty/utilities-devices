@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders.scripts;
 
-import waffles.utils.dev.memory.GFXData;
+import waffles.utils.dev.shaders.groups.GFXData;
 import waffles.utils.dev.utilities.scripts.Declarative;
 import waffles.utils.geom.utilities.Dimensional;
 import waffles.utils.tools.patterns.properties.counters.Countable;

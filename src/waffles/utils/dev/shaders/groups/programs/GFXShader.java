@@ -1,4 +1,4 @@
-package waffles.utils.dev.memory.programs;
+package waffles.utils.dev.shaders.groups.programs;
 
 import waffles.utils.tools.collections.iterators.PrevIterator;
 import waffles.utils.tools.patterns.basic.Loadable;

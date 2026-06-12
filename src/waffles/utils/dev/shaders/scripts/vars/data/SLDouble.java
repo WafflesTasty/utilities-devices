@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders.scripts.vars.data;
 
-import waffles.utils.dev.memory.GFXData;
+import waffles.utils.dev.shaders.groups.GFXData;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.dev.shaders.scripts.vars.SLVector;

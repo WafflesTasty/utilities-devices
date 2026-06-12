@@ -1,7 +1,7 @@
 package waffles.utils.dev.shaders.global;
 
-import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.VariableShader;
+import waffles.utils.dev.shaders.groups.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.vars.SLCouple;
 import waffles.utils.dev.shaders.scripts.vars.binds.Input;
 import waffles.utils.dev.shaders.scripts.vars.binds.Output;

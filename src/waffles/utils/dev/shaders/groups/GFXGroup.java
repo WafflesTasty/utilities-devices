@@ -1,4 +1,4 @@
-package waffles.utils.dev.memory;
+package waffles.utils.dev.shaders.groups;
 
 import waffles.utils.sys.memory.GFXMemory;
 import waffles.utils.sys.memory.buffer.GFXBuffer;

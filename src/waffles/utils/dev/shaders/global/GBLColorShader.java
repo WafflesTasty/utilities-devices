@@ -1,8 +1,8 @@
 package waffles.utils.dev.shaders.global;
 
-import waffles.utils.dev.memory.groups.GFXField;
-import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.VariableShader;
+import waffles.utils.dev.shaders.groups.fields.GFXField;
+import waffles.utils.dev.shaders.groups.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFFloat;
 import waffles.utils.dev.utilities.color.Color;
 import waffles.utils.tools.primitives.Array;

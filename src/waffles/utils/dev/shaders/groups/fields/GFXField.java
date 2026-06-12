@@ -1,8 +1,8 @@
-package waffles.utils.dev.memory.groups;
+package waffles.utils.dev.shaders.groups.fields;
 
-import waffles.utils.dev.memory.GFXData;
-import waffles.utils.dev.memory.GFXGroup;
-import waffles.utils.dev.memory.GFXType;
+import waffles.utils.dev.shaders.groups.GFXData;
+import waffles.utils.dev.shaders.groups.GFXGroup;
+import waffles.utils.dev.shaders.groups.GFXType;
 import waffles.utils.sys.memory.GFXMemory;
 import waffles.utils.tools.patterns.properties.counters.Discernible;
 
