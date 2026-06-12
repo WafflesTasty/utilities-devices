@@ -1,9 +1,9 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.unf;
 
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.data.SLDouble;
-import waffles.utils.sys.memory.groups.GFXGlobal;
 
 /**
  * A {@code UNFDouble} defines a double-precision {@code Uniform}.
@@ -25,9 +25,9 @@ public class UNFDouble extends Uniform implements SLDouble
 	 * @param s  a data source
 	 * 
 	 * 
-	 * @ßee GFXGlobal
+	 * @ßee GFXField
 	 */
-	public UNFDouble(String l, GFXGlobal<?> s)
+	public UNFDouble(String l, GFXField<?> s)
 	{
 		super(SLType.DOUBLE, l, s);
 	}

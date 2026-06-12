@@ -1,9 +1,9 @@
 package waffles.utils.dev.shaders.scripts.vars.binds;
 
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLBinding;
 import waffles.utils.dev.shaders.scripts.vars.SLVariable;
-import waffles.utils.sys.memory.groups.GFXGlobal;
 
 /**
  * A {@code Uniform} defines a global {@code SLBinding} for shaders.
@@ -26,18 +26,19 @@ public class Uniform extends SLVariable.Base implements SLBinding
 	 * @param s  a data source
 	 * 
 	 * 
-	 * @see GFXGlobal
+	 * @see GFXField
+	 * @see SLType
 	 */
-	public Uniform(SLType t, String l, GFXGlobal<?> s)
+	public Uniform(SLType t, String l, GFXField<?> s)
 	{
 		super(t, l, s);
 	}
 
 	
 	@Override
-	public GFXGlobal<?> Field()
+	public GFXField<?> Field()
 	{
-		return (GFXGlobal<?>) super.Field();
+		return (GFXField<?>) super.Field();
 	}
 	
 	@Override

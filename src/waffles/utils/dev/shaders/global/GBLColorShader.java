@@ -1,10 +1,10 @@
 package waffles.utils.dev.shaders.global;
 
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFFloat;
 import waffles.utils.dev.utilities.color.Color;
-import waffles.utils.sys.memory.groups.GFXGlobal;
 import waffles.utils.tools.primitives.Array;
 
 /**
@@ -83,9 +83,9 @@ public interface GBLColorShader extends VariableShader
 		 * @return  a color global
 		 * 
 		 * 
-		 * @see GFXGlobal
+		 * @see GFXField
 		 */
-		public default GFXGlobal<Float> GBLColor()
+		public default GFXField<Float> GBLColor()
 		{
 			return null;
 		}

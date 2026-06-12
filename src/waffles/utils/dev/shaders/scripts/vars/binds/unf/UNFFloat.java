@@ -1,9 +1,9 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.unf;
 
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.data.SLFloat;
-import waffles.utils.sys.memory.groups.GFXGlobal;
 
 /**
  * A {@code UNFFloat} defines a floating-point {@code Uniform}.
@@ -25,9 +25,9 @@ public class UNFFloat extends Uniform implements SLFloat
 	 * @param s  a data source
 	 * 
 	 * 
-	 * @ßee GFXGlobal
+	 * @ßee GFXField
 	 */
-	public UNFFloat(String l, GFXGlobal<?> s)
+	public UNFFloat(String l, GFXField<?> s)
 	{
 		super(SLType.FLOAT, l, s);
 	}

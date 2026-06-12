@@ -1,9 +1,9 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.unf;
 
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.data.SLInteger;
-import waffles.utils.sys.memory.groups.GFXGlobal;
 
 /**
  * A {@code UNFInteger} defines an integer {@code Uniform}.
@@ -25,9 +25,9 @@ public class UNFInteger extends Uniform implements SLInteger
 	 * @param s  a data source
 	 * 
 	 * 
-	 * @ßee GFXGlobal
+	 * @ßee GFXField
 	 */
-	public UNFInteger(String l, GFXGlobal<?> s)
+	public UNFInteger(String l, GFXField<?> s)
 	{
 		super(SLType.INTEGER, l, s);
 	}

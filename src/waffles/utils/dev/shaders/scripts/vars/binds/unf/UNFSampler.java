@@ -1,8 +1,8 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.unf;
 
+import waffles.utils.dev.memory.groups.GFXSampler;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
-import waffles.utils.sys.memory.groups.GFXSampler;
 
 /**
  * A {@code UNFSampler} defines a {@code Uniform} for assets.

@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders.scripts.vars;
 
-import waffles.utils.dev.memory.GFXField;
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.memory.programs.GFXShader;
 import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.SLField;

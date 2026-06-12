@@ -1,10 +1,10 @@
 package waffles.utils.dev.shaders.global;
 
 import waffles.utils.alg.lin.measure.matrix.Matrix;
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.memory.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFMatrix;
-import waffles.utils.sys.memory.groups.GFXGlobal;
 
 /**
  * A {@code GBLMatrixShader} defines a {@code VariableShader} with a matrix global.
@@ -56,10 +56,10 @@ public interface GBLMatrixShader extends VariableShader
 		 * @return  a matrix global
 		 * 
 		 * 
-		 * @see GFXGlobal
+		 * @see GFXField
 		 * @see Matrix
 		 */
-		public default GFXGlobal<Matrix> GBLMatrix()
+		public default GFXField<Matrix> GBLMatrix()
 		{
 			return null;
 		}

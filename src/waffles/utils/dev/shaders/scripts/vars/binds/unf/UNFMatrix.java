@@ -1,9 +1,9 @@
 package waffles.utils.dev.shaders.scripts.vars.binds.unf;
 
+import waffles.utils.dev.memory.groups.GFXField;
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.shaders.scripts.vars.data.SLMatrix;
-import waffles.utils.sys.memory.groups.GFXGlobal;
 
 /**
  * An {@code UNFMatrix} defines a matrix {@code Uniform}.
@@ -25,9 +25,9 @@ public class UNFMatrix extends Uniform implements SLMatrix
 	 * @param s  a data source
 	 * 
 	 * 
-	 * @ßee GFXGlobal
+	 * @ßee GFXField
 	 */
-	public UNFMatrix(String l, GFXGlobal<?> s)
+	public UNFMatrix(String l, GFXField<?> s)
 	{
 		super(SLType.MATRIX, l, s);
 	}
