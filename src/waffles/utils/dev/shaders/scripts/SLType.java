@@ -108,14 +108,13 @@ public enum SLType
 		switch(t)
 		{
 		case INTEGER:
+		case SAMPLER:
 			return GFXType.INTEGER;
 		case DOUBLE:
 			return GFXType.DOUBLE;			
 		case FLOAT:
 		case MATRIX:
 			return GFXType.FLOAT;
-		case SAMPLER:
-			return GFXType.ASSET;
 		default:
 			return null;
 		}

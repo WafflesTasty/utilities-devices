@@ -20,11 +20,7 @@ public enum GFXType
 	/**
 	 * A 32-bit integer type.
 	 */
-	INTEGER(4),
-	/**
-	 * An asset type.
-	 */
-	ASSET(4);
+	INTEGER(4);
 
 	
 	private int bytes;

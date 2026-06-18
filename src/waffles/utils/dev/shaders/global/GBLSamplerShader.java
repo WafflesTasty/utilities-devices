@@ -1,12 +1,12 @@
 package waffles.utils.dev.shaders.global;
 
+import waffles.utils.dev.gfx.GFXAsset;
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.groups.fields.GFXSampler;
 import waffles.utils.dev.shaders.scripts.funcs.Sampler;
 import waffles.utils.dev.shaders.scripts.funcs.Texeler;
 import waffles.utils.dev.shaders.scripts.vars.SLVector;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFSampler;
-import waffles.utils.sys.video.assets.GFXAsset;
 
 /**
  * A {@code GBLSamplerShader} defines a {@code VariableShader} with a sampler global.
