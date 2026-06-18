@@ -4,10 +4,11 @@ import waffles.utils.dacs.files.assets.Image;
 import waffles.utils.dev.utilities.assets.AssetHints;
 import waffles.utils.dev.utilities.assets.config.Magnifier;
 import waffles.utils.dev.utilities.assets.config.Wrapping;
+import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.sys.memory.GFXMemory;
 
 /**
- * A {@code GFXAsset} is a rendering surface loaded with images.
+ * A {@code GFXAsset} defines a {@code GFXTarget} loaded with images.
  *
  * @author Waffles
  * @since Jun 17, 2026
@@ -83,4 +84,11 @@ public interface GFXAsset extends GFXMemory.Data, GFXTarget
 	 * @see AssetHints
 	 */
 	public abstract AssetHints Hints();
+
+
+	@Override
+	public default Arrow Scale()
+	{
+		return Hints().Scale();
+	}
 }

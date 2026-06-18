@@ -3,7 +3,7 @@ package waffles.utils.dev.utilities.assets.atlas;
 import waffles.utils.dev.utilities.assets.AssetHints;
 
 /**
- * An {@code AtlasHints} defines settings for a {@code GFXAtlas}.
+ * An {@code AtlasHints} defines settings for a {@code GFXSpriteMap}.
  *
  * @author Waffles
  * @since Jun 18, 2026
