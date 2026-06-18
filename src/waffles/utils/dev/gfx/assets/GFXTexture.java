@@ -14,7 +14,21 @@ import waffles.utils.dev.gfx.GFXAsset;
  * @see GFXAsset
  */
 public interface GFXTexture extends GFXAsset
-{	
+{		
+	/**
+	 * Loads an image into the {@code GFXTexture}.
+	 * 
+	 * @param img  an image to load
+	 * @param lod  a level of detail
+	 * 
+	 * 
+	 * @see Image
+	 */
+	public default void load(Image img, int lod)
+	{
+		load(img, lod, new int[Hints().Order()]);
+	}
+
 	/**
 	 * Loads an image into the {@code GFXTexture}.
 	 * 
@@ -25,6 +39,6 @@ public interface GFXTexture extends GFXAsset
 	 */
 	public default void load(Image img)
 	{
-		load(img, new int[Hints().Order()]);
+		load(img, 0);
 	}
 }

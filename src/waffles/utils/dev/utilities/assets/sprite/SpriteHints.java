@@ -1,9 +1,9 @@
-package waffles.utils.dev.utilities.assets.atlas;
+package waffles.utils.dev.utilities.assets.sprite;
 
 import waffles.utils.dev.utilities.assets.AssetHints;
 
 /**
- * An {@code AtlasHints} defines settings for a {@code GFXSpriteMap}.
+ * An {@code SpriteHints} defines settings for a {@code GFXSpriteMap}.
  *
  * @author Waffles
  * @since Jun 18, 2026
@@ -12,7 +12,7 @@ import waffles.utils.dev.utilities.assets.AssetHints;
  * 
  * @see AssetHints
  */
-public interface AtlasHints extends AssetHints
+public interface SpriteHints extends AssetHints
 {
 	/**
 	 * Returns a total sprite count.

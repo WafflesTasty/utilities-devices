@@ -16,21 +16,21 @@ public enum AssetType
 	/**
 	 * A 1-dimensional sprite atlas.
 	 */
-	ATLAS_1D,
+	SPRITE_1D,
 	/**
 	 * A 2-dimensional sprite atlas.
 	 */
-	ATLAS_2D,
+	SPRITE_2D,
 	/**
 	 * A 1-dimensional flat texture.
 	 */
-	FLAT_1D,
+	TEXTURE_1D,
 	/**
 	 * A 2-dimensional flat texture.
 	 */
-	FLAT_2D,
+	TEXTURE_2D,
 	/**
 	 * A 3-dimensional flat texture.
 	 */
-	FLAT_3D;
+	TEXTURE_3D;
 }

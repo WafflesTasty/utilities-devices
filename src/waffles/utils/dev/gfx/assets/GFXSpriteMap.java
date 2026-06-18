@@ -2,7 +2,7 @@ package waffles.utils.dev.gfx.assets;
 
 import waffles.utils.dacs.files.assets.Image;
 import waffles.utils.dev.gfx.GFXAsset;
-import waffles.utils.dev.utilities.assets.atlas.AtlasHints;
+import waffles.utils.dev.utilities.assets.sprite.SpriteHints;
 
 /**
  * A {@code GFXSpriteMap} defines a {@code GFXAsset} as a sprite atlas.
@@ -50,5 +50,5 @@ public interface GFXSpriteMap extends GFXAsset
 
 	
 	@Override
-	public abstract AtlasHints Hints();
+	public abstract SpriteHints Hints();
 }
