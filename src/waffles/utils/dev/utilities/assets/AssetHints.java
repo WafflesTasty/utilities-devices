@@ -1,5 +1,6 @@
 package waffles.utils.dev.utilities.assets;
 
+import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.geom.spatial.maps.data.unary.Scaled;
 import waffles.utils.sets.utilities.indexed.coords.Coordinator;
 
@@ -79,5 +80,18 @@ public interface AssetHints extends Coordinator, Scaled
 		}
 
 		return dim;
+	}
+	
+	@Override
+	public default Arrow Scale()
+	{
+		int dim = Order();
+		float[] scl = new float[dim];
+		for(int k = 0; k < dim; k++)
+		{
+			scl[k] = Dimensions()[k];
+		}
+		
+		return new Arrow(scl);
 	}
 }
