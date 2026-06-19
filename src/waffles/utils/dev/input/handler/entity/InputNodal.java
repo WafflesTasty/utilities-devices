@@ -8,7 +8,7 @@ import waffles.utils.sets.utilities.arboreal.Node;
 import waffles.utils.tools.patterns.properties.checks.Visibility;
 
 /**
- * An {@code InputNodal} defines an {@code InputEntity} with a parent-child relationship.
+ * An {@code InputNodal} defines an {@code InputOwner} with a parent-child relationship.
  *
  * @author Waffles
  * @since Apr 12, 2026
@@ -16,10 +16,10 @@ import waffles.utils.tools.patterns.properties.checks.Visibility;
  *
  * 
  * @see SpatialNodal
- * @see InputEntity
+ * @see InputOwner
  * @see Visibility
  */
-public interface InputNodal extends InputEntity, SpatialNodal, Visibility
+public interface InputNodal extends InputOwner, SpatialNodal, Visibility
 {
 	/**
 	 * An {@code InputNodal.Handler} propagates input events in an {@code InputNodal}.

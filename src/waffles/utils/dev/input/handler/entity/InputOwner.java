@@ -4,17 +4,17 @@ import waffles.utils.dev.input.InputDevice.Tool;
 import waffles.utils.dev.input.handler.InputHandler;
 
 /**
- * An {@code InputEntity} can define an {@code InputHandler} for any {@code Tool}.
+ * An {@code InputOwner} can define an {@code InputHandler} for any {@code Tool}.
  *
  * @author Waffles
  * @since Apr 12, 2026
  * @version 1.1
  */
 @FunctionalInterface
-public interface InputEntity
+public interface InputOwner
 {
 	/**
-	 * Returns a handler for the {@code InputEntity}.
+	 * Returns a handler for the {@code InputOwner}.
 	 * 
 	 * @param tool  an input tool
 	 * @return  an input handler
