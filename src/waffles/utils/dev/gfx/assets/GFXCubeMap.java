@@ -1,7 +1,6 @@
 package waffles.utils.dev.gfx.assets;
 
 import waffles.utils.dacs.files.assets.Image;
-import waffles.utils.dev.gfx.GFXAsset;
 import waffles.utils.tools.patterns.properties.counters.Discernible;
 
 /**

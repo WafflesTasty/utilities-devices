@@ -1,5 +1,6 @@
-package waffles.utils.dev.gfx;
+package waffles.utils.dev.gfx.assets;
 
+import waffles.utils.dev.gfx.GFXTarget2D;
 import waffles.utils.geom.shapes.points.Arrow;
 
 /**

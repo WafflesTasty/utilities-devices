@@ -1,6 +1,7 @@
-package waffles.utils.dev.gfx;
+package waffles.utils.dev.gfx.assets;
 
 import waffles.utils.dacs.files.assets.Image;
+import waffles.utils.dev.gfx.GFXTarget;
 import waffles.utils.dev.utilities.assets.AssetHints;
 import waffles.utils.dev.utilities.assets.config.Magnifier;
 import waffles.utils.dev.utilities.assets.config.Wrapping;

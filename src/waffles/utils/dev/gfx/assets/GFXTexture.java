@@ -1,7 +1,6 @@
 package waffles.utils.dev.gfx.assets;
 
 import waffles.utils.dacs.files.assets.Image;
-import waffles.utils.dev.gfx.GFXAsset;
 
 /**
  * A {@code GFXTexture} defines a {@code GFXAsset} as a flat texture.

@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders.global;
 
-import waffles.utils.dev.gfx.GFXAsset;
+import waffles.utils.dev.gfx.assets.GFXAsset;
 import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.groups.fields.GFXSampler;
 import waffles.utils.dev.shaders.scripts.funcs.Sampler;

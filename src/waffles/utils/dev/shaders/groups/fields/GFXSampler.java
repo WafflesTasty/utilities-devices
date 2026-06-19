@@ -1,6 +1,6 @@
 package waffles.utils.dev.shaders.groups.fields;
 
-import waffles.utils.dev.gfx.GFXAsset;
+import waffles.utils.dev.gfx.assets.GFXAsset;
 
 /**
  * A {@code GFXSampler} defines a {@code GFXField} for assets.
