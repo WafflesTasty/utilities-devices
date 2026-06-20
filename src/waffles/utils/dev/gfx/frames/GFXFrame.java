@@ -71,6 +71,16 @@ public interface GFXFrame extends GFXMemory.Data, GFXTarget2D, Activator, Scaled
 		setReadBuffer(a);
 	}
 	
+	/**
+	 * Changes the buffer of the {@code GFXFrame}.
+	 * 
+	 * @param idx  a color index
+	 */
+	public default void setBuffer(int idx)
+	{
+		setBuffer(Attachment.valueOf("COLOR_" + idx));
+	}
+	
 
 	/**
 	 * Returns a color buffer of the {@code GFXFrame}.

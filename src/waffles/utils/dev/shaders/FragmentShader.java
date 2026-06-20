@@ -55,7 +55,7 @@ public interface FragmentShader extends VariableShader
 	public default String Output()
 	{
 		OPTFloat opt = Format().OPTColor(Stage());
-		return opt.define(Stage());
+		return "\r\n" + opt.define(Stage());
 	}
 	
 	@Override

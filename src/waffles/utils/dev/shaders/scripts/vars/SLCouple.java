@@ -1,6 +1,7 @@
 package waffles.utils.dev.shaders.scripts.vars;
 
 import waffles.utils.dev.shaders.groups.fields.GFXField;
+import waffles.utils.dev.shaders.groups.programs.GFXProgram;
 import waffles.utils.dev.shaders.groups.programs.GFXShader;
 import waffles.utils.dev.shaders.groups.programs.GFXShader.Stage;
 import waffles.utils.dev.shaders.scripts.SLField;
@@ -56,8 +57,11 @@ public class SLCouple extends SLField.Base
 	 */
 	public int index(Stage s)
 	{
+		int ex = GFXProgram.X;
 		if(s == null)
-			return -1;
+		{
+			return ex;
+		}
 		
 		switch(s)
 		{
@@ -73,7 +77,7 @@ public class SLCouple extends SLField.Base
 			return index[3];
 		case COMPUTE:
 		default:
-			return -1;
+			return ex;
 		}
 	}
 
@@ -121,13 +125,14 @@ public class SLCouple extends SLField.Base
 	public <O extends Output> O output(Stage s)
 	{
 		Stage next = s.next();
+		int ex = GFXProgram.X;
 		
-		int idx = -1;
+		int idx = ex;
 		while(next != null)
 		{
 			idx = index(next);
 			next = next.next();
-			if(idx != -1)
+			if(idx != ex)
 				break;
 		}
 

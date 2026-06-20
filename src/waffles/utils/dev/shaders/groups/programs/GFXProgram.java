@@ -19,6 +19,12 @@ import waffles.utils.tools.patterns.basic.Loadable;
  */
 public interface GFXProgram extends GFXSource, Activator, Loadable, AtomicSet<GFXShader>
 {
+	/**
+	 * Defines an illegal parameter index.
+	 */
+	public static final int X = -1;
+	
+	
 	@Override
 	public default String Source()
 	{
@@ -31,6 +37,8 @@ public interface GFXProgram extends GFXSource, Activator, Loadable, AtomicSet<GF
 			src += "---------" + "\r\n";
 			
 			src += s.Source() + "\r\n\r\n";
+			
+			idx++;
 		}
 
 		return src;
