@@ -1,6 +1,7 @@
 package waffles.utils.dev.shaders.scripts.funcs;
 
 import waffles.utils.dev.shaders.scripts.SLType;
+import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.dev.shaders.scripts.vars.SLVector;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFSampler;
 import waffles.utils.dev.utilities.scripts.Function;
@@ -91,9 +92,9 @@ public class Sampler implements Function, Dimensional
 	 * @return   a call string
 	 * 
 	 * 
-	 * @see SLVector
+	 * @see SLVariable
 	 */
-	public String call(SLVector<?> v)
+	public String call(SLVariable v)
 	{
 		int d = Dimension();
 		
@@ -111,13 +112,13 @@ public class Sampler implements Function, Dimensional
 	}
 	
 	@Override
-	public Parameter[] Params()
+	public Parameter<?>[] Params()
 	{		
 		int d = Dimension();
 		return new Parameter[]
 		{
-			new Parameter(SLType.SAMPLER, 1, "smp"),
-			new Parameter(SLType.FLOAT, d, "pos")
+			new Parameter<>(SLType.SAMPLER, 1, "smp"),
+			new Parameter<>(SLType.FLOAT, d, "pos")
 		};
 	}
 	

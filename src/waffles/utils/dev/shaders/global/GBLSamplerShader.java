@@ -5,6 +5,7 @@ import waffles.utils.dev.shaders.VariableShader;
 import waffles.utils.dev.shaders.groups.fields.GFXSampler;
 import waffles.utils.dev.shaders.scripts.funcs.Sampler;
 import waffles.utils.dev.shaders.scripts.funcs.Texeler;
+import waffles.utils.dev.shaders.scripts.vars.SLVariable;
 import waffles.utils.dev.shaders.scripts.vars.SLVector;
 import waffles.utils.dev.shaders.scripts.vars.binds.unf.UNFSampler;
 
@@ -205,9 +206,9 @@ public interface GBLSamplerShader extends VariableShader
 	 * @return   a call string
 	 * 
 	 * 
-	 * @see SLVector
+	 * @see SLVariable
 	 */
-	public default String sample(SLVector<?> v)
+	public default String sample(SLVariable v)
 	{
 		return Format().Sampler().call(v);
 	}

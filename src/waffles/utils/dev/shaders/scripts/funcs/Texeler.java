@@ -117,14 +117,14 @@ public class Texeler implements Function, Dimensional
 	}
 	
 	@Override
-	public Parameter[] Params()
+	public Parameter<?>[] Params()
 	{		
 		int d = Dimension();
 		return new Parameter[]
 		{
-			new Parameter(SLType.SAMPLER, 1, "smp"),
-			new Parameter(SLType.INTEGER, d, "pos"),
-			new Parameter(SLType.INTEGER, 1, "lod")
+			new Parameter<>(SLType.SAMPLER, 1, "smp"),
+			new Parameter<>(SLType.INTEGER, d, "pos"),
+			new Parameter<>(SLType.INTEGER, 1, "lod")
 		};
 	}
 	

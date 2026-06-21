@@ -2,6 +2,7 @@ package waffles.utils.dev.utilities.scripts.funcs;
 
 import waffles.utils.dev.shaders.scripts.SLType;
 import waffles.utils.dev.shaders.scripts.vars.SLVariable;
+import waffles.utils.dev.shaders.scripts.vars.SLVector;
 import waffles.utils.lang.utilities.patterns.Labelled;
 
 /**
@@ -12,9 +13,12 @@ import waffles.utils.lang.utilities.patterns.Labelled;
  * @version 1.1
  *
  * 
+ * @param <N>  a data type
  * @see SLVariable
+ * @see SLVector
+ * @see Number
  */
-public class Parameter extends SLVariable.Base
+public class Parameter<N extends Number> extends SLVariable.Base implements SLVector<Number>
 {
 	/**
 	 * A {@code Route} defines a {@code Parameter} direction.

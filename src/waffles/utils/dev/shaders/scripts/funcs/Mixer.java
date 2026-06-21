@@ -28,7 +28,7 @@ public class Mixer implements Function, Dimensional
 	
 	private int dim;
 	private SLFloat var;
-	private Parameter[] pars;
+	private Parameter<?>[] pars;
 	
 	/**
 	 * Creates a new {@code Mixer}.
@@ -47,7 +47,7 @@ public class Mixer implements Function, Dimensional
 		pars = new Parameter[n];
 		for(int k = 0; k < n; k++)
 		{
-			pars[k] = new Parameter(SLType.FLOAT, d, "v" + k);
+			pars[k] = new Parameter<>(SLType.FLOAT, d, "v" + k);
 		}
 	}
 
@@ -79,7 +79,7 @@ public class Mixer implements Function, Dimensional
 	
 		
 	@Override
-	public Parameter[] Params()
+	public Parameter<?>[] Params()
 	{
 		return pars;
 	}

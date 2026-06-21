@@ -15,6 +15,9 @@ import waffles.utils.dev.shaders.scripts.vars.SLVariable;
  */
 public class Constant extends SLVariable.Base
 {		
+//	public static final Constant PI 
+	
+	
 	/**
 	 * Creates a new {@code Constant}.
 	 * 

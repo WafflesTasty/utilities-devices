@@ -118,8 +118,11 @@ public interface SLVector<N extends Number> extends SLVariable
 	
 	@Override
 	public default String cast(int dim)
-	{
-		if(dim < Dimension())
+	{		
+		int d = Dimension();
+		if(dim == d)
+			return Label();
+		if(dim  < d)
 		{
 			int[] idx = new int[dim];
 			for(int k = 0; k < dim; k++)
@@ -130,6 +133,21 @@ public interface SLVector<N extends Number> extends SLVariable
 			return get(idx);
 		}
 		
-		return SLVariable.super.cast(dim);
+		
+		String cast = "";
+		cast += SLType.declare(Type(), dim);
+		cast += "(" + Label();
+		for(int k = d; k < dim; k++)
+		{
+			if(k == d)
+			{
+				cast += ", ";
+			}
+			
+			cast += "0";
+		}
+		
+		cast += ")";
+		return cast;
 	}
 }

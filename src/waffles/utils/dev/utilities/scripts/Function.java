@@ -27,7 +27,7 @@ public interface Function extends Bodied, Definitive, Labelled
 	 * 
 	 * @see Parameter
 	 */
-	public abstract Parameter[] Params();
+	public abstract Parameter<?>[] Params();
 
 	
 	/**
@@ -95,7 +95,7 @@ public interface Function extends Bodied, Definitive, Labelled
 	public default String Header()
 	{
 		String src = "";
-		for(Parameter p : Params())
+		for(Parameter<?> p : Params())
 		{
 			if(!src.isEmpty())
 				src += ", ";
