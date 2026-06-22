@@ -4,7 +4,7 @@ import waffles.utils.dev.graphics.GFXTarget2D;
 import waffles.utils.dev.graphics.frames.GFXFrame;
 import waffles.utils.dev.utilities.assets.AssetData;
 import waffles.utils.geom.spatial.maps.data.unary.Scaled2D;
-import waffles.utils.sys.memory.GFXMemory;
+import waffles.utils.sys.GFXMemory;
 
 /**
  * A {@code GFXCanvas} defines a {@code GFXTarget2D} as a draw surface.

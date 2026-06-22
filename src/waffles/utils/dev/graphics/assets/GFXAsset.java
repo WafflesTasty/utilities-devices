@@ -6,7 +6,7 @@ import waffles.utils.dev.utilities.assets.AssetHints;
 import waffles.utils.dev.utilities.assets.config.Magnifier;
 import waffles.utils.dev.utilities.assets.config.Wrapping;
 import waffles.utils.geom.shapes.points.Arrow;
-import waffles.utils.sys.memory.GFXMemory;
+import waffles.utils.sys.GFXMemory;
 
 /**
  * A {@code GFXAsset} defines a {@code GFXTarget} loaded with images.

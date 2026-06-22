@@ -3,7 +3,7 @@ package waffles.utils.dev.graphics.shaders.groups.fields;
 import waffles.utils.dev.graphics.shaders.groups.GFXData;
 import waffles.utils.dev.graphics.shaders.groups.GFXGroup;
 import waffles.utils.dev.graphics.shaders.groups.GFXType;
-import waffles.utils.sys.memory.GFXMemory;
+import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.properties.Discernible;
 
 /**

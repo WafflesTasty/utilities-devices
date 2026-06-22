@@ -6,7 +6,7 @@ import waffles.utils.dev.graphics.frames.buffers.GFXColorBuffer;
 import waffles.utils.dev.graphics.frames.buffers.GFXDepthBuffer;
 import waffles.utils.dev.graphics.frames.buffers.GFXStencilBuffer;
 import waffles.utils.geom.spatial.maps.data.unary.Scaled2D;
-import waffles.utils.sys.memory.GFXMemory;
+import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.basic.Activator;
 
 /**

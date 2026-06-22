@@ -1,7 +1,7 @@
 package waffles.utils.dev.graphics.shaders.groups;
 
-import waffles.utils.sys.memory.GFXBuffer;
-import waffles.utils.sys.memory.GFXMemory;
+import waffles.utils.dev.buffers.GFXBuffer;
+import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.basic.Activator;
 
 /**
