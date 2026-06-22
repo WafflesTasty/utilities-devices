@@ -14,8 +14,8 @@ import waffles.utils.sys.GFXMemory;
  * @version 1.0
  * 
  * 
- * @see GFXMemory
  * @see BufferLink
+ * @see GFXMemory
  * @see Volatile
  */
 public interface GFXBuffer extends GFXMemory.Data, BufferLink, Volatile
@@ -29,11 +29,4 @@ public interface GFXBuffer extends GFXMemory.Data, BufferLink, Volatile
 	 * @see BufferHints
 	 */
 	public abstract BufferHints Hints();
-	
-	
-	@Override
-	public default void clear()
-	{
-		Delegate().clear();
-	}
 }
