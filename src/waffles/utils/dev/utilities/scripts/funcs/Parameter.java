@@ -1,8 +1,8 @@
 package waffles.utils.dev.utilities.scripts.funcs;
 
-import waffles.utils.dev.shaders.scripts.SLType;
-import waffles.utils.dev.shaders.scripts.vars.SLVariable;
-import waffles.utils.dev.shaders.scripts.vars.SLVector;
+import waffles.utils.dev.graphics.shaders.scripts.SLType;
+import waffles.utils.dev.graphics.shaders.scripts.vars.SLVariable;
+import waffles.utils.dev.graphics.shaders.scripts.vars.SLVector;
 import waffles.utils.lang.utilities.patterns.Labelled;
 
 /**

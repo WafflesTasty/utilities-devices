@@ -1,6 +1,6 @@
 package waffles.utils.dev.utilities.scripts;
 
-import waffles.utils.dev.shaders.groups.programs.GFXShader.Stage;
+import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
 
 /**
  * A {@code Definitive} can define itself in a string.
