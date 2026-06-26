@@ -1,6 +1,6 @@
-package waffles.utils.dev.utilities.color;
+package waffles.utils.dev.utilities.assets.color;
 
-import waffles.utils.dev.utilities.color.format.ColorFormat;
+import waffles.utils.dev.utilities.assets.color.format.ColorFormat;
 import waffles.utils.lang.tokens.Token;
 import waffles.utils.lang.tokens.format.Format;
 import waffles.utils.sets.indexed.array.set.FloatSet;

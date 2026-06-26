@@ -1,6 +1,6 @@
-package waffles.utils.dev.utilities.color.format;
+package waffles.utils.dev.utilities.assets.color.format;
 
-import waffles.utils.dev.utilities.color.Color;
+import waffles.utils.dev.utilities.assets.color.Color;
 import waffles.utils.lang.tokens.format.regex.RegexFormat;
 import waffles.utils.lang.tokens.format.regex.RegexFormat.Hints;
 import waffles.utils.lang.tokens.format.regex.RegexValue;

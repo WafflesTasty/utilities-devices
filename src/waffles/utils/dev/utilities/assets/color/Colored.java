@@ -1,4 +1,4 @@
-package waffles.utils.dev.utilities.color;
+package waffles.utils.dev.utilities.assets.color;
 
 import waffles.utils.tools.patterns.properties.Immutable;
 

@@ -4,7 +4,7 @@ import waffles.utils.dev.graphics.shaders.VariableShader;
 import waffles.utils.dev.graphics.shaders.groups.fields.GFXField;
 import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.unf.UNFFloat;
-import waffles.utils.dev.utilities.color.Color;
+import waffles.utils.dev.utilities.assets.color.Color;
 import waffles.utils.tools.primitives.Array;
 
 /**
