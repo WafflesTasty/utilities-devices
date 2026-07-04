@@ -41,6 +41,6 @@ public interface Frameable3D extends Frameable, Bounded3D
 	 */
 	public default void frameTo(float w, float h, float d)
 	{
-		frameTo(w / 2, h / 2, d / 2, w, h, d);
+		frameTo(0f, 0f, 0f, w, h, d);
 	}
 }

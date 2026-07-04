@@ -55,11 +55,10 @@ public class Viewport implements Croppable2D, Frameable2D, GlobalMap
 		@Override
 		public Matrix compute(Integer dim)
 		{
-			Point o = Bounds().Origin();
-			Arrow r = Bounds().Scale();
-			
+			Point o = Frame().Origin();
 			Point p = Region().Origin();
 			Arrow s = Region().Scale();
+			Arrow r = Frame().Scale();
 			
 			
 			Matrix m = Matrices.identity(dim);
@@ -91,11 +90,10 @@ public class Viewport implements Croppable2D, Frameable2D, GlobalMap
 		@Override
 		public Matrix compute(Integer dim)
 		{
-			Point o = Bounds().Origin();
-			Arrow r = Bounds().Scale();
-			
+			Point o = Frame().Origin();
 			Point p = Region().Origin();
 			Arrow s = Region().Scale();
+			Arrow r = Frame().Scale();
 			
 			
 			Matrix m = Matrices.identity(dim);
@@ -144,6 +142,7 @@ public class Viewport implements Croppable2D, Frameable2D, GlobalMap
 	{
 		return frame;
 	}
+	
 	
 	/**
 	 * Computes a map to the {@code Viewport} region.
@@ -218,12 +217,14 @@ public class Viewport implements Croppable2D, Frameable2D, GlobalMap
 	public void frameTo(HyperCuboid c)
 	{
 		frame = (Rectangle) c.Bounds().Box();
+		setChanged();
 	}
 	
 	@Override
 	public void cropTo(HyperCuboid c)
 	{
 		region = (Rectangle) c.Bounds().Box();
+		setChanged();
 	}
 	
 	@Override

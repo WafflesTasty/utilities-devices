@@ -107,14 +107,14 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 		
 		if(Format().useGBLMatrix(Stage()))
 		{
-			Uniform uMatrix = Format().UNFMatrix();
-			src += uMatrix.Label() + " * ";
+			Uniform unf = Format().UNFMatrix();
+			src += unf.Label() + " * ";
 		}
 		
 		if(Format().useFLDMatrix(Stage()))
 		{
-			Input iMatrix = Format().IPTMatrix(Stage());
-			src += iMatrix.Label() + " * ";
+			Input ipt = Format().IPTMatrix(Stage());
+			src += ipt.Label() + " * ";
 		}
 		
 		src += Vertex().complete(1.0f) + ";" + "\r\n";
