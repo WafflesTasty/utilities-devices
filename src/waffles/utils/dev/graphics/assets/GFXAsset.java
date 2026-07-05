@@ -5,7 +5,6 @@ import waffles.utils.dev.graphics.GFXTarget;
 import waffles.utils.dev.utilities.assets.AssetHints;
 import waffles.utils.dev.utilities.assets.config.Magnifier;
 import waffles.utils.dev.utilities.assets.config.Wrapping;
-import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.sys.GFXMemory;
 
 /**
@@ -20,7 +19,7 @@ import waffles.utils.sys.GFXMemory;
  * @see GFXTarget
  */
 public interface GFXAsset extends GFXMemory.Data, GFXTarget
-{	
+{		
 	/**
 	 * Loads an image into a level of the {@code GFXAsset}.
 	 * 
@@ -85,11 +84,4 @@ public interface GFXAsset extends GFXMemory.Data, GFXTarget
 	 * @see AssetHints
 	 */
 	public abstract AssetHints Hints();
-
-
-	@Override
-	public default Arrow Scale()
-	{
-		return Hints().Scale();
-	}
 }

@@ -3,7 +3,6 @@ package waffles.utils.dev.graphics.frames.canvas;
 import waffles.utils.dev.graphics.GFXTarget2D;
 import waffles.utils.dev.graphics.frames.GFXFrame;
 import waffles.utils.dev.utilities.assets.AssetData;
-import waffles.utils.geom.spatial.maps.data.unary.Scaled2D;
 import waffles.utils.sys.GFXMemory;
 
 /**
@@ -16,9 +15,8 @@ import waffles.utils.sys.GFXMemory;
  * 
  * @see GFXTarget2D
  * @see GFXMemory
- * @see Scaled2D
  */
-public interface GFXCanvas extends GFXMemory.Data, GFXTarget2D, Scaled2D.Mutable
+public interface GFXCanvas extends GFXMemory.Data, GFXTarget2D
 {		
 	/**
 	 * Returns the asset type of the {@code GFXCanvas}.

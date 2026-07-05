@@ -5,7 +5,6 @@ import waffles.utils.dev.graphics.frames.GFXSurface.Attachment;
 import waffles.utils.dev.graphics.frames.buffers.GFXColorBuffer;
 import waffles.utils.dev.graphics.frames.buffers.GFXDepthBuffer;
 import waffles.utils.dev.graphics.frames.buffers.GFXStencilBuffer;
-import waffles.utils.geom.spatial.maps.data.unary.Scaled2D;
 import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.basic.Activator;
 
@@ -18,12 +17,11 @@ import waffles.utils.tools.patterns.basic.Activator;
  * @version 1.0
  * 
  * 
- * @see GFXTarget2D
  * @see GFXMemory
+ * @see GFXTarget2D
  * @see Activator
- * @see Scaled2D
  */
-public interface GFXFrame extends GFXMemory.Data, GFXTarget2D, Activator, Scaled2D.Mutable
+public interface GFXFrame extends GFXMemory.Data, GFXTarget2D, Activator
 {	
 	/**
 	 * Returns a surface of the {@code GFXFrame}.

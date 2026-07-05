@@ -1,7 +1,5 @@
 package waffles.utils.dev.utilities.assets;
 
-import waffles.utils.geom.shapes.points.Arrow;
-import waffles.utils.geom.spatial.maps.data.unary.Scaled;
 import waffles.utils.sets.utilities.indexed.coords.Coordinator;
 
 /**
@@ -13,9 +11,8 @@ import waffles.utils.sets.utilities.indexed.coords.Coordinator;
  *
  * 
  * @see Coordinator
- * @see Scaled
  */
-public interface AssetHints extends Coordinator, Scaled
+public interface AssetHints extends Coordinator
 {
 	/**
 	 * Returns the asset data.
@@ -66,32 +63,5 @@ public interface AssetHints extends Coordinator, Scaled
 	public default int MaxLOD()
 	{
 		return MinLOD() + LODCount() - 1;
-	}
-
-
-	@Override
-	public default int[] Dimensions()
-	{
-		int ord = Dimension();
-		int[] dim = new int[ord];
-		for(int k = 0; k < ord; k++)
-		{
-			dim[k] = (int) Scale().aff(k);
-		}
-
-		return dim;
-	}
-	
-	@Override
-	public default Arrow Scale()
-	{
-		int dim = Order();
-		float[] scl = new float[dim];
-		for(int k = 0; k < dim; k++)
-		{
-			scl[k] = Dimensions()[k];
-		}
-		
-		return new Arrow(scl);
 	}
 }

@@ -5,6 +5,7 @@ import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.geom.spatial.bounds.owners.Bounded2D;
 import waffles.utils.geom.spatial.maps.data.Axial2D;
+import waffles.utils.geom.spatial.maps.data.unary.Scaled2D;
 
 /**
  * A {@code GFXTarget} defines a two-dimensional render surface for the GPU.
@@ -16,9 +17,10 @@ import waffles.utils.geom.spatial.maps.data.Axial2D;
  * 
  * @see GFXTarget
  * @see Bounded2D
+ * @see Scaled2D
  * @see Axial2D
  */
-public interface GFXTarget2D extends GFXTarget, Axial2D, Bounded2D
+public interface GFXTarget2D extends GFXTarget, Axial2D, Bounded2D, Scaled2D.Mutable
 {
 	@Override
 	public default BNDCuboid2D Bounds()
