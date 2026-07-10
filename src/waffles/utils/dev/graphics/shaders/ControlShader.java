@@ -1,7 +1,7 @@
 package waffles.utils.dev.graphics.shaders;
 
+import waffles.utils.dev.graphics.programs.GFXShader.Stage;
 import waffles.utils.dev.graphics.shaders.global.GBLCoupleShader;
-import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
 
 /**
  * A {@code ControlShader} defines a {@code VariableShader} for tesselation control.

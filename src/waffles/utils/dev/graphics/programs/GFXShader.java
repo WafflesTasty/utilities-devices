@@ -1,5 +1,6 @@
-package waffles.utils.dev.graphics.shaders.groups.programs;
+package waffles.utils.dev.graphics.programs;
 
+import waffles.utils.dev.graphics.GFXSource;
 import waffles.utils.tools.collections.iterators.PrevIterator;
 import waffles.utils.tools.patterns.basic.Loadable;
 

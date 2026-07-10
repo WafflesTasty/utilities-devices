@@ -1,4 +1,4 @@
-package waffles.utils.dev.graphics.shaders.groups;
+package waffles.utils.dev.graphics.programs.groups;
 
 /**
  * A {@code GFXType} defines a primitive graphics data type.

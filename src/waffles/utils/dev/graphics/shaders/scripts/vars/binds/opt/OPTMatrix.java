@@ -1,6 +1,6 @@
 package waffles.utils.dev.graphics.shaders.scripts.vars.binds.opt;
 
-import waffles.utils.dev.graphics.shaders.groups.fields.GFXField;
+import waffles.utils.dev.graphics.programs.groups.fields.GFXField;
 import waffles.utils.dev.graphics.shaders.scripts.SLType;
 import waffles.utils.dev.graphics.shaders.scripts.vars.SLCouple;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.Output;

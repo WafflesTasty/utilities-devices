@@ -1,7 +1,7 @@
 package waffles.utils.dev.graphics.shaders.scripts;
 
-import waffles.utils.dev.graphics.shaders.groups.GFXData;
-import waffles.utils.dev.graphics.shaders.groups.GFXType;
+import waffles.utils.dev.graphics.programs.groups.GFXData;
+import waffles.utils.dev.graphics.programs.groups.GFXType;
 import waffles.utils.dev.utilities.scripts.errors.ScriptError;
 
 /**

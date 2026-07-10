@@ -1,9 +1,9 @@
 package waffles.utils.dev.graphics.shaders.global;
 
 import waffles.utils.alg.lin.measure.matrix.Matrix;
+import waffles.utils.dev.graphics.programs.GFXShader.Stage;
+import waffles.utils.dev.graphics.programs.groups.fields.GFXField;
 import waffles.utils.dev.graphics.shaders.VariableShader;
-import waffles.utils.dev.graphics.shaders.groups.fields.GFXField;
-import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.unf.UNFMatrix;
 
 /**

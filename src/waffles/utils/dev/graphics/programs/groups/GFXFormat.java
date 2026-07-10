@@ -1,7 +1,7 @@
-package waffles.utils.dev.graphics.shaders.groups;
+package waffles.utils.dev.graphics.programs.groups;
 
 import waffles.utils.dev.buffers.GFXBuffer;
-import waffles.utils.dev.graphics.shaders.groups.fields.GFXField;
+import waffles.utils.dev.graphics.programs.groups.fields.GFXField;
 import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.properties.Countable;
 

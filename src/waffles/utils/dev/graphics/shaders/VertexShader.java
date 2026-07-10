@@ -1,8 +1,8 @@
 package waffles.utils.dev.graphics.shaders;
 
+import waffles.utils.dev.graphics.programs.GFXShader.Stage;
 import waffles.utils.dev.graphics.shaders.global.GBLCoupleShader;
 import waffles.utils.dev.graphics.shaders.global.GBLMatrixShader;
-import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.Input;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.Uniform;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.ipt.IPTMatrix;

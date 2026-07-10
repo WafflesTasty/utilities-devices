@@ -1,4 +1,4 @@
-package waffles.utils.dev.graphics.shaders.groups;
+package waffles.utils.dev.graphics.programs.groups;
 
 import waffles.utils.geom.utilities.Dimensional;
 import waffles.utils.tools.patterns.properties.Countable;

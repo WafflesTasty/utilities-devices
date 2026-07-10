@@ -1,6 +1,6 @@
 package waffles.utils.dev.graphics.shaders.scripts.vars.binds.unf;
 
-import waffles.utils.dev.graphics.shaders.groups.fields.GFXSampler;
+import waffles.utils.dev.graphics.programs.groups.fields.GFXSampler;
 import waffles.utils.dev.graphics.shaders.scripts.SLType;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.Uniform;
 

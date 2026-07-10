@@ -1,4 +1,4 @@
-package waffles.utils.dev.graphics.shaders.groups.programs;
+package waffles.utils.dev.graphics;
 
 import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.properties.values.Sourced;

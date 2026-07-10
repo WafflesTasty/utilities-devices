@@ -46,6 +46,26 @@ public abstract class InputLocker<E extends InputEvent> implements InputNodal.Ha
 	}
 
 	/**
+	 * Checks the lock of the {@code InputLocker}.
+	 * 
+	 * @return  {@code true} if locked
+	 */
+	public boolean isLocked()
+	{
+		InputNodal p = node.Parent();
+		if(p != null)
+		{
+			InputLocker<E> l = p.Handler(Tool());
+			if(l != null)
+			{
+				return l.Lock() == this;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
 	 * Returns the lock of the {@code InputLocker}.
 	 * 
 	 * @return  a nodal lock

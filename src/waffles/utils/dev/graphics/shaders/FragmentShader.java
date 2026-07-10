@@ -1,6 +1,6 @@
 package waffles.utils.dev.graphics.shaders;
 
-import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
+import waffles.utils.dev.graphics.programs.GFXShader.Stage;
 import waffles.utils.dev.graphics.shaders.scripts.vars.binds.opt.OPTFloat;
 
 /**

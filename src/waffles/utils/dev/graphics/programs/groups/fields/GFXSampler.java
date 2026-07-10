@@ -1,4 +1,4 @@
-package waffles.utils.dev.graphics.shaders.groups.fields;
+package waffles.utils.dev.graphics.programs.groups.fields;
 
 import waffles.utils.dev.graphics.assets.GFXAsset;
 

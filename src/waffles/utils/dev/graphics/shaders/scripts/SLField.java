@@ -1,6 +1,6 @@
 package waffles.utils.dev.graphics.shaders.scripts;
 
-import waffles.utils.dev.graphics.shaders.groups.fields.GFXField;
+import waffles.utils.dev.graphics.programs.groups.fields.GFXField;
 import waffles.utils.dev.graphics.shaders.scripts.vars.SLVariable;
 import waffles.utils.tools.patterns.properties.Discernible;
 

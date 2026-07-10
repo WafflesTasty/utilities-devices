@@ -2,6 +2,7 @@ package waffles.utils.dev.buffers.link;
 
 import waffles.utils.dacs.utilities.DataLink;
 import waffles.utils.dev.buffers.link.BufferAccess.Operand;
+import waffles.utils.tools.patterns.basic.Disposable;
 
 /**
  * A {@code BufferLink} manages a {@code GFXBuffer} data link.
@@ -12,9 +13,10 @@ import waffles.utils.dev.buffers.link.BufferAccess.Operand;
  * 
  * 
  * @see BufferAccess
+ * @see Disposable
  * @see DataLink
  */
-public interface BufferLink extends DataLink<BufferAccess, Boolean>
+public interface BufferLink extends Disposable, DataLink<BufferAccess, Boolean>
 {
 	/**
 	 * Opens the full {@code BufferLink}.

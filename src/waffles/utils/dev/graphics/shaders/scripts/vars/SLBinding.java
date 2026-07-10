@@ -1,6 +1,6 @@
 package waffles.utils.dev.graphics.shaders.scripts.vars;
 
-import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
+import waffles.utils.dev.graphics.programs.GFXShader.Stage;
 import waffles.utils.dev.graphics.shaders.scripts.SLType;
 import waffles.utils.dev.utilities.scripts.Definitive;
 import waffles.utils.tools.patterns.properties.Discernible;

@@ -1,8 +1,8 @@
 package waffles.utils.dev.graphics.frames.buffers;
 
+import waffles.utils.dacs.utilities.color.Color;
+import waffles.utils.dacs.utilities.color.Colors;
 import waffles.utils.dev.graphics.frames.GFXSurface;
-import waffles.utils.dev.utilities.assets.color.Color;
-import waffles.utils.dev.utilities.assets.color.Colors;
 import waffles.utils.tools.patterns.properties.Discernible;
 
 /**

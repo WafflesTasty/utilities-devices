@@ -1,8 +1,8 @@
 package waffles.utils.dev.graphics.shaders.global;
 
 import waffles.utils.dev.graphics.assets.GFXAsset;
+import waffles.utils.dev.graphics.programs.groups.fields.GFXSampler;
 import waffles.utils.dev.graphics.shaders.VariableShader;
-import waffles.utils.dev.graphics.shaders.groups.fields.GFXSampler;
 import waffles.utils.dev.graphics.shaders.scripts.funcs.Sampler;
 import waffles.utils.dev.graphics.shaders.scripts.funcs.Texeler;
 import waffles.utils.dev.graphics.shaders.scripts.vars.SLVariable;
@@ -67,15 +67,15 @@ public interface GBLSamplerShader extends VariableShader
 		/**
 		 * Changes texture assets in the {@code Format}.
 		 * 
-		 * @param i    a sampler index
+		 * @param idx  a sampler index
 		 * @param ast  an asset array
 		 * 
 		 * 
 		 * @see GFXAsset
 		 */
-		public default void set(int i, GFXAsset... ast)
+		public default void set(int idx, GFXAsset... ast)
 		{			
-			GBLSampler().set(i, ast);
+			GBLSampler().set(idx, ast);
 		}
 			
 		

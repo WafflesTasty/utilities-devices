@@ -1,6 +1,6 @@
 package waffles.utils.dev.graphics.shaders;
 
-import waffles.utils.dev.graphics.shaders.groups.programs.GFXShader.Stage;
+import waffles.utils.dev.graphics.programs.GFXShader.Stage;
 import waffles.utils.dev.utilities.scripts.head.Bodied;
 import waffles.utils.dev.utilities.scripts.head.Headed;
 import waffles.utils.tools.patterns.properties.values.Sourced;
