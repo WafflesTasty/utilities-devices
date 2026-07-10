@@ -1,10 +1,10 @@
-package waffles.utils.dev.graphics;
+package waffles.utils.dev.graphics.programs;
 
 import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.properties.values.Sourced;
 
 /**
- * A {@code GFXSource} defines a {{@link #Source()} for shading language scripts.
+ * A {@code GFXScript} defines a {{@link #Source()} for shading language scripts.
  * 
  * @author Waffles
  * @since Sep 18, 2016
@@ -14,10 +14,10 @@ import waffles.utils.tools.patterns.properties.values.Sourced;
  * @see GFXMemory
  * @see Sourced
  */
-public interface GFXSource extends GFXMemory.Data, Sourced<String>
+public interface GFXScript extends GFXMemory.Data, Sourced<String>
 {
 	/**
-	 * Returns a {@code GFXSource} error message.
+	 * Returns a {@code GFXScript} error message.
 	 * 
 	 * @return  an error message
 	 */

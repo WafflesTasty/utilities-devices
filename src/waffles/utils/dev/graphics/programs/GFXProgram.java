@@ -1,6 +1,5 @@
 package waffles.utils.dev.graphics.programs;
 
-import waffles.utils.dev.graphics.GFXSource;
 import waffles.utils.sets.countable.AtomicSet;
 import waffles.utils.tools.patterns.basic.Activator;
 import waffles.utils.tools.patterns.basic.Loadable;
@@ -13,12 +12,12 @@ import waffles.utils.tools.patterns.basic.Loadable;
  * @version 1.0
  * 
  * 
- * @see GFXSource
+ * @see GFXScript
  * @see Activator
  * @see AtomicSet
  * @see Loadable
  */
-public interface GFXProgram extends GFXSource, Activator, Loadable, AtomicSet<GFXShader>
+public interface GFXProgram extends GFXScript, Activator, Loadable, AtomicSet<GFXShader>
 {
 	/**
 	 * Defines an illegal parameter index.

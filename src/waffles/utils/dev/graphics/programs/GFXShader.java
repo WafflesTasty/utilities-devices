@@ -1,6 +1,5 @@
 package waffles.utils.dev.graphics.programs;
 
-import waffles.utils.dev.graphics.GFXSource;
 import waffles.utils.tools.collections.iterators.PrevIterator;
 import waffles.utils.tools.patterns.basic.Loadable;
 
@@ -12,10 +11,10 @@ import waffles.utils.tools.patterns.basic.Loadable;
  * @version 1.0
  * 
  * 
- * @see GFXSource
+ * @see GFXScript
  * @see Loadable
  */
-public interface GFXShader extends GFXSource, Loadable
+public interface GFXShader extends GFXScript, Loadable
 {
 	/**
 	 * A {@code Stage} defines a single stage in a {@code GFXProgram}.
