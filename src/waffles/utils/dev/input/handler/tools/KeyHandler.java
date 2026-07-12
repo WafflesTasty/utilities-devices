@@ -1,4 +1,4 @@
-package waffles.utils.dev.input.handler.keyboard;
+package waffles.utils.dev.input.handler.tools;
 
 import waffles.utils.dev.input.device.KeyDevice;
 import waffles.utils.dev.input.device.keyboard.KeyCode;

@@ -1,11 +1,12 @@
-package waffles.utils.dev.input.handler.keyboard;
+package waffles.utils.dev.input.handler.nodal.keyboard;
 
 import waffles.utils.dev.input.device.keyboard.KeyEvent;
-import waffles.utils.dev.input.handler.keyboard.nodal.KeyNodal;
+import waffles.utils.dev.input.handler.nodal.InputNodal;
+import waffles.utils.dev.input.handler.tools.KeyHandler;
 import waffles.utils.geom.spaces.arboreal.NodalSpace;
 
 /**
- * A {@code KeyTree} handles keyboard input for a {@code KeyNodal} tree.
+ * A {@code TreeKeys} handles keyboard input for an {@code InputNodal} space.
  *
  * @author Waffles
  * @since Apr 14, 2026
@@ -14,30 +15,30 @@ import waffles.utils.geom.spaces.arboreal.NodalSpace;
  *
  * @param <N>  a nodal type
  * @see KeyHandler
- * @see KeyNodal
+ * @see InputNodal
  */
-public class KeyTree<N extends KeyNodal> implements KeyHandler
+public class TreeKeys<N extends InputNodal> implements KeyHandler
 {
-	private NodalSpace<N> tree;
+	private NodalSpace<N> space;
 	
 	/**
-	 * Creates a new {@code KeyTree}.
+	 * Creates a new {@code TreeKeys}.
 	 * 
-	 * @param t  a nodal tree
+	 * @param s  a nodal space
 	 * 
 	 * 
 	 * @see NodalSpace
 	 */
-	public KeyTree(NodalSpace<N> t)
+	public TreeKeys(NodalSpace<N> s)
 	{
-		tree = t;
+		space = s;
 	}
 
 	
 	@Override
-	public boolean onType(KeyEvent evt)
+	public Poll onType(KeyEvent evt)
 	{
-		N root = tree.Root();
+		N root = space.Root();
 		if(root != null)
 		{
 			KeyHandler h = root.Handler(Tool.KEYBOARD);
@@ -47,13 +48,13 @@ public class KeyTree<N extends KeyNodal> implements KeyHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 		
 	@Override
-	public boolean onDisarm(KeyEvent evt)
+	public Poll onDisarm(KeyEvent evt)
 	{
-		N root = tree.Root();
+		N root = space.Root();
 		if(root != null)
 		{
 			KeyHandler h = root.Handler(Tool.KEYBOARD);
@@ -63,13 +64,13 @@ public class KeyTree<N extends KeyNodal> implements KeyHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 	
 	@Override
-	public boolean onHold(KeyEvent evt)
+	public Poll onHold(KeyEvent evt)
 	{
-		N root = tree.Root();
+		N root = space.Root();
 		if(root != null)
 		{
 			KeyHandler h = root.Handler(Tool.KEYBOARD);
@@ -79,13 +80,13 @@ public class KeyTree<N extends KeyNodal> implements KeyHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 	
 	@Override
-	public boolean onArm(KeyEvent evt)
+	public Poll onArm(KeyEvent evt)
 	{
-		N root = tree.Root();
+		N root = space.Root();
 		if(root != null)
 		{
 			KeyHandler h = root.Handler(Tool.KEYBOARD);
@@ -95,13 +96,13 @@ public class KeyTree<N extends KeyNodal> implements KeyHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 	
 	@Override
 	public void onUpdate(long time)
 	{
-		N root = tree.Root();
+		N root = space.Root();
 		if(root != null)
 		{
 			KeyHandler h = root.Handler(Tool.KEYBOARD);

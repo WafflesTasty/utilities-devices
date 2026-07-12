@@ -1,4 +1,4 @@
-package waffles.utils.dev.input.handler.mouse;
+package waffles.utils.dev.input.handler.tools;
 
 import waffles.utils.dev.input.device.MouseDevice;
 import waffles.utils.dev.input.device.mouse.MouseButton;

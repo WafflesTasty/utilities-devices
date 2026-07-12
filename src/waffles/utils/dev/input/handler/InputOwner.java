@@ -1,7 +1,6 @@
-package waffles.utils.dev.input.handler.entity;
+package waffles.utils.dev.input.handler;
 
 import waffles.utils.dev.input.InputDevice.Tool;
-import waffles.utils.dev.input.handler.InputHandler;
 
 /**
  * An {@code InputOwner} can define an {@code InputHandler} for any {@code Tool}.

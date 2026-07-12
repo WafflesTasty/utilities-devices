@@ -1,0 +1,211 @@
+package waffles.utils.dev.input.handler.nodal.mouse;
+
+import java.util.EnumSet;
+
+import waffles.utils.dev.input.device.mouse.MouseButton;
+import waffles.utils.dev.input.device.mouse.MouseEvent;
+import waffles.utils.dev.input.device.mouse.MouseState;
+import waffles.utils.dev.input.handler.InputHandler;
+import waffles.utils.dev.input.handler.locked.mouse.MouseFocuser;
+import waffles.utils.dev.input.handler.nodal.InputNodal;
+import waffles.utils.dev.input.handler.tools.MouseHandler;
+import waffles.utils.dev.utilities.Focusable;
+import waffles.utils.geom.shapes.points.Point;
+import waffles.utils.sets.utilities.arboreal.Nodal;
+import waffles.utils.sets.utilities.arboreal.Node;
+
+/**
+ * A {@code NodalMouse} propagates mouse events in an {@code InputNodal}.
+ *
+ * @author Waffles
+ * @since Apr 12, 2026
+ * @version 1.1
+ *
+ *
+ * @see InputHandler
+ * @see MouseHandler
+ * @see MouseEvent
+ */
+public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser<InputNodal>
+{
+	/**
+	 * A {@code NodalMouse.Base} implements a basic {@code NodalMouse}.
+	 *
+	 * @author Waffles
+	 * @since Jul 11, 2026
+	 * @version 1.1
+	 *
+	 * 
+	 * @see NodalMouse
+	 * @see InputNodal
+	 * @see Focusable
+	 */
+	public static class Base extends Focusable.Base<InputNodal> implements NodalMouse
+	{
+		private InputNodal nodal;
+		private EnumSet<MouseButton> held;
+		private boolean hasCursor;
+		
+		/**
+		 * Creates a new {@code NodalMouse}.
+		 * 
+		 * @param n  an input nodal
+		 * 
+		 * 
+		 * @see InputNodal
+		 */
+		public Base(InputNodal n)
+		{
+			held = EnumSet.noneOf(MouseButton.class);
+			nodal = n;
+		}
+
+		
+		@Override
+		public boolean isArmed(MouseButton b)
+		{
+			return held.contains(b);
+		}
+		
+		@Override
+		public Poll onDisarm(MouseEvent e)
+		{
+			Poll p = NodalMouse.super.onDisarm(e);
+			held.remove(e.Button());
+			return p;
+		}
+		
+		@Override
+		public Poll onMove(MouseEvent e)
+		{
+			Poll p = NodalMouse.super.onMove(e);
+			if(p == Poll.PENDING)
+			{
+				Point o = e.Origin();
+				InputNodal n = Entity();
+				hasCursor = n.contains(o);
+			}
+			
+			return p;
+		}
+		
+		@Override
+		public Poll onArm(MouseEvent e)
+		{
+			Poll p = NodalMouse.super.onArm(e);
+			if(Entity().contains(e.Origin()))
+			{
+				held.add(e.Button());
+			}
+
+			return p;
+		}
+
+		@Override
+		public InputNodal Entity()
+		{
+			return nodal;
+		}
+		
+		@Override
+		public boolean hasCursor()
+		{
+			return hasCursor;
+		}
+	}
+
+
+	/**
+	 * Checks the cursor in the {@code NodalMouse}.
+	 * 
+	 * @return  {@code true} if cursor is present.
+	 */
+	public abstract boolean hasCursor();
+	
+	/**
+	 * Returns the state of a {@code MouseButton}.
+	 * 
+	 * @param b  a mouse button
+	 * @return   a button state
+	 * 
+	 * 
+	 * @see MouseButton
+	 * @see MouseState
+	 */
+	public default MouseState stateOf(MouseButton b)
+	{
+		if(isArmed(b))
+		{
+			if(hasCursor())
+				return MouseState.ACTIVATABLE;
+			return MouseState.DISARMABLE;
+		}
+		
+		if(hasCursor())
+			return MouseState.ARMABLE;
+		return MouseState.IDLE;
+	}
+	
+	
+	@Override
+	public default Poll onScroll(MouseEvent evt)
+	{
+		Poll p = MouseFocuser.super.onScroll(evt);
+		if(p == Poll.PENDING)
+		{
+			Node node = Entity().Arch();
+			for(Nodal c : node.Children())
+			{
+				if(c instanceof InputNodal)
+				{
+					InputNodal n = (InputNodal) c;
+					NodalMouse h = n.Handler(Tool());
+					if(h != null)
+					{
+						Poll q = h.onScroll(evt);
+						if(q == Poll.ACCEPTED)
+						{
+							return q;
+						}				
+					}
+				}
+			}
+		}
+		
+		return p;
+	}
+	
+	@Override
+	public default Poll onMove(MouseEvent evt)
+	{
+		Poll p = MouseFocuser.super.onMove(evt);
+		if(p == Poll.PENDING)
+		{
+			Node node = Entity().Arch();
+			for(Nodal c : node.Children())
+			{
+				if(c instanceof InputNodal)
+				{
+					InputNodal n = (InputNodal) c;
+					NodalMouse h = n.Handler(Tool());
+					if(h != null)
+					{
+						Poll q = h.onMove(evt);
+						if(q == Poll.ACCEPTED)
+						{
+							return q;
+						}				
+					}
+				}
+			}
+		}
+		
+		return p;
+	}
+	
+	@Override
+	public default Tool Tool()
+	{
+		return Tool.MOUSE;
+	}
+}

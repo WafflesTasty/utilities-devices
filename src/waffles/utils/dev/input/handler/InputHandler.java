@@ -21,10 +21,10 @@ public interface InputHandler<E extends InputEvent> extends InputDevice<E>
 	 * An event raised when an {@code InputHandler} is held.
 	 * 
 	 * @param evt  an input event
-	 * @return  {@code true} if held
+	 * @return     an input poll
 	 */
-	public default boolean onHold(E evt)
+	public default Poll onHold(E evt)
 	{
-		return false;
+		return Poll.PENDING;
 	}
 }

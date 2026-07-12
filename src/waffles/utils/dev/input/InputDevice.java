@@ -17,6 +17,29 @@ import waffles.utils.phys.utilities.events.SynchroEvent;
 public interface InputDevice<E extends InputEvent> extends InputEvent, SynchroEvent
 {
 	/**
+	 * A {@code Poll} defines an {@code InputDevice} poll state.
+	 *
+	 * @author Waffles
+	 * @since Jul 11, 2026
+	 * @version 1.1
+	 */
+	public enum Poll
+	{
+		/**
+		 * An accepted {@code Poll}.
+		 */
+		ACCEPTED,
+		/**
+		 * A rejected {@code Poll}.
+		 */
+		REJECTED,
+		/**
+		 * A pending {@code Poll}.
+		 */
+		PENDING;
+	}
+	
+	/**
 	 * A {@code Tool} defines an {@code InputDevice} type.
 	 *
 	 * @author Waffles
@@ -40,22 +63,22 @@ public interface InputDevice<E extends InputEvent> extends InputEvent, SynchroEv
 	 * An event raised when an {@code InputDevice} is armed.
 	 * 
 	 * @param evt  an input event
-	 * @return  {@code true} if armed
+	 * @return     an input poll
 	 */
-	public default boolean onArm(E evt)
+	public default Poll onArm(E evt)
 	{
-		return false;
+		return Poll.PENDING;
 	}
 
 	/**
 	 * An event raised when an {@code InputDevice} is disarmed.
 	 * 
 	 * @param evt  an input event
-	 * @return  {@code true} if disarmed
+	 * @return     an input poll
 	 */
-	public default boolean onDisarm(E evt)
+	public default Poll onDisarm(E evt)
 	{
-		return false;
+		return Poll.PENDING;
 	}
 
 	

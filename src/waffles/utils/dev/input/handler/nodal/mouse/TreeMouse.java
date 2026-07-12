@@ -1,13 +1,14 @@
-package waffles.utils.dev.input.handler.mouse;
+package waffles.utils.dev.input.handler.nodal.mouse;
 
 import waffles.utils.alg.utilities.affine.Affine;
 import waffles.utils.dev.input.device.mouse.MouseEvent;
-import waffles.utils.dev.input.handler.mouse.nodal.MouseNodal;
+import waffles.utils.dev.input.handler.nodal.InputNodal;
+import waffles.utils.dev.input.handler.tools.MouseHandler;
 import waffles.utils.dev.utilities.views.Viewport;
 import waffles.utils.dev.utilities.views.ViewSpace;
 
 /**
- * A {@code MouseTree} handles mouse input for a {@code MouseNodal} tree.
+ * A {@code TreeMouse} handles mouse input for an {@code InputNodal} space.
  *
  * @author Waffles
  * @since Apr 14, 2026
@@ -16,38 +17,38 @@ import waffles.utils.dev.utilities.views.ViewSpace;
  *
  * @param <N>  a nodal type
  * @see MouseHandler
- * @see MouseNodal
+ * @see InputNodal
  */
-public class MouseTree<N extends MouseNodal> implements MouseHandler
+public class TreeMouse<N extends InputNodal> implements MouseHandler
 {
 	private ViewSpace<N> tree;
 	
 	/**
-	 * Creates a new {@code MouseTree}.
+	 * Creates a new {@code TreeMouse}.
 	 * 
 	 * @param t  a nodal tree
 	 * 
 	 * 
 	 * @see ViewSpace
 	 */
-	public MouseTree(ViewSpace<N> t)
+	public TreeMouse(ViewSpace<N> t)
 	{
 		tree = t;
 	}
 
 	
 	@Override
-	public boolean onMove(MouseEvent e)
+	public Poll onMove(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
 		{
 			MouseHandler h = root.Handler(Tool.MOUSE);
+			Viewport port = tree.Viewport();
+			
 			if(h != null)
 			{
-				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
-				
 				if(a instanceof MouseEvent)
 				{
 					return h.onMove((MouseEvent) a);
@@ -55,21 +56,21 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 	
 	@Override
-	public boolean onScroll(MouseEvent e)
+	public Poll onScroll(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
 		{
 			MouseHandler h = root.Handler(Tool.MOUSE);
+			Viewport port = tree.Viewport();
+			
 			if(h != null)
 			{
-				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
-				
 				if(a instanceof MouseEvent)
 				{
 					return h.onScroll((MouseEvent) a);
@@ -77,21 +78,21 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 		
 	@Override
-	public boolean onDisarm(MouseEvent e)
+	public Poll onDisarm(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
 		{
 			MouseHandler h = root.Handler(Tool.MOUSE);
+			Viewport port = tree.Viewport();
+			
 			if(h != null)
 			{
-				Viewport port = tree.Viewport();
-				Affine a = port.map(e);
-				
+				Affine a = port.map(e);				
 				if(a instanceof MouseEvent)
 				{
 					return h.onDisarm((MouseEvent) a);
@@ -99,21 +100,21 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 	
 	@Override
-	public boolean onHold(MouseEvent e)
+	public Poll onHold(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
 		{
 			MouseHandler h = root.Handler(Tool.MOUSE);
+			Viewport port = tree.Viewport();
+			
 			if(h != null)
 			{
-				Viewport port = tree.Viewport();
 				Affine a = port.map(e);
-				
 				if(a instanceof MouseEvent)
 				{
 					return h.onHold((MouseEvent) a);
@@ -121,21 +122,21 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 	
 	@Override
-	public boolean onArm(MouseEvent e)
+	public Poll onArm(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
 		{
 			MouseHandler h = root.Handler(Tool.MOUSE);
+			Viewport port = tree.Viewport();
+			
 			if(h != null)
 			{
-				Viewport port = tree.Viewport();
-				Affine a = port.map(e);
-				
+				Affine a = port.map(e);				
 				if(a instanceof MouseEvent)
 				{
 					return h.onArm((MouseEvent) a);
@@ -143,7 +144,7 @@ public class MouseTree<N extends MouseNodal> implements MouseHandler
 			}
 		}
 		
-		return false;
+		return Poll.REJECTED;
 	}
 	
 	@Override

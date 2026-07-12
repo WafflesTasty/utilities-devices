@@ -21,11 +21,11 @@ public interface KeyDevice<E extends KeyEvent> extends InputDevice<E>
 	 * An event raised when a {@code KeyDevice} is typed.
 	 * 
 	 * @param evt  an input event
-	 * @return  {@code true} if typed
+	 * @return     an input poll
 	 */
-	public default boolean onType(E evt)
+	public default Poll onType(E evt)
 	{
-		return false;
+		return Poll.PENDING;
 	}
 	
 	

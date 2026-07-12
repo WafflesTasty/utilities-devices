@@ -21,22 +21,22 @@ public interface MouseDevice<E extends MouseEvent> extends InputDevice<E>
 	 * An event raised when a {@code MouseDevice} is scrolled.
 	 * 
 	 * @param evt  an input event
-	 * @return  {@code true} if scrolled
+	 * @return 	   an input poll
 	 */
-	public default boolean onScroll(E evt)
+	public default Poll onScroll(E evt)
 	{
-		return false;
+		return Poll.PENDING;
 	}
 	
 	/**
 	 * An event raised when a {@code MouseDevice} is moved.
 	 * 
 	 * @param evt  an input event
-	 * @return  {@code true} if moved
+	 * @return     an input poll
 	 */
-	public default boolean onMove(E evt)
+	public default Poll onMove(E evt)
 	{
-		return false;
+		return Poll.PENDING;
 	}
 	
 	
