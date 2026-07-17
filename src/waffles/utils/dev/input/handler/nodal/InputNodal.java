@@ -61,7 +61,7 @@ public interface InputNodal extends InputLocked, SpatialNodal
 				Handler<?> lck = p.Handler(Tool());
 				if(lck != null)
 				{
-					return lck.Focus() == this
+					return lck.Focus() == Entity()
 						|| lck.Focus() == null;
 				}
 				

@@ -10,6 +10,7 @@ import waffles.utils.dev.input.handler.locked.mouse.MouseFocuser;
 import waffles.utils.dev.input.handler.nodal.InputNodal;
 import waffles.utils.dev.input.handler.tools.MouseHandler;
 import waffles.utils.dev.utilities.Focusable;
+import waffles.utils.geom.shapes.collision.Collision.Response;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.sets.utilities.arboreal.Nodal;
 import waffles.utils.sets.utilities.arboreal.Node;
@@ -44,7 +45,7 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 	{
 		private InputNodal nodal;
 		private EnumSet<MouseButton> held;
-		private boolean hasCursor;
+		private Response rspCursor;
 		
 		/**
 		 * Creates a new {@code NodalMouse}.
@@ -83,7 +84,7 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 			{
 				Point o = e.Origin();
 				InputNodal n = Entity();
-				hasCursor = n.contains(o);
+				rspCursor = n.contain(o);
 			}
 			
 			return p;
@@ -110,7 +111,7 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 		@Override
 		public boolean hasCursor()
 		{
-			return hasCursor;
+			return rspCursor.hasImpact();
 		}
 	}
 
