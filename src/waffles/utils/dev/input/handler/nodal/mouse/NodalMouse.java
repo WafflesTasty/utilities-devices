@@ -111,7 +111,12 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 		@Override
 		public boolean hasCursor()
 		{
-			return rspCursor.hasImpact();
+			if(rspCursor != null)
+			{
+				return rspCursor.hasImpact();
+			}
+			
+			return false;
 		}
 	}
 
