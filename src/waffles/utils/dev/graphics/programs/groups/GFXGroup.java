@@ -1,6 +1,6 @@
 package waffles.utils.dev.graphics.programs.groups;
 
-import waffles.utils.dev.buffers.GFXBuffer;
+import waffles.utils.dev.graphics.buffers.GFXBuffer;
 import waffles.utils.sys.GFXMemory;
 import waffles.utils.tools.patterns.basic.Activator;
 

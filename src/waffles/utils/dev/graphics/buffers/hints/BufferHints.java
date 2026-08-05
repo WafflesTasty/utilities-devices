@@ -1,6 +1,6 @@
-package waffles.utils.dev.buffers.hints;
+package waffles.utils.dev.graphics.buffers.hints;
 
-import waffles.utils.dev.buffers.link.BufferAccess.Operand;
+import waffles.utils.dev.graphics.buffers.link.BufferAccess.Operand;
 
 /**
  * A {@code BufferHints} defines settings for a {@code GFXBuffer}.

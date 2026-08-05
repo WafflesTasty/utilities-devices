@@ -1,11 +1,11 @@
-package waffles.utils.dev.buffers;
+package waffles.utils.dev.graphics.buffers;
 
 import waffles.utils.dacs.utilities.Volatile;
-import waffles.utils.dev.buffers.hints.BufferHints;
-import waffles.utils.dev.buffers.link.BufferAccess;
-import waffles.utils.dev.buffers.link.BufferLink;
+import waffles.utils.dev.graphics.buffers.hints.BufferHints;
+import waffles.utils.dev.graphics.buffers.link.BufferAccess;
+import waffles.utils.dev.graphics.buffers.link.BufferLink;
+import waffles.utils.dev.graphics.buffers.link.BufferAccess.Operand;
 import waffles.utils.dev.input.InputDevice.Poll;
-import waffles.utils.dev.buffers.link.BufferAccess.Operand;
 import waffles.utils.sys.GFXMemory;
 
 /**

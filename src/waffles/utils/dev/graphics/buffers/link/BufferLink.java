@@ -1,4 +1,4 @@
-package waffles.utils.dev.buffers.link;
+package waffles.utils.dev.graphics.buffers.link;
 
 import waffles.utils.dacs.utilities.DataLink;
 import waffles.utils.dev.input.InputDevice.Poll;

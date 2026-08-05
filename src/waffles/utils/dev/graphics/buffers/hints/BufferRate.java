@@ -1,4 +1,4 @@
-package waffles.utils.dev.buffers.hints;
+package waffles.utils.dev.graphics.buffers.hints;
 
 /**
  * A {@code BufferRate} defines an access rate for a {@code GFXBuffer}.
