@@ -46,7 +46,8 @@ public class LineIndex implements Iterator<Integer>
 	public Integer next()
 	{
 		int curr = Integers.mod(next + add, mod);
-		add = Integers.mod(add++, sub);
+		add = Integers.mod(++add, sub);
+
 		if(add == 0)
 		{
 			next++;

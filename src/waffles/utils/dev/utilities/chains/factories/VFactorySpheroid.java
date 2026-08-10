@@ -81,15 +81,15 @@ public class VFactorySpheroid implements VFactory
 			switch(mode)
 			{
 			case LINES:
-				return new VChainSpheroid2D(s, count, () -> new LineIndex( 0, count - 1, count, 2));
+				return new VChainSpheroid2D(s, count + 0, () -> new LineIndex( 0, count - 1, count, 2));
 			case LINES_ADJ:
-				return new VChainSpheroid2D(s, count, () -> new LineIndex(-1, count - 1, count, 4));
+				return new VChainSpheroid2D(s, count + 0, () -> new LineIndex(-1, count - 1, count, 4));
 			case LINE_LOOP:
-				return new VChainSpheroid2D(s, count, () -> new ModCounter(count,  0, count - 1));
+				return new VChainSpheroid2D(s, count + 0, () -> new ModCounter(count,  0, count - 1));
 			case LINE_STRIP:
-				return new VChainSpheroid2D(s, count, () -> new ModCounter(count,  0, count));
+				return new VChainSpheroid2D(s, count + 0, () -> new ModCounter(count,  0, count));
 			case LINE_STRIP_ADJ:
-				return new VChainSpheroid2D(s, count, () -> new ModCounter(count, -1, count + 1));
+				return new VChainSpheroid2D(s, count + 0, () -> new ModCounter(count, -1, count + 1));
 			case TRIANGLES:
 				return new VChainSpheroid2D(s, count + 1, () -> new TriangleIndex(0, count - 1, count, 3));
 			case TRIANGLE_FAN:
