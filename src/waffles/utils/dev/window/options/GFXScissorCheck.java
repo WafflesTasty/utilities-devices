@@ -1,4 +1,4 @@
-package waffles.utils.dev.gfx.options;
+package waffles.utils.dev.window.options;
 
 import waffles.utils.geom.shapes.convex.axial.cube.base.Rectangle;
 import waffles.utils.tools.patterns.basic.Resettable;

@@ -1,11 +1,11 @@
-package waffles.utils.dev.gfx.assets.frames;
+package waffles.utils.dev.window.frames;
 
 import waffles.utils.dev.gfx.GFXTarget2D;
-import waffles.utils.dev.gfx.assets.frames.GFXSurface.Attachment;
-import waffles.utils.dev.gfx.assets.frames.buffers.GFXColorBuffer;
-import waffles.utils.dev.gfx.assets.frames.buffers.GFXDepthBuffer;
-import waffles.utils.dev.gfx.assets.frames.buffers.GFXStencilBuffer;
 import waffles.utils.dev.memory.GFXMemory;
+import waffles.utils.dev.window.frames.GFXSurface.Attachment;
+import waffles.utils.dev.window.frames.buffers.GFXColorBuffer;
+import waffles.utils.dev.window.frames.buffers.GFXDepthBuffer;
+import waffles.utils.dev.window.frames.buffers.GFXStencilBuffer;
 import waffles.utils.tools.patterns.basic.Activator;
 
 /**

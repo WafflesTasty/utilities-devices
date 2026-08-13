@@ -1,4 +1,4 @@
-package waffles.utils.dev.gfx.options;
+package waffles.utils.dev.window.options;
 
 import waffles.utils.dacs.utilities.color.Color;
 import waffles.utils.dev.gfx.programs.shaders.GeometryShader.Mode;

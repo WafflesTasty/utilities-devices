@@ -1,6 +1,6 @@
-package waffles.utils.dev.gfx.options;
+package waffles.utils.dev.window.options;
 
-import waffles.utils.dev.gfx.assets.frames.GFXFrame;
+import waffles.utils.dev.window.frames.GFXFrame;
 import waffles.utils.sets.queues.Queue;
 
 /**

@@ -1,11 +1,11 @@
-package waffles.utils.dev.gfx;
+package waffles.utils.dev.window;
 
-import waffles.utils.dev.gfx.options.GFXBlender;
-import waffles.utils.dev.gfx.options.GFXDepthCheck;
-import waffles.utils.dev.gfx.options.GFXDrawTools;
-import waffles.utils.dev.gfx.options.GFXFrameBuffer;
-import waffles.utils.dev.gfx.options.GFXScissorCheck;
-import waffles.utils.dev.gfx.options.GFXTesselator;
+import waffles.utils.dev.window.options.GFXBlender;
+import waffles.utils.dev.window.options.GFXDepthCheck;
+import waffles.utils.dev.window.options.GFXDrawTools;
+import waffles.utils.dev.window.options.GFXFrameBuffer;
+import waffles.utils.dev.window.options.GFXScissorCheck;
+import waffles.utils.dev.window.options.GFXTesselator;
 import waffles.utils.tools.patterns.basic.Resettable;
 
 /**

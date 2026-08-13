@@ -1,10 +1,10 @@
 package waffles.utils.dev;
 
-import waffles.utils.dev.gfx.GFXWindow;
 import waffles.utils.dev.input.IOInput;
 import waffles.utils.dev.memory.GFXMemory;
 import waffles.utils.dev.network.IONetwork;
 import waffles.utils.dev.sound.IOAudio;
+import waffles.utils.dev.window.GFXWindow;
 import waffles.utils.phys.utilities.events.SynchroEvent;
 
 /**

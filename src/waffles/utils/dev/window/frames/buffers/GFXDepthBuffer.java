@@ -1,6 +1,6 @@
-package waffles.utils.dev.gfx.assets.frames.buffers;
+package waffles.utils.dev.window.frames.buffers;
 
-import waffles.utils.dev.gfx.assets.frames.GFXSurface;
+import waffles.utils.dev.window.frames.GFXSurface;
 
 /**
  * A {@code GFXDepthBuffer} defines a depth surface for a {@code GFXFrame}.

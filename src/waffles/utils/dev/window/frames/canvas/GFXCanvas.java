@@ -1,9 +1,9 @@
-package waffles.utils.dev.gfx.assets.frames.canvas;
+package waffles.utils.dev.window.frames.canvas;
 
 import waffles.utils.dev.gfx.GFXTarget2D;
-import waffles.utils.dev.gfx.assets.frames.GFXFrame;
 import waffles.utils.dev.memory.GFXMemory;
 import waffles.utils.dev.utilities.assets.AssetData;
+import waffles.utils.dev.window.frames.GFXFrame;
 
 /**
  * A {@code GFXCanvas} defines a {@code GFXTarget2D} as a draw surface.

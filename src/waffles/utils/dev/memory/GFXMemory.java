@@ -1,7 +1,6 @@
 package waffles.utils.dev.memory;
 
 import waffles.utils.dacs.files.assets.Image;
-import waffles.utils.dev.gfx.assets.frames.GFXFrame;
 import waffles.utils.dev.gfx.buffers.hints.BufferHints;
 import waffles.utils.dev.gfx.programs.GFXShader;
 import waffles.utils.dev.gfx.programs.groups.GFXGroup;
@@ -11,6 +10,7 @@ import waffles.utils.dev.memory.loader.ProgramLoader;
 import waffles.utils.dev.memory.loader.WindowLoader;
 import waffles.utils.dev.utilities.assets.AssetData;
 import waffles.utils.dev.utilities.assets.AssetHints;
+import waffles.utils.dev.window.frames.GFXFrame;
 import waffles.utils.tools.patterns.basic.Disposable;
 import waffles.utils.tools.patterns.properties.Discernible;
 

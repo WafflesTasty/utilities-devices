@@ -1,6 +1,6 @@
 package waffles.utils.dev.utilities;
 
-import waffles.utils.dev.gfx.GFXGraphics;
+import waffles.utils.dev.window.GFXGraphics;
 
 /**
  * A {@code Drawable} can draw using a {@code GFXGraphics} object.

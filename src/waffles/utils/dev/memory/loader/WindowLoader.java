@@ -2,7 +2,7 @@ package waffles.utils.dev.memory.loader;
 
 import waffles.utils.alg.lin.measure.matrix.Matrices;
 import waffles.utils.alg.lin.measure.matrix.fixed.Matrix4x4;
-import waffles.utils.dev.gfx.assets.frames.GFXFrame;
+import waffles.utils.dev.window.frames.GFXFrame;
 
 /**
  * A {@code WindowLoader} loads window data for a {@code GFXMemory}.

@@ -1,5 +1,6 @@
 package waffles.utils.dev.input.device;
 
+import waffles.utils.dev.gfx.buffers.GFXCursor;
 import waffles.utils.dev.input.InputDevice;
 import waffles.utils.dev.input.device.mouse.MouseEvent;
 import waffles.utils.lang.utilities.enums.Request;
@@ -18,6 +19,19 @@ import waffles.utils.lang.utilities.enums.Request;
  */
 public interface MouseDevice<E extends MouseEvent> extends InputDevice<E>
 {
+	/**
+	 * Changes the {@code Mouse} cursor.
+	 * 
+	 * @param c  a mouse cursor
+	 * 
+	 * 
+	 * @see GFXCursor
+	 */
+	public default void set(GFXCursor c)
+	{
+		// NOT APPLICABLE
+	}
+	
 	/**
 	 * An event raised when a {@code MouseDevice} is scrolled.
 	 * 

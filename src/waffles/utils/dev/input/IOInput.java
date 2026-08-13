@@ -1,5 +1,7 @@
 package waffles.utils.dev.input;
 
+import java.util.EnumSet;
+
 import waffles.utils.dev.input.InputDevice.Tool;
 import waffles.utils.dev.utilities.DelayEvent;
 
@@ -44,11 +46,12 @@ public interface IOInput extends DelayEvent
 		 * @return  a tool set
 		 * 
 		 * 
+		 * @see EnumSet
 		 * @see Tool
 		 */
-		public default Tool[] Tools()
+		public default EnumSet<Tool> Tools()
 		{
-			return Tool.values();
+			return EnumSet.allOf(Tool.class);
 		}
 	}
 	

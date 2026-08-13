@@ -1,7 +1,7 @@
-package waffles.utils.dev.gfx.assets.frames;
+package waffles.utils.dev.window.frames;
 
 import waffles.utils.dev.gfx.assets.GFXAsset;
-import waffles.utils.dev.gfx.assets.frames.canvas.GFXCanvas;
+import waffles.utils.dev.window.frames.canvas.GFXCanvas;
 import waffles.utils.tools.patterns.properties.Discernible;
 
 /**

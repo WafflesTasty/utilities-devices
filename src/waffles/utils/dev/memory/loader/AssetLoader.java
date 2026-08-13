@@ -2,13 +2,13 @@ package waffles.utils.dev.memory.loader;
 
 import waffles.utils.dacs.files.assets.Image;
 import waffles.utils.dev.gfx.assets.GFXAsset;
-import waffles.utils.dev.gfx.assets.frames.GFXFrame;
-import waffles.utils.dev.gfx.assets.frames.canvas.GFXCanvas;
 import waffles.utils.dev.gfx.buffers.GFXBuffer;
 import waffles.utils.dev.gfx.buffers.GFXCursor;
 import waffles.utils.dev.gfx.buffers.hints.BufferHints;
 import waffles.utils.dev.utilities.assets.AssetData;
 import waffles.utils.dev.utilities.assets.AssetHints;
+import waffles.utils.dev.window.frames.GFXFrame;
+import waffles.utils.dev.window.frames.canvas.GFXCanvas;
 
 /**
  * An {@code AssetLoader} loads assets for a {@code GFXMemory}.
