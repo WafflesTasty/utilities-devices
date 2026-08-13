@@ -1,5 +1,6 @@
 package waffles.utils.dev.utilities.chains.factories;
 
+import waffles.utils.dev.gfx.programs.shaders.GeometryShader.Mode;
 import waffles.utils.dev.utilities.chains.VChain;
 import waffles.utils.dev.utilities.chains.VFactory;
 import waffles.utils.dev.utilities.chains.shapes.VChainSpheroid2D;
@@ -7,7 +8,6 @@ import waffles.utils.dev.utilities.chains.shapes.spheroid.LineIndex;
 import waffles.utils.dev.utilities.chains.shapes.spheroid.TriangleIndex;
 import waffles.utils.geom.shapes.convex.axial.sphere.HyperSpheroid;
 import waffles.utils.geom.shapes.convex.axial.sphere.HyperSpheroid2D;
-import waffles.utils.sys.utilities.VChainOld.Mode;
 import waffles.utils.tools.collections.iterators.counters.ModCounter;
 
 /**

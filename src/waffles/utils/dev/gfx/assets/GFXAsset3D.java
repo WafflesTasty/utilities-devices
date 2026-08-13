@@ -1,0 +1,19 @@
+package waffles.utils.dev.gfx.assets;
+
+import waffles.utils.dev.gfx.GFXTarget3D;
+
+/**
+ * A {@code GFXAsset2D} defines a three-dimensional {@code GFXAsset}.
+ *
+ * @author Waffles
+ * @since Jun 18, 2026
+ * @version 1.1
+ * 
+ * 
+ * @see GFXTarget3D
+ * @see GFXAsset
+ */
+public interface GFXAsset3D extends GFXAsset, GFXTarget3D
+{
+	// NOT APPLICABLE
+}

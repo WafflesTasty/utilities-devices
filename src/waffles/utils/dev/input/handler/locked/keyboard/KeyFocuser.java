@@ -4,6 +4,7 @@ import waffles.utils.dev.input.device.keyboard.KeyEvent;
 import waffles.utils.dev.input.handler.InputOwner;
 import waffles.utils.dev.input.handler.locked.InputFocuser;
 import waffles.utils.dev.input.handler.tools.KeyHandler;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * A {@code KeyFocuser} is an {@code InputFocuser} for a {@code Keyboard}.
@@ -22,10 +23,10 @@ import waffles.utils.dev.input.handler.tools.KeyHandler;
 public interface KeyFocuser<O extends InputOwner> extends InputFocuser<O, KeyEvent>, KeyLocker
 {
 	@Override
-	public default Poll onType(KeyEvent evt)
+	public default Request onType(KeyEvent evt)
 	{
-		Poll p = KeyLocker.super.onType(evt);
-		if(p == Poll.PENDING)
+		Request p = KeyLocker.super.onType(evt);
+		if(p == Request.PENDING)
 		{
 			if(Focus() != null)
 			{

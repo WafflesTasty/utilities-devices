@@ -1,10 +1,10 @@
 package waffles.utils.dev.utilities.chains.factories;
 
+import waffles.utils.dev.gfx.programs.shaders.GeometryShader.Mode;
 import waffles.utils.dev.utilities.chains.VChain;
 import waffles.utils.dev.utilities.chains.VFactory;
 import waffles.utils.dev.utilities.chains.shapes.VChainHull;
 import waffles.utils.geom.shapes.convex.hulls.triangle.Triangle;
-import waffles.utils.sys.utilities.VChainOld.Mode;
 
 /**
  * A {@code VFactoryTriangle} generates a {@code VChain} for a {@code Triangle}.

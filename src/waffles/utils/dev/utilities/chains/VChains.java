@@ -1,5 +1,6 @@
 package waffles.utils.dev.utilities.chains;
 
+import waffles.utils.dev.gfx.programs.shaders.GeometryShader.Mode;
 import waffles.utils.dev.utilities.chains.factories.VFactoryCuboid;
 import waffles.utils.dev.utilities.chains.factories.VFactorySegment;
 import waffles.utils.dev.utilities.chains.factories.VFactorySpheroid;
@@ -9,7 +10,6 @@ import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
 import waffles.utils.geom.shapes.convex.axial.sphere.HyperSpheroid;
 import waffles.utils.geom.shapes.convex.hulls.line.Segment;
 import waffles.utils.geom.shapes.convex.hulls.triangle.Triangle;
-import waffles.utils.sys.utilities.VChainOld.Mode;
 
 /**
  * The {@code VChains} class defines methods to generate vertex chains from {@code Geometry}.
@@ -21,7 +21,7 @@ import waffles.utils.sys.utilities.VChainOld.Mode;
 public class VChains
 {
 	/**
-	 * Chooses an optimal vertex chain implementation for an arbitrary shape.
+	 * Chooses an optimal vertex chain for a {@code Geometry}.
 	 *
 	 * @param g  a geometric shape
 	 * @param m  a vertex chain mode

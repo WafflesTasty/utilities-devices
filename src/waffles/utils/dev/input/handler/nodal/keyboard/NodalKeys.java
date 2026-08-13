@@ -7,6 +7,7 @@ import waffles.utils.dev.input.device.keyboard.KeyEvent;
 import waffles.utils.dev.input.handler.locked.keyboard.KeyFocuser;
 import waffles.utils.dev.input.handler.nodal.InputNodal;
 import waffles.utils.dev.utilities.Focusable;
+import waffles.utils.lang.utilities.enums.Request;
 import waffles.utils.sets.utilities.arboreal.Nodal;
 import waffles.utils.sets.utilities.arboreal.Node;
 
@@ -63,17 +64,17 @@ public interface NodalKeys extends InputNodal.Handler<KeyEvent>, KeyFocuser<Inpu
 		}
 		
 		@Override
-		public Poll onDisarm(KeyEvent e)
+		public Request onDisarm(KeyEvent e)
 		{
-			Poll p = NodalKeys.super.onDisarm(e);
+			Request p = NodalKeys.super.onDisarm(e);
 			held.remove(e.KeyCode());
 			return p;
 		}
 		
 		@Override
-		public Poll onArm(KeyEvent e)
+		public Request onArm(KeyEvent e)
 		{
-			Poll p = NodalKeys.super.onArm(e);
+			Request p = NodalKeys.super.onArm(e);
 			held.add(e.KeyCode());
 			return p;
 		}
@@ -87,10 +88,10 @@ public interface NodalKeys extends InputNodal.Handler<KeyEvent>, KeyFocuser<Inpu
 	
 	
 	@Override
-	public default Poll onType(KeyEvent evt)
+	public default Request onType(KeyEvent evt)
 	{
-		Poll p = KeyFocuser.super.onType(evt);
-		if(p == Poll.PENDING)
+		Request p = KeyFocuser.super.onType(evt);
+		if(p == Request.PENDING)
 		{
 			Node node = Entity().Arch();
 			for(Nodal c : node.Children())
@@ -101,8 +102,8 @@ public interface NodalKeys extends InputNodal.Handler<KeyEvent>, KeyFocuser<Inpu
 					NodalKeys h = n.Handler(Tool());
 					if(h != null)
 					{
-						Poll q = h.onType(evt);
-						if(q == Poll.ACCEPTED)
+						Request q = h.onType(evt);
+						if(q == Request.ACCEPTED)
 						{
 							return q;
 						}				

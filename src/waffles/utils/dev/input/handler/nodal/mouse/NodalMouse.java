@@ -12,6 +12,7 @@ import waffles.utils.dev.input.handler.tools.MouseHandler;
 import waffles.utils.dev.utilities.Focusable;
 import waffles.utils.geom.shapes.collision.Collision.Response;
 import waffles.utils.geom.shapes.points.Point;
+import waffles.utils.lang.utilities.enums.Request;
 import waffles.utils.sets.utilities.arboreal.Nodal;
 import waffles.utils.sets.utilities.arboreal.Node;
 
@@ -69,18 +70,18 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 		}
 		
 		@Override
-		public Poll onDisarm(MouseEvent e)
+		public Request onDisarm(MouseEvent e)
 		{
-			Poll p = NodalMouse.super.onDisarm(e);
+			Request p = NodalMouse.super.onDisarm(e);
 			held.remove(e.Button());
 			return p;
 		}
 		
 		@Override
-		public Poll onMove(MouseEvent e)
+		public Request onMove(MouseEvent e)
 		{
-			Poll p = NodalMouse.super.onMove(e);
-			if(p == Poll.PENDING)
+			Request p = NodalMouse.super.onMove(e);
+			if(p == Request.PENDING)
 			{
 				Point o = e.Origin();
 				InputNodal n = Entity();
@@ -91,9 +92,9 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 		}
 		
 		@Override
-		public Poll onArm(MouseEvent e)
+		public Request onArm(MouseEvent e)
 		{
-			Poll p = NodalMouse.super.onArm(e);
+			Request p = NodalMouse.super.onArm(e);
 			if(Entity().contains(e.Origin()))
 			{
 				held.add(e.Button());
@@ -154,10 +155,10 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 	
 	
 	@Override
-	public default Poll onScroll(MouseEvent evt)
+	public default Request onScroll(MouseEvent evt)
 	{
-		Poll p = MouseFocuser.super.onScroll(evt);
-		if(p == Poll.PENDING)
+		Request p = MouseFocuser.super.onScroll(evt);
+		if(p == Request.PENDING)
 		{
 			Node node = Entity().Arch();
 			for(Nodal c : node.Children())
@@ -168,8 +169,8 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 					NodalMouse h = n.Handler(Tool());
 					if(h != null)
 					{
-						Poll q = h.onScroll(evt);
-						if(q == Poll.ACCEPTED)
+						Request q = h.onScroll(evt);
+						if(q == Request.ACCEPTED)
 						{
 							return q;
 						}				
@@ -182,10 +183,10 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 	}
 	
 	@Override
-	public default Poll onMove(MouseEvent evt)
+	public default Request onMove(MouseEvent evt)
 	{
-		Poll p = MouseFocuser.super.onMove(evt);
-		if(p == Poll.PENDING)
+		Request p = MouseFocuser.super.onMove(evt);
+		if(p == Request.PENDING)
 		{
 			Node node = Entity().Arch();
 			for(Nodal c : node.Children())
@@ -196,8 +197,8 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 					NodalMouse h = n.Handler(Tool());
 					if(h != null)
 					{
-						Poll q = h.onMove(evt);
-						if(q == Poll.ACCEPTED)
+						Request q = h.onMove(evt);
+						if(q == Request.ACCEPTED)
 						{
 							return q;
 						}				

@@ -1,8 +1,8 @@
 package waffles.utils.dev.utilities.chains;
 
+import waffles.utils.dev.gfx.programs.shaders.GeometryShader.Mode;
 import waffles.utils.geom.shapes.Geometry;
 import waffles.utils.geom.utilities.Dimensional;
-import waffles.utils.sys.utilities.VChainOld.Mode;
 
 /**
  * A {@code VFactory} generates a {@code VChain} from a {@code Geometry}.

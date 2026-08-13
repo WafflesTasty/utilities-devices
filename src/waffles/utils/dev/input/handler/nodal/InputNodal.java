@@ -6,6 +6,7 @@ import waffles.utils.dev.input.handler.locked.InputFocuser;
 import waffles.utils.dev.input.handler.locked.InputLocked;
 import waffles.utils.dev.utilities.Focusable;
 import waffles.utils.geom.spaces.arboreal.nodal.SpatialNodal;
+import waffles.utils.lang.utilities.enums.Request;
 import waffles.utils.sets.utilities.arboreal.Nodal;
 import waffles.utils.sets.utilities.arboreal.Node;
 
@@ -91,10 +92,10 @@ public interface InputNodal extends InputLocked, SpatialNodal
 		}
 				
 		@Override
-		public default Poll onDisarm(E evt)
+		public default Request onDisarm(E evt)
 		{
-			Poll p = InputFocuser.super.onDisarm(evt);
-			if(p == Poll.PENDING)
+			Request p = InputFocuser.super.onDisarm(evt);
+			if(p == Request.PENDING)
 			{
 				Node node = Entity().Arch();
 				for(Nodal c : node.Children())
@@ -105,8 +106,8 @@ public interface InputNodal extends InputLocked, SpatialNodal
 						Handler<E> h = n.Handler(Tool());
 						if(h != null)
 						{
-							Poll q = h.onDisarm(evt);
-							if(q == Poll.ACCEPTED)
+							Request q = h.onDisarm(evt);
+							if(q == Request.ACCEPTED)
 							{
 								return q;
 							}				
@@ -119,10 +120,10 @@ public interface InputNodal extends InputLocked, SpatialNodal
 		}
 		
 		@Override
-		public default Poll onHold(E evt)
+		public default Request onHold(E evt)
 		{
-			Poll p = InputFocuser.super.onHold(evt);
-			if(p == Poll.PENDING)
+			Request p = InputFocuser.super.onHold(evt);
+			if(p == Request.PENDING)
 			{
 				Node node = Entity().Arch();
 				for(Nodal c : node.Children())
@@ -133,8 +134,8 @@ public interface InputNodal extends InputLocked, SpatialNodal
 						Handler<E> h = n.Handler(Tool());
 						if(h != null)
 						{
-							Poll q = h.onHold(evt);
-							if(q == Poll.ACCEPTED)
+							Request q = h.onHold(evt);
+							if(q == Request.ACCEPTED)
 							{
 								return q;
 							}				
@@ -147,10 +148,10 @@ public interface InputNodal extends InputLocked, SpatialNodal
 		}
 		
 		@Override
-		public default Poll onArm(E evt)
+		public default Request onArm(E evt)
 		{
-			Poll p = InputFocuser.super.onArm(evt);
-			if(p == Poll.PENDING)
+			Request p = InputFocuser.super.onArm(evt);
+			if(p == Request.PENDING)
 			{
 				Node node = Entity().Arch();
 				for(Nodal c : node.Children())
@@ -161,8 +162,8 @@ public interface InputNodal extends InputLocked, SpatialNodal
 						Handler<E> h = n.Handler(Tool());
 						if(h != null)
 						{
-							Poll q = h.onArm(evt);
-							if(q == Poll.ACCEPTED)
+							Request q = h.onArm(evt);
+							if(q == Request.ACCEPTED)
 							{
 								return q;
 							}				

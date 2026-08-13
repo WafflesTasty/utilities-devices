@@ -4,6 +4,7 @@ import waffles.utils.dev.input.device.keyboard.KeyEvent;
 import waffles.utils.dev.input.handler.nodal.InputNodal;
 import waffles.utils.dev.input.handler.tools.KeyHandler;
 import waffles.utils.geom.spaces.arboreal.NodalSpace;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * A {@code TreeKeys} handles keyboard input for an {@code InputNodal} space.
@@ -36,7 +37,7 @@ public class TreeKeys<N extends InputNodal> implements KeyHandler
 
 	
 	@Override
-	public Poll onType(KeyEvent evt)
+	public Request onType(KeyEvent evt)
 	{
 		N root = space.Root();
 		if(root != null)
@@ -48,11 +49,11 @@ public class TreeKeys<N extends InputNodal> implements KeyHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 		
 	@Override
-	public Poll onDisarm(KeyEvent evt)
+	public Request onDisarm(KeyEvent evt)
 	{
 		N root = space.Root();
 		if(root != null)
@@ -64,11 +65,11 @@ public class TreeKeys<N extends InputNodal> implements KeyHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 	
 	@Override
-	public Poll onHold(KeyEvent evt)
+	public Request onHold(KeyEvent evt)
 	{
 		N root = space.Root();
 		if(root != null)
@@ -80,11 +81,11 @@ public class TreeKeys<N extends InputNodal> implements KeyHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 	
 	@Override
-	public Poll onArm(KeyEvent evt)
+	public Request onArm(KeyEvent evt)
 	{
 		N root = space.Root();
 		if(root != null)
@@ -96,7 +97,7 @@ public class TreeKeys<N extends InputNodal> implements KeyHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 	
 	@Override

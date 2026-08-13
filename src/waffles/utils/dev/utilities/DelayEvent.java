@@ -45,7 +45,7 @@ public interface DelayEvent extends SynchroEvent
 		p.addTime(time);
 		long curr = p.Time();
 		long beat = p.Beat();
-		if(curr >= beat)
+		if(beat <= curr)
 		{
 			p.setTime(Longs.mod(curr, beat));
 			onPulse(beat);

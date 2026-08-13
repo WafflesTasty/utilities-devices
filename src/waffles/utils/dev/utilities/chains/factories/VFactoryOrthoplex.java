@@ -1,11 +1,11 @@
 package waffles.utils.dev.utilities.chains.factories;
 
+import waffles.utils.dev.gfx.programs.shaders.GeometryShader.Mode;
 import waffles.utils.dev.utilities.chains.VChain;
 import waffles.utils.dev.utilities.chains.VFactory;
 import waffles.utils.dev.utilities.chains.shapes.VChainOrthoplex;
 import waffles.utils.geom.shapes.convex.axial.sphere.HyperSphere;
 import waffles.utils.geom.shapes.convex.axial.sphere.HyperSpheroid;
-import waffles.utils.sys.utilities.VChainOld.Mode;
 
 /**
  * A {@code VFactoryOrthoplex} generates a {@code VChain} for an {@code Orthoplex}.

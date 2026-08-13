@@ -2,6 +2,7 @@ package waffles.utils.dev.input.handler;
 
 import waffles.utils.dev.input.InputDevice;
 import waffles.utils.dev.input.InputEvent;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * An {@code InputHandler} defines generic methods to handle user input.
@@ -23,8 +24,8 @@ public interface InputHandler<E extends InputEvent> extends InputDevice<E>
 	 * @param evt  an input event
 	 * @return     an input poll
 	 */
-	public default Poll onHold(E evt)
+	public default Request onHold(E evt)
 	{
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 }

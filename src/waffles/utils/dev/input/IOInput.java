@@ -16,6 +16,44 @@ import waffles.utils.dev.utilities.DelayEvent;
 public interface IOInput extends DelayEvent
 {	
 	/**
+	 * A {@code Settings} defines settings for an {@code IOInput}.
+	 *
+	 * @author Waffles
+	 * @since 17 Jul 2020
+	 * @version 1.0
+	 */
+	public static interface Settings
+	{	
+		/**
+		 * Returns the {@code IOInput} rate.
+		 * 
+		 * @return  a frame rate
+		 */
+		public abstract long InputRate();
+		
+		/**
+		 * Changes the {@code IOInput} rate.
+		 * 
+		 * @param r  a frame rate
+		 */
+		public abstract void setInputRate(long r);
+		
+		/**
+		 * Returns {@code IOInput} tools.
+		 * 
+		 * @return  a tool set
+		 * 
+		 * 
+		 * @see Tool
+		 */
+		public default Tool[] Tools()
+		{
+			return Tool.values();
+		}
+	}
+	
+	
+	/**
 	 * Returns an active device in the {@code IOInput}.
 	 * 
 	 * @param tool  an input tool

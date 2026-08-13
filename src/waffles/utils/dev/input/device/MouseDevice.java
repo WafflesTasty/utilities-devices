@@ -2,6 +2,7 @@ package waffles.utils.dev.input.device;
 
 import waffles.utils.dev.input.InputDevice;
 import waffles.utils.dev.input.device.mouse.MouseEvent;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * A {@code MouseDevice} defines an {@code InputDevice} that emulates a mouse.
@@ -23,9 +24,9 @@ public interface MouseDevice<E extends MouseEvent> extends InputDevice<E>
 	 * @param evt  an input event
 	 * @return 	   an input poll
 	 */
-	public default Poll onScroll(E evt)
+	public default Request onScroll(E evt)
 	{
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 	
 	/**
@@ -34,9 +35,9 @@ public interface MouseDevice<E extends MouseEvent> extends InputDevice<E>
 	 * @param evt  an input event
 	 * @return     an input poll
 	 */
-	public default Poll onMove(E evt)
+	public default Request onMove(E evt)
 	{
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 	
 	

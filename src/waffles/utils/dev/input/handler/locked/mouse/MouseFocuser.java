@@ -4,6 +4,7 @@ import waffles.utils.dev.input.device.mouse.MouseEvent;
 import waffles.utils.dev.input.handler.InputOwner;
 import waffles.utils.dev.input.handler.locked.InputFocuser;
 import waffles.utils.dev.input.handler.tools.MouseHandler;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * A {@code MouseFocuser} is an {@code InputFocuser} for a {@code Mouse}.
@@ -22,10 +23,10 @@ import waffles.utils.dev.input.handler.tools.MouseHandler;
 public interface MouseFocuser<O extends InputOwner> extends InputFocuser<O, MouseEvent>, MouseLocker
 {
 	@Override
-	public default Poll onScroll(MouseEvent evt)
+	public default Request onScroll(MouseEvent evt)
 	{
-		Poll p = MouseLocker.super.onScroll(evt);
-		if(p == Poll.PENDING)
+		Request p = MouseLocker.super.onScroll(evt);
+		if(p == Request.PENDING)
 		{
 			if(Focus() != null)
 			{
@@ -41,10 +42,10 @@ public interface MouseFocuser<O extends InputOwner> extends InputFocuser<O, Mous
 	}
 	
 	@Override
-	public default Poll onMove(MouseEvent evt)
+	public default Request onMove(MouseEvent evt)
 	{
-		Poll p = MouseLocker.super.onMove(evt);
-		if(p == Poll.PENDING)
+		Request p = MouseLocker.super.onMove(evt);
+		if(p == Request.PENDING)
 		{
 			if(Focus() != null)
 			{

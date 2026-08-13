@@ -3,6 +3,7 @@ package waffles.utils.dev.input.handler.locked;
 import waffles.utils.dev.input.InputEvent;
 import waffles.utils.dev.input.handler.InputHandler;
 import waffles.utils.dev.utilities.Lockable;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * An {@code InputLocker} denies input when it {@link #isLocked()}.
@@ -19,35 +20,35 @@ import waffles.utils.dev.utilities.Lockable;
 public interface InputLocker<E extends InputEvent> extends Lockable, InputHandler<E>
 {	
 	@Override
-	public default Poll onHold(E evt)
+	public default Request onHold(E evt)
 	{
 		if(isLocked())
 		{
-			return Poll.REJECTED;
+			return Request.REJECTED;
 		}
 		
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 	
 	@Override
-	public default Poll onDisarm(E evt)
+	public default Request onDisarm(E evt)
 	{
 		if(isLocked())
 		{
-			return Poll.REJECTED;
+			return Request.REJECTED;
 		}
 		
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 		
 	@Override
-	public default Poll onArm(E evt)
+	public default Request onArm(E evt)
 	{
 		if(isLocked())
 		{
-			return Poll.REJECTED;
+			return Request.REJECTED;
 		}
 		
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 }

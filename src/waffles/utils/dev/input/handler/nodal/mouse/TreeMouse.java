@@ -5,6 +5,7 @@ import waffles.utils.dev.input.device.mouse.MouseEvent;
 import waffles.utils.dev.input.handler.nodal.InputNodal;
 import waffles.utils.dev.input.handler.tools.MouseHandler;
 import waffles.utils.dev.utilities.views.Viewport;
+import waffles.utils.lang.utilities.enums.Request;
 import waffles.utils.dev.utilities.views.ViewSpace;
 
 /**
@@ -38,7 +39,7 @@ public class TreeMouse<N extends InputNodal> implements MouseHandler
 
 	
 	@Override
-	public Poll onMove(MouseEvent e)
+	public Request onMove(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
@@ -56,11 +57,11 @@ public class TreeMouse<N extends InputNodal> implements MouseHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 	
 	@Override
-	public Poll onScroll(MouseEvent e)
+	public Request onScroll(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
@@ -78,11 +79,11 @@ public class TreeMouse<N extends InputNodal> implements MouseHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 		
 	@Override
-	public Poll onDisarm(MouseEvent e)
+	public Request onDisarm(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
@@ -100,11 +101,11 @@ public class TreeMouse<N extends InputNodal> implements MouseHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 	
 	@Override
-	public Poll onHold(MouseEvent e)
+	public Request onHold(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
@@ -122,11 +123,11 @@ public class TreeMouse<N extends InputNodal> implements MouseHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 	
 	@Override
-	public Poll onArm(MouseEvent e)
+	public Request onArm(MouseEvent e)
 	{
 		N root = tree.Root();
 		if(root != null)
@@ -144,7 +145,7 @@ public class TreeMouse<N extends InputNodal> implements MouseHandler
 			}
 		}
 		
-		return Poll.REJECTED;
+		return Request.REJECTED;
 	}
 	
 	@Override

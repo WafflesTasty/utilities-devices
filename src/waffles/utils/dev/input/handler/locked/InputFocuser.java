@@ -4,6 +4,7 @@ import waffles.utils.dev.input.InputEvent;
 import waffles.utils.dev.input.handler.InputHandler;
 import waffles.utils.dev.input.handler.InputOwner;
 import waffles.utils.dev.utilities.Focusable;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * An {@code InputFocuser} can direct its input to its {@link #Focus()}.
@@ -22,10 +23,10 @@ import waffles.utils.dev.utilities.Focusable;
 public interface InputFocuser<O extends InputOwner, E extends InputEvent> extends Focusable<O>, InputLocker<E>
 {
 	@Override
-	public default Poll onHold(E evt)
+	public default Request onHold(E evt)
 	{
-		Poll p = InputLocker.super.onHold(evt);
-		if(p == Poll.PENDING)
+		Request p = InputLocker.super.onHold(evt);
+		if(p == Request.PENDING)
 		{
 			if(Focus() != null)
 			{
@@ -41,10 +42,10 @@ public interface InputFocuser<O extends InputOwner, E extends InputEvent> extend
 	}
 	
 	@Override
-	public default Poll onDisarm(E evt)
+	public default Request onDisarm(E evt)
 	{
-		Poll p = InputLocker.super.onDisarm(evt);
-		if(p == Poll.PENDING)
+		Request p = InputLocker.super.onDisarm(evt);
+		if(p == Request.PENDING)
 		{
 			if(Focus() != null)
 			{
@@ -60,10 +61,10 @@ public interface InputFocuser<O extends InputOwner, E extends InputEvent> extend
 	}
 	
 	@Override
-	public default Poll onArm(E evt)
+	public default Request onArm(E evt)
 	{
-		Poll p = InputLocker.super.onArm(evt);
-		if(p == Poll.PENDING)
+		Request p = InputLocker.super.onArm(evt);
+		if(p == Request.PENDING)
 		{
 			if(Focus() != null)
 			{

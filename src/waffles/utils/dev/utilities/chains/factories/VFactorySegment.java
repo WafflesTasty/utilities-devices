@@ -1,11 +1,11 @@
 package waffles.utils.dev.utilities.chains.factories;
 
+import waffles.utils.dev.gfx.programs.shaders.GeometryShader.Mode;
 import waffles.utils.dev.utilities.chains.VChain;
 import waffles.utils.dev.utilities.chains.VFactory;
 import waffles.utils.dev.utilities.chains.shapes.VChainHull;
 import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
 import waffles.utils.geom.shapes.convex.hulls.line.Segment;
-import waffles.utils.sys.utilities.VChainOld.Mode;
 
 /**
  * A {@code VFactorySegment} generates a {@code VChain} for a {@code Segment}.

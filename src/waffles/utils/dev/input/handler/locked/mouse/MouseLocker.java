@@ -4,6 +4,7 @@ import waffles.utils.dev.input.device.mouse.MouseEvent;
 import waffles.utils.dev.input.handler.locked.InputLocker;
 import waffles.utils.dev.input.handler.tools.MouseHandler;
 import waffles.utils.dev.utilities.Lockable;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * A {@code MouseLocker} is an {@code InputLocker} for a {@code Mouse}.
@@ -37,25 +38,25 @@ public interface MouseLocker extends InputLocker<MouseEvent>, MouseHandler
 	
 	
 	@Override
-	public default Poll onScroll(MouseEvent evt)
+	public default Request onScroll(MouseEvent evt)
 	{
 		if(isLocked())
 		{
-			return Poll.REJECTED;
+			return Request.REJECTED;
 		}
 		
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 	
 	@Override
-	public default Poll onMove(MouseEvent evt)
+	public default Request onMove(MouseEvent evt)
 	{
 		if(isLocked())
 		{
-			return Poll.REJECTED;
+			return Request.REJECTED;
 		}
 		
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 	
 	@Override

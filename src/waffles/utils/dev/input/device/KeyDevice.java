@@ -2,6 +2,7 @@ package waffles.utils.dev.input.device;
 
 import waffles.utils.dev.input.InputDevice;
 import waffles.utils.dev.input.device.keyboard.KeyEvent;
+import waffles.utils.lang.utilities.enums.Request;
 
 /**
  * A {@code KeyDevice} defines an {@code InputDevice} that emulates a keyboard.
@@ -23,9 +24,9 @@ public interface KeyDevice<E extends KeyEvent> extends InputDevice<E>
 	 * @param evt  an input event
 	 * @return     an input poll
 	 */
-	public default Poll onType(E evt)
+	public default Request onType(E evt)
 	{
-		return Poll.PENDING;
+		return Request.PENDING;
 	}
 	
 	
