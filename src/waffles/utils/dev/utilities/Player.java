@@ -1,7 +1,7 @@
 package waffles.utils.dev.utilities;
 
 /**
- * A {@code Player} enum defines all types of {@code SpeedEvent}.
+ * A {@code Player} defines a media player control.
  *
  * @author Waffles
  * @since 20 Apr 2024
