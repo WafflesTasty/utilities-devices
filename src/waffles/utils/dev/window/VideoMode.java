@@ -1,4 +1,4 @@
-package waffles.utils.dev.utilities;
+package waffles.utils.dev.window;
 
 import waffles.utils.alg.lin.measure.vector.fixed.Vector2;
 

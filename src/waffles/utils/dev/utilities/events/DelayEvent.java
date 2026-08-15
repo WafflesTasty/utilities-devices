@@ -1,4 +1,4 @@
-package waffles.utils.dev.utilities;
+package waffles.utils.dev.utilities.events;
 
 import waffles.utils.phys.utilities.events.SynchroEvent;
 import waffles.utils.phys.utilities.events.pulse.Pulsing;

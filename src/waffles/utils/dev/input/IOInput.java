@@ -3,7 +3,7 @@ package waffles.utils.dev.input;
 import java.util.EnumSet;
 
 import waffles.utils.dev.input.InputDevice.Tool;
-import waffles.utils.dev.utilities.DelayEvent;
+import waffles.utils.dev.utilities.events.DelayEvent;
 
 /**
  * An {@code IOInput} encapsulates {@code InputDevice} behavior for an {@code IODevice}.

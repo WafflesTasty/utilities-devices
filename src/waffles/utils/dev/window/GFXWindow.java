@@ -5,7 +5,6 @@ import waffles.utils.dacs.utilities.color.Colored;
 import waffles.utils.dev.IODevice;
 import waffles.utils.dev.gfx.GFXTarget2D;
 import waffles.utils.dev.utilities.Drawable;
-import waffles.utils.dev.utilities.VideoMode;
 import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.lang.utilities.patterns.Labelled;
 import waffles.utils.tools.patterns.basic.Disposable;
