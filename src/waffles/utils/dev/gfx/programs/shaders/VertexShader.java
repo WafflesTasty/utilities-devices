@@ -87,9 +87,9 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	}
 	
 	@Override
-	public default String Globals()
+	public default String Input()
 	{
-		String src = GBLMatrixShader.super.Globals();
+		String src = GBLCoupleShader.super.Input();
 		if(Format().useFLDMatrix(Stage()))
 		{
 			Input iMatrix = Format().IPTMatrix(Stage());
