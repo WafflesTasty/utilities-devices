@@ -184,7 +184,7 @@ public class MouseEvent implements Affine, Positioned2D, InputEvent
 	 */
 	public float DX()
 	{
-		return delta.X();
+		return Delta().X();
 	}
 
 	/**
@@ -194,7 +194,7 @@ public class MouseEvent implements Affine, Positioned2D, InputEvent
 	 */
 	public float DY()
 	{
-		return delta.Y();
+		return Delta().Y();
 	}
 	
 	

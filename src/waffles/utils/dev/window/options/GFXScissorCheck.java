@@ -51,7 +51,7 @@ public interface GFXScissorCheck extends Resettable
 			int y = (int) (r.Bounds().YMin() - 0.5f);
 			int w = (int) (r.Width()  + 0.5f);
 			int h = (int) (r.Height() + 0.5f);
-			
+
 			setBounds(x, y, w, h);
 		}
 	}
