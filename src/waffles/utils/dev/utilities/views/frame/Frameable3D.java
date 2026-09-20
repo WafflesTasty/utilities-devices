@@ -1,7 +1,9 @@
 package waffles.utils.dev.utilities.views.frame;
 
+import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid3D;
 import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.geom.shapes.points.Point;
+import waffles.utils.geom.spatial.bounds.Bounds3D;
 import waffles.utils.geom.spatial.bounds.owners.Bounded3D;
 
 /**
@@ -42,5 +44,15 @@ public interface Frameable3D extends Frameable, Bounded3D
 	public default void frameTo(float w, float h, float d)
 	{
 		frameTo(0f, 0f, 0f, w, h, d);
+	}
+	
+	
+	@Override
+	public abstract HyperCuboid3D Frame();
+	
+	@Override
+	public default Bounds3D Bounds()
+	{
+		return Frame().Bounds();
 	}
 }

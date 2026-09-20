@@ -4,6 +4,7 @@ import waffles.utils.alg.lin.measure.vector.Vector;
 import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid;
 import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.geom.shapes.points.Point;
+import waffles.utils.geom.spatial.bounds.Bounds;
 import waffles.utils.geom.spatial.bounds.owners.Bounded;
 
 /**
@@ -18,6 +19,16 @@ import waffles.utils.geom.spatial.bounds.owners.Bounded;
  */
 public interface Frameable extends Bounded
 {
+	/**
+	 * Returns the frame of the {@code Frameable}.
+	 * 
+	 * @return  a cuboid frame
+	 * 
+	 * 
+	 * @see HyperCuboid
+	 */
+	public abstract HyperCuboid Frame();
+	
 	/**
 	 * Frames the {@code Frameable} to a {@code HyperCuboid}.
 	 * 
@@ -68,5 +79,12 @@ public interface Frameable extends Bounded
 	public default void frameTo(Arrow s)
 	{
 		frameTo(s.times(0.5f), s);
+	}
+	
+	
+	@Override
+	public default Bounds Bounds()
+	{
+		return Frame().Bounds();
 	}
 }

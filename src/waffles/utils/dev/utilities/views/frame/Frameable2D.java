@@ -1,7 +1,9 @@
 package waffles.utils.dev.utilities.views.frame;
 
+import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid2D;
 import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.geom.shapes.points.Point;
+import waffles.utils.geom.spatial.bounds.Bounds2D;
 import waffles.utils.geom.spatial.bounds.owners.Bounded2D;
 
 /**
@@ -16,7 +18,7 @@ import waffles.utils.geom.spatial.bounds.owners.Bounded2D;
  * @see Frameable
  */
 public interface Frameable2D extends Frameable, Bounded2D
-{
+{	
 	/**
 	 * Frames the {@code Frameable2D} to a {@code Rectangle}.
 	 * 
@@ -39,5 +41,15 @@ public interface Frameable2D extends Frameable, Bounded2D
 	public default void frameTo(float w, float h)
 	{
 		frameTo(w / 2, h / 2, w, h);
+	}
+	
+	
+	@Override
+	public abstract HyperCuboid2D Frame();
+	
+	@Override
+	public default Bounds2D Bounds()
+	{
+		return Frame().Bounds();
 	}
 }
