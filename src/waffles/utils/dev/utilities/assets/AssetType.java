@@ -10,9 +10,13 @@ package waffles.utils.dev.utilities.assets;
 public enum AssetType
 {
 	/**
-	 * A 6-faced cube map.
+	 * A 6-faced voxel.
 	 */
-	CUBE_MAP,
+	VOXEL,
+	/**
+	 * A 6-faced voxel atlas.
+	 */
+	VOXEL_MAP,
 	/**
 	 * A 1-dimensional sprite atlas.
 	 */

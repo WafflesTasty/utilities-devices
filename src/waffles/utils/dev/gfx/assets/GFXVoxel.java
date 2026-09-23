@@ -4,19 +4,19 @@ import waffles.utils.dacs.files.assets.Image;
 import waffles.utils.tools.patterns.properties.Discernible;
 
 /**
- * A {@code GFXCubeMap} defines a {@code GFXAsset} as a cube map.
+ * A {@code GFXVoxel} defines a {@code GFXAsset} as a cube map.
  * 
  * @author Waffles
  * @since Sep 18, 2016
- * @version 1.0
+ * @version 1.1
  * 
  * 
  * @see GFXAsset
  */
-public interface GFXCubeMap extends GFXAsset
+public interface GFXVoxel extends GFXAsset
 {	
 	/**
-	 * A {@code Face} defines a face of a {@code GFXCubeMap}.
+	 * A {@code Face} defines a face of a {@code GFXVoxel}.
 	 *
 	 * @author Waffles
 	 * @since 25 Jan 2023
@@ -69,14 +69,15 @@ public interface GFXCubeMap extends GFXAsset
 
 
 	/**
-	 * Loads an image into a face of the {@code GFXCubeMap}.
+	 * Loads an image into a face of the {@code GFXVoxel}.
 	 * 
 	 * @param img  an image to load
 	 * @param lod  a level of detail
-	 * @param f    a cube map face
+	 * @param f    a voxel face
 	 * 
 	 * 
 	 * @see Image
+	 * @see Face
 	 */
 	public default void load(Image img, int lod, Face f)
 	{
@@ -84,13 +85,14 @@ public interface GFXCubeMap extends GFXAsset
 	}
 	
 	/**
-	 * Loads an image into a face of the {@code GFXCubeMap}.
+	 * Loads an image into a face of the {@code GFXVoxel}.
 	 * 
 	 * @param img  an image to load
-	 * @param f    a cube map face
+	 * @param f    a voxel face
 	 * 
 	 * 
 	 * @see Image
+	 * @see Face
 	 */
 	public default void load(Image img, Face f)
 	{
