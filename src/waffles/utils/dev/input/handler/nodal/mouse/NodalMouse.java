@@ -46,7 +46,7 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 	{
 		private InputNodal nodal;
 		private EnumSet<MouseButton> held;
-		private Response rspCursor;
+		private Response response;
 		
 		/**
 		 * Creates a new {@code NodalMouse}.
@@ -85,7 +85,7 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 			{
 				Point o = e.Origin();
 				InputNodal n = Entity();
-				rspCursor = n.contain(o);
+				response = n.contain(o);
 			}
 			
 			return p;
@@ -112,9 +112,9 @@ public interface NodalMouse extends InputNodal.Handler<MouseEvent>, MouseFocuser
 		@Override
 		public boolean hasCursor()
 		{
-			if(rspCursor != null)
+			if(response != null)
 			{
-				return rspCursor.hasImpact();
+				return response.hasImpact();
 			}
 			
 			return false;
