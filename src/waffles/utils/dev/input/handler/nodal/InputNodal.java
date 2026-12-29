@@ -5,7 +5,7 @@ import waffles.utils.dev.input.InputDevice.Tool;
 import waffles.utils.dev.input.handler.locked.InputFocuser;
 import waffles.utils.dev.input.handler.locked.InputLocked;
 import waffles.utils.dev.utilities.Focusable;
-import waffles.utils.geom.spaces.arboreal.nodal.GeometryNodal;
+import waffles.utils.geom.spaces.arboreal.nodal.GeometricalNodal;
 import waffles.utils.lang.utilities.enums.Request;
 import waffles.utils.sets.utilities.arboreal.Nodal;
 import waffles.utils.sets.utilities.arboreal.Node;
@@ -18,10 +18,10 @@ import waffles.utils.sets.utilities.arboreal.Node;
  * @version 1.1
  *
  * 
- * @see GeometryNodal
+ * @see GeometricalNodal
  * @see InputLocked
  */
-public interface InputNodal extends InputLocked, GeometryNodal
+public interface InputNodal extends InputLocked, GeometricalNodal
 {
 	/**
 	 * An {@code InputNodal.Handler} propagates input events in an {@code InputNodal}.
