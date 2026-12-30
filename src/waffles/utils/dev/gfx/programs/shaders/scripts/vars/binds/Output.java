@@ -81,15 +81,10 @@ public class Output extends SLVariable.Base implements SLBinding, SLField
 				dcl = dcl + "[]";
 		}
 		
-		if(s.hasNext())
-		{
-			String def = "\r\n";
-			def = "\r\n" + Header() + "\r\n";
-			def += dcl + ";" + "\r\n";
-			return def;
-		}
-		
-		return dcl + ";" + "\r\n";
+		String def = "\r\n";
+		def = "\r\n" + Header() + "\r\n";
+		def += dcl + ";" + "\r\n";
+		return def;
 	}
 	
 	@Override
