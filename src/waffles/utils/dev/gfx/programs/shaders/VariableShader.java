@@ -1,6 +1,7 @@
 package waffles.utils.dev.gfx.programs.shaders;
 
 import waffles.utils.dev.gfx.programs.GFXShader.Stage;
+import waffles.utils.dev.gfx.programs.shaders.scripts.vars.data.SLFloat;
 import waffles.utils.dev.utilities.scripts.head.Bodied;
 import waffles.utils.dev.utilities.scripts.head.Headed;
 import waffles.utils.tools.patterns.properties.values.Sourced;
@@ -21,9 +22,9 @@ import waffles.utils.tools.patterns.properties.values.Sourced;
 public interface VariableShader extends Bodied, Sourced<String>
 {	
 	/**
-	 * Defines an OpenGL {@code gl_Position} label.
+	 * Defines an {@code SLFloat} for {@code gl_Position}.
 	 */
-	public static final String GL_POSITION = "gl_Position";
+	public static SLFloat GL_POSITION = new SLFloat.Base(4, "gl_Position");
 	
 	/**
 	 * A {@code Format} defines settings for a {@code VariableShader}.

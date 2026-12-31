@@ -188,6 +188,13 @@ public interface GFXSurface
 
 	
 	/**
+	 * Detaches an asset from the {@code GFXSurface}.
+	 * 
+	 * @param lod  a level of detail
+	 */
+	public abstract void detach(int lod);
+	
+	/**
 	 * Attaches a canvas to the {@code GFXSurface}.
 	 * 
 	 * @param cvs  a graphics canvas

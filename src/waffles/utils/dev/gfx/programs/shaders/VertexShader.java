@@ -103,7 +103,7 @@ public interface VertexShader extends GBLCoupleShader, GBLMatrixShader
 	public default String Body()
 	{
 		String src = "    ";
-		src += GL_POSITION + " = ";
+		src += GL_POSITION.Label() + " = ";
 		
 		if(Format().useGBLMatrix(Stage()))
 		{

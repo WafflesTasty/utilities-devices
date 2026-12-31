@@ -24,6 +24,13 @@ import waffles.utils.tools.patterns.basic.Activator;
 public interface GFXFrame extends GFXMemory.Data, GFXTarget2D, Activator
 {	
 	/**
+	 * Counts surfaces in the {@code GFXFrame}.
+	 * 
+	 * @return  a surface count
+	 */
+	public abstract int MaxSurfaces();
+	
+	/**
 	 * Returns a surface of the {@code GFXFrame}.
 	 * 
 	 * @param a  an attachment
@@ -36,47 +43,39 @@ public interface GFXFrame extends GFXMemory.Data, GFXTarget2D, Activator
 	public abstract GFXSurface Surface(Attachment a);
 	
 	/**
-	 * Changes the draw buffer of the {@code GFXFrame}.
+	 * Changes the draw buffers of the {@code GFXFrame}.
 	 * 
-	 * @param a  an attachment
+	 * @param a  an attachment set
 	 * 
 	 * 
 	 * @see Attachment
 	 */
-	public abstract void setDrawBuffer(Attachment a);
+	public abstract void setDrawBuffer(Attachment... a);
 	
 	/**
-	 * Changes the read buffer of the {@code GFXFrame}.
+	 * Changes the read buffers of the {@code GFXFrame}.
 	 * 
-	 * @param a  an attachment
+	 * @param a  an attachment set
 	 * 
 	 * 
 	 * @see Attachment
 	 */
 	public abstract void setReadBuffer(Attachment a);
-	
+		
 	/**
 	 * Changes the buffer of the {@code GFXFrame}.
 	 * 
-	 * @param a  an attachment
-	 * 
-	 * 
-	 * @see Attachment
+	 * @param idx  an attachment index
 	 */
-	public default void setBuffer(Attachment a)
+	public default void setDrawBuffer(int... idx)
 	{
-		setDrawBuffer(a);
-		setReadBuffer(a);
-	}
-	
-	/**
-	 * Changes the buffer of the {@code GFXFrame}.
-	 * 
-	 * @param idx  a color index
-	 */
-	public default void setBuffer(int idx)
-	{
-		setBuffer(Attachment.valueOf("COLOR_" + idx));
+		Attachment[] set = new Attachment[idx.length];
+		for(int k = 0; k < idx.length; k++)
+		{
+			set[k] = Attachment.valueOf("COLOR_" + idx[k]);
+		}
+		
+		setDrawBuffer(set);
 	}
 	
 

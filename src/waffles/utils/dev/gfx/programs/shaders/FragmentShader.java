@@ -2,6 +2,7 @@ package waffles.utils.dev.gfx.programs.shaders;
 
 import waffles.utils.dev.gfx.programs.GFXShader.Stage;
 import waffles.utils.dev.gfx.programs.shaders.scripts.vars.binds.opt.OPTFloat;
+import waffles.utils.dev.gfx.programs.shaders.scripts.vars.data.SLFloat;
 
 /**
  * A {@code FragmentShader} defines a {@code VariableShader} with an output color.
@@ -20,6 +21,11 @@ public interface FragmentShader extends VariableShader
 	 * Defines a color parameter label.
 	 */
 	public static String P_COLOR = "Color";
+	
+	/**
+	 * Defines an {@code SLFloat} for {@code gl_FragCoord}.
+	 */
+	public static SLFloat GL_COORD = new SLFloat.Base(4, "gl_FragCoord");
 	
 	/**
 	 * A {@code Format} defines settings for a {@code FragmentShader}.
