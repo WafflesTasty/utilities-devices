@@ -18,6 +18,19 @@ public interface GFXTexture extends GFXAsset
 	 * Loads an image into the {@code GFXTexture}.
 	 * 
 	 * @param img  an image to load
+	 * 
+	 * 
+	 * @see Image
+	 */
+	public default void load(Image img)
+	{
+		load(img, 0);
+	}
+	
+	/**
+	 * Loads an image into the {@code GFXTexture}.
+	 * 
+	 * @param img  an image to load
 	 * @param lod  a level of detail
 	 * 
 	 * 
@@ -27,17 +40,31 @@ public interface GFXTexture extends GFXAsset
 	{
 		load(img, lod, new int[Hints().Order()]);
 	}
-
+	
 	/**
-	 * Loads an image into the {@code GFXTexture}.
+	 * Saves an image from the {@code GFXTexture}.
 	 * 
-	 * @param img  an image to load
+	 * @param lod  a level of detail
+	 * @return  a texture image
 	 * 
 	 * 
 	 * @see Image
 	 */
-	public default void load(Image img)
+	public default Image save(int lod)
 	{
-		load(img, 0);
+		return save(lod, new int[Hints().Order()]);
+	}
+
+	/**
+	 * Saves an image from the {@code GFXTexture}.
+	 * 
+	 * @return  a texture image
+	 * 
+	 * 
+	 * @see Image
+	 */
+	public default Image save()
+	{
+		return save(0);
 	}
 }

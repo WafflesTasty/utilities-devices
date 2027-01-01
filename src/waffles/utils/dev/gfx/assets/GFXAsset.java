@@ -46,6 +46,31 @@ public interface GFXAsset extends GFXMemory.Data, GFXTarget
 	 */
 	public abstract void load(Image img, int lod, int... idx);
 	
+	/**
+	 * Saves an image from a level of the {@code GFXAsset}.
+	 * 
+	 * @param lod  a level of detail
+	 * @param idx  an offset index
+	 * @return  a texture image
+	 * 
+	 * @see Image
+	 */
+	public abstract Image save(int lod, int... idx);
+	
+	/**
+	 * Saves an image from a level of the {@code GFXAsset}.
+	 * 
+	 * @param idx  an offset index
+	 * @return  a texture image
+	 * 
+	 * 
+	 * @see Image
+	 */
+	public default Image save(int... idx)
+	{
+		return save(0, idx);
+	}
+	
 	
 	/**
 	 * Changes the detail of the {@code GFXAsset}.

@@ -72,6 +72,21 @@ public interface GFXVoxel extends GFXAsset
 	 * Loads an image into a face of the {@code GFXVoxel}.
 	 * 
 	 * @param img  an image to load
+	 * @param f    a voxel face
+	 * 
+	 * 
+	 * @see Image
+	 * @see Face
+	 */
+	public default void load(Image img, Face f)
+	{
+		load(img, 0, f);
+	}
+	
+	/**
+	 * Loads an image into a face of the {@code GFXVoxel}.
+	 * 
+	 * @param img  an image to load
 	 * @param lod  a level of detail
 	 * @param f    a voxel face
 	 * 
@@ -85,17 +100,33 @@ public interface GFXVoxel extends GFXAsset
 	}
 	
 	/**
-	 * Loads an image into a face of the {@code GFXVoxel}.
+	 * Saves an image from a face of the {@code GFXVoxel}.
 	 * 
-	 * @param img  an image to load
+	 * @param lod  a level of detail
 	 * @param f    a voxel face
+	 * @return  a texture image
 	 * 
 	 * 
 	 * @see Image
 	 * @see Face
 	 */
-	public default void load(Image img, Face f)
+	public default Image save(int lod, Face f)
 	{
-		load(img, 0, f);
+		return save(lod, new int[]{0, 0, f.ID()});
+	}
+	
+	/**
+	 * Saves an image from a face of the {@code GFXVoxel}.
+	 * 
+	 * @param f    a voxel face
+	 * @return  a texture image
+	 * 
+	 * 
+	 * @see Image
+	 * @see Face
+	 */
+	public default Image save(Face f)
+	{
+		return save(0, f);
 	}
 }
